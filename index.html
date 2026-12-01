@@ -412,7 +412,23 @@ L'accès au sous-sol enfin déverrouillé, l'escouade plonge dans l'abîme. Ils 
    {groupe:"Toit",cams:[{nom:"Vue globale",img:"Images/Session 2/CAM-02/toit.png"}]}
   ]}]},
 /* cache:true = titre, sous-titre et résumé masqués façon dossier confidentiel (option disponible pour une future session) */
-{id:3,titre:"Le Bâtiment gris",resume:"La filature, le terminal et l'entrepôt",histoire:"",apps:[
+{id:3,titre:"Café froid, nuage de fumée et sirènes ternes",resume:"La filature, le terminal et l'entrepôt",
+ histoire:`Tandis que les gyrophares du NCPD encerclent le périmètre et embarquent les survivants des Metal Heads — dont le ravisseur de Juan au visage tuméfié et Lino Clark, le netrunner numéro deux du gang —, l'intervention prend une tournure politique. Le lieutenant Erik Macsol, vieux briscard du Precinct #1 et supérieur de Justhug et Glitch, débarque sur les lieux pour reprendre la main. S'il salue l'efficacité du coup de filet, il prévient ses deux hommes que la hiérarchie voit d'un très mauvais œil cette enquête non autorisée, et les convoque dès le lendemain au poste pour faire leurs dépositions. Le groupe se sépare alors pour panser ses plaies après cette nuit éprouvante.
+
+Le lendemain, l'ambiance s'alourdit dans le bureau enfumé de Macsol. Le lieutenant annonce que Lino Clark a brutalement « flatline » en cellule, officiellement après avoir avalé sa langue, tandis que vingt minutes de vidéosurveillance ont mystérieusement disparu. Faute de traces sur la mystérieuse BY Corp dans les bases officielles, Macsol glisse discrètement à Justhug et Glitch une puce de données dotée d'un cryptage de haute sécurité, récupérée sur le netrunner. Officiellement contraint de les sanctionner pour avoir opéré avec des civils, il les affecte en patrouille de nuit pendant quatre semaines — une punition de façade qui leur laisse surtout le champ libre pour remonter la piste de cette corruption.
+
+À la sortie du commissariat, le débriefing de l'équipe est interrompu par l'arrivée d'Elon « Elman » Mandela, un média de Network 54. Convaincu que le groupe ne fait pas partie du système vérolé, il leur propose un contrat : enquêter sur les laissez-passer accordés par le Precinct #1 aux gangs et aux corpos dans le quartier du Glen, une zone tampon menaçant directement l'Oruga. Une semaine plus tard, l'équipe prépare deux véhicules discrets pour la filature : la voiture personnelle du Fixer et une petite berline bleue récupérée à la fourrière du commissariat #1 en embobinant l'officier McFurry — un gardien rondouillet au regard vide mais bienveillant — tout en piratant le terminal pour maquiller les registres.
+
+Lancés sur les traces d'une patrouille suspecte à travers la ville, les personnages assistent successivement à un racket, un dépôt d'argent sale et l'enlèvement d'un enfant en pleine rue. La filature les mène jusqu'à un bâtiment gris banal dont ils parviennent à forcer la sécurité électronique. À l'intérieur, ils surprennent les deux flics en pleine négociation avec le directeur local du trafic d'humains. Lorsque l'enfant tente de s'enfuir et se fait tirer dans le dos sous leurs yeux, l'équipe lance l'assaut et élimine froidement les quatre adversaires présents — les deux policiers ripoux, le trafiquant et un chien cybernétiquement augmenté — avant que le Medtech ne sauve le jeune otage au prix d'une opération chirurgicale délicate. L'extraction des données du réseau local confirme finalement la collusion entre des agents du Precinct #1 et ce réseau criminel, tout en faisant de nouveau apparaître le nom de la holding BY Corp.
+
+À retenir :
+
+* Lino Clark (netrunner des Metal Heads) est mort en cellule dans des conditions suspectes, mais l'équipe possède désormais sa puce de données hautement cryptée.
+* Sous couvert d'une sanction (patrouilles de nuit), le lieutenant Macsol charge secrètement Justhug et Glitch de faire la lumière sur l'affaire.
+* Le groupe collabore avec Elon « Elman » Mandela (Network 54) pour exposer la corruption du Precinct #1 du NCPD.
+* L'équipe a éliminé une cellule locale de trafiquants et deux flics ripoux, sauvé un enfant enlevé, et récupéré des preuves numériques liant des policiers du commissariat #1 et la société BY Corp au trafic d'êtres humains.
+* De nouvelles informations sur le trafic d'humains ont été obtenues, révélant des détails cruciaux sur la « matière première » ciblée ainsi que sur la destination de la marchandise.`,
+ apps:[
  {id:"s3net",type:"net",nom:"NET // Terminal du point de transfert",code:"NET-03",desc:"Terminal du point de transfert",
   /* mails : affichés dans la messagerie une fois le point de contrôle franchi */
   files:[
@@ -589,7 +605,10 @@ const fid=(a,i)=>a.id+"-"+i;
 /* bandes noires de censure (longueurs en caractères) */
 const bars=(...n)=>n.map(k=>`<span class="redact">${"█".repeat(k)}</span>`).join(" ");
 /* texte de résumé : paragraphes séparés par une ligne vide, _italique_ */
-const prose=t=>esc(t).split(/\n\s*\n/).map(p=>`<p>${p.replace(/_([^_]+)_/g,"<em>$1</em>")}</p>`).join("");
+/* paragraphes ; lignes commençant par « * » = liste à puces ; ligne finissant par « : » seule = intertitre */
+const prose=t=>esc(t).split(/\n\s*\n/).map(p=>{p=p.replace(/_([^_]+)_/g,"<em>$1</em>").trim();
+  if(/^\* /.test(p))return `<ul>${p.split(/\n/).map(l=>`<li>${l.replace(/^\*\s*/,"")}</li>`).join("")}</ul>`;
+  if(!p.includes("\n")&&/:$/.test(p)&&p.length<40)return `<p><b>${p}</b></p>`;return `<p>${p}</p>`}).join("");
 let ovLock=false; /* true = la fenêtre ne peut pas être fermée (combat contre la glace) */
 ov.onclick=e=>{if(e.target===ov&&!ovLock)ov.classList.remove("show")};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!ovLock)ov.classList.remove("show")});
