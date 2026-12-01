@@ -110,7 +110,7 @@ tr.out td:nth-child(4){color:#ff3344}
 .doc-foot{font-size:11px;letter-spacing:.1em;border-top:1px solid #151515;padding-top:6px;opacity:.8}
 .stamp{position:absolute;top:18px;right:-4px;transform:rotate(12deg);border:3px double #b3131b;color:#b3131b;font-weight:bold;font-size:15px;letter-spacing:.2em;padding:2px 10px;opacity:.85;pointer-events:none;mix-blend-mode:multiply}
 .classified .stamp{top:58px;right:8px;font-size:13px}
-h2 .redact{background:var(--c);color:var(--c)}
+h2 .redact,.card.classified .redact{background:#000;color:#000;box-shadow:0 0 0 1px #ffffff26,inset 0 0 0 1px #ffffff0d;text-shadow:none;border-radius:1px}
 .sess-rz{margin-top:18px;opacity:.8}.sess-rz button{font-size:12px}
 .mj-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--dim)}
 .card .fin{opacity:1;text-shadow:0 0 8px var(--c)}
@@ -572,7 +572,7 @@ Dernier badge autorisé avant l'incident : RA-SEC-0042 (badge externe, prestatai
   /* destination secrète de la police (visible du MJ seulement) : si elle l'atteint avant le 3e repérage, la traque est réussie */
   objectif:{rues:["Blackout St","S 4th St"],nom:"Bâtiment gris",
     txt:"🎯 Traque réussie : la voiture de police s'arrête devant un bâtiment gris, au coin de Blackout St et de S 4th St. Vous observez la scène à distance, sans avoir été repérés."}}]},
-{id:4,titre:"Compte à rebours",resume:"La bombe, le manuel et les nerfs",histoire:"",apps:[
+{id:4,cache:true,titre:"Compte à rebours",resume:"La bombe, le manuel et les nerfs",histoire:"",apps:[
  {id:"s4bomb",type:"bomb",nom:"TECH // Désamorçage",code:"TECH-04",desc:"Une bombe, deux joueurs : le désarmeur manipule le boîtier en 3D, le connaisseur lit le manuel. Le MJ surveille et communique.",files:[],
   duree:300 /* compte à rebours par défaut, en secondes (modifiable par le MJ) */}]}
 ];
