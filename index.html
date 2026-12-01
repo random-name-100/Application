@@ -105,6 +105,7 @@ tr.out td:nth-child(4){color:#ff3344}
 .classified small{opacity:.85}
 .dossier{padding:22px 18px;border:1px solid #e9e4d4;box-shadow:0 0 18px var(--dim)}
 .dossier p{line-height:2;margin:12px 0}
+.card.classified.locked{cursor:not-allowed}
 .redact{background:#111;color:#111;padding:0 1px;user-select:none;letter-spacing:-.05em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .doc-head{font-size:11px;letter-spacing:.1em;border-bottom:1px solid #151515;padding-bottom:4px;margin-bottom:6px}
 .doc-foot{font-size:11px;letter-spacing:.1em;border-top:1px solid #151515;padding-top:6px;opacity:.8}
@@ -700,7 +701,7 @@ function home(){
   const u=ST.get("unl"),f=ST.get("files");
   view.innerHTML=`<h2>▓ SÉLECTION DE SESSION</h2><div class="sg">${SESSIONS.map(s=>{
     const nf=nfound(s,f),tf=s.apps.reduce((n,a)=>n+a.files.length,0);
-    if(s.cache)return `<a class="card classified" href="#session-${s.id}"><span class="stamp">CLASSIFIÉ</span><small class="doc-head">DOSSIER NC-2045-${String(s.id).padStart(2,"0")} // DIFFUSION RESTREINTE</small><b>SESSION ${String(s.id).padStart(2,"0")}</b><span>${bars(14,6,9)}</span><small>${bars(4,11,7)}</small><small>ACCÈS : HABILITATION NIVEAU 5 REQUISE</small></a>`;
+    if(s.cache)return `<${mjOk?`a href="#session-${s.id}"`:`div aria-disabled="true"`} class="card classified${mjOk?"":" locked"}"><span class="stamp">CLASSIFIÉ</span><small class="doc-head">DOSSIER NC-2045-${String(s.id).padStart(2,"0")} // DIFFUSION RESTREINTE</small><b>SESSION ${String(s.id).padStart(2,"0")}</b><span>${bars(14,6,9)}</span><small>${bars(4,11,7)}</small><small>${mjOk?"▓ ACCÈS MJ AUTORISÉ":"ACCÈS : HABILITATION NIVEAU 5 REQUISE"}</small></${mjOk?"a":"div"}>`;
     return `<a class="card" href="#session-${s.id}"><b>SESSION ${String(s.id).padStart(2,"0")}</b><span>${esc(s.titre)}</span><small>${esc(s.resume)}</small><small>APPS ${s.apps.filter(a=>done(s)||u[a.id]).length}/${s.apps.length} · FICHIERS ${nf}/${tf}</small>${done(s)?'<small class="fin">▓ SESSION TERMINÉE</small>':""}</a>`}).join("")}</div>
   <div class="row"><button id="rz">EFFACER LA PROGRESSION GÉNÉRALE</button><a href="#carte"><button>🗺 CARTE</button></a><a href="#mj"><button>⚿ ACCÈS MJ</button></a></div>`;
   let armed=false;$("#rz").onclick=e=>{if(!armed){armed=true;e.target.textContent="CONFIRMER L’EFFACEMENT DE TOUTE LA PROGRESSION ?";return}clearProgress(null);home()}}
@@ -759,6 +760,10 @@ function mj(){
 
 const TAB={};
 function session(s){
+  if(s.cache&&!mjOk){ /* session classifiée : réservée au MJ */
+    view.innerHTML=`<a href="#">← INDEX</a><div class="dossier" style="margin-top:14px"><span class="stamp">CLASSIFIÉ</span><div class="doc-head">NIGHT CITY // DOSSIER NC-2045-${String(s.id).padStart(2,"0")} // TOP SECRET</div>
+      <p><b>░ ACCÈS REFUSÉ</b></p><p>Ce dossier est verrouillé. Habilitation niveau 5 requise.</p><p>${bars(12,7,4,10,6)}</p><p>${bars(8,5,11,6)}</p>
+      <p class="doc-foot">DÉCLASSIFICATION À LA DISCRÉTION DU MJ</p></div>`;return}
   view.innerHTML=`<a href="#">← INDEX</a><h2>SESSION ${String(s.id).padStart(2,"0")} // ${s.cache?bars(10,4,12):esc(s.titre.toUpperCase())}</h2>${s.cache?"":`<p><small>${esc(s.resume)}</small></p>`}<div class="tabs"><button data-t="acces">ACCÈS APPLICATIONS</button><button data-t="save">SAUVEGARDE DES INFOS</button>${done(s)?'<button data-t="resume">RÉSUMÉ</button>':""}</div><div id="tab"></div>
     <div class="row sess-rz"><button id="rzs">EFFACER LA PROGRESSION DE LA SESSION</button></div>`;
   {let armed=false;$("#rzs").onclick=e=>{if(!armed){armed=true;e.target.textContent=`CONFIRMER : EFFACER LA SESSION ${String(s.id).padStart(2,"0")} ?`;return}
