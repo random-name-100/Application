@@ -113,6 +113,7 @@ tr.out td:nth-child(4){color:#ff3344}
 .classified .stamp{top:58px;right:8px;font-size:13px}
 h2 .redact,.card.classified .redact{background:#000;color:#000;box-shadow:0 0 0 1px #ffffff26,inset 0 0 0 1px #ffffff0d;text-shadow:none;border-radius:1px}
 .sess-rz{margin-top:18px;opacity:.8}.sess-rz button{font-size:12px}
+.mj-btns{display:flex;gap:6px;flex-wrap:wrap}.mj-btns button.on{border-color:#ffb000;color:#ffb000}
 .mj-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--dim)}
 .card .fin{opacity:1;text-shadow:0 0 8px var(--c)}
 .tk-wrap{position:relative}
@@ -246,6 +247,8 @@ h2 .redact,.card.classified .redact{background:#000;color:#000;box-shadow:0 0 0 
 .bv-dice{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.bv-dice i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border:2px solid #39ff6a;border-radius:5px;font-weight:bold;color:#fff}.bv-dice i.six{border-color:#ff3344;color:#ff3344;box-shadow:0 0 8px #ff3344}
 .bv-crit{border:2px solid #ff3344;color:#ff3344;padding:8px;font-weight:bold;letter-spacing:.08em;animation:fdb .6s 3}.bv-crit small{display:block;font-weight:normal;color:#ffb0b8}.bv-crit.ko{border-color:#ccc;color:#eee}
 .bt-help{display:block;margin-top:6px;color:#ffb000}
+.bt-fxref{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:6px;border:1px dashed #ff334499;font-size:10px;color:#ffb0b8}.bt-fxref b{color:#ff3344}
+.bt-fxon{display:flex;flex-direction:column;gap:2px;font-size:10px;color:#ff3344;margin:3px 0}.bt-fxon em{color:#ffb0b8}
 .bt-st{margin-top:6px;border-top:1px dashed var(--dim);padding-top:4px;width:100%}.bt-st summary{cursor:pointer;font-size:11px;letter-spacing:.08em}
 .bt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0}.bt-grid label{display:flex;flex-direction:column;font-size:9px;gap:2px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bt-grid input{width:100%;font:inherit;font-size:12px;background:#000;color:var(--c);border:1px solid var(--dim);padding:2px 4px;box-sizing:border-box}
 .bt-ch{display:block;font-size:9px;opacity:.7;margin:4px 0}.bt-crit{display:flex;gap:4px;margin:3px 0}.bt-crit select,.bt-crit input{font:inherit;font-size:11px;background:#000;color:var(--c);border:1px solid var(--dim);padding:2px}.bt-crit input{flex:1;min-width:0}
@@ -440,7 +443,8 @@ L'accès au sous-sol enfin déverrouillé, l'escouade plonge dans l'abîme. Ils 
    {groupe:"Étage 2",cams:[{nom:"Bureau",img:"Images/Session 2/CAM-02/e2-bureau.png"},{nom:"Salle Net",img:"Images/Session 2/CAM-02/e2-net.png"},{nom:"Accès toit",img:"Images/Session 2/CAM-02/e2-accestoit.png"}]},
    {groupe:"Toit",cams:[{nom:"Vue globale",img:"Images/Session 2/CAM-02/toit.png"}]}
   ]}]},
-/* cache:true = titre, sous-titre et résumé masqués façon dossier confidentiel (option disponible pour une future session) */
+/* cache:true = session classifiée par défaut : titre, sous-titre et résumé masqués, inaccessible aux joueurs (seul le MJ l'ouvre).
+   Le MJ peut classifier / déclassifier chaque session depuis l'onglet MJ (bouton 🔒 / 🔓), ce qui prime sur cette valeur. */
 {id:3,titre:"Café froid, nuage de fumée et sirènes ternes",resume:"La filature, le terminal et l'entrepôt",
  histoire:`Tandis que les gyrophares du NCPD encerclent le périmètre et embarquent les survivants des Metal Heads — dont le ravisseur de Juan au visage tuméfié et Lino Clark, le netrunner numéro deux du gang —, l'intervention prend une tournure politique. Le lieutenant Erik Macsol, vieux briscard du Precinct #1 et supérieur de Justhug et Glitch, débarque sur les lieux pour reprendre la main. S'il salue l'efficacité du coup de filet, il prévient ses deux hommes que la hiérarchie voit d'un très mauvais œil cette enquête non autorisée, et les convoque dès le lendemain au poste pour faire leurs dépositions. Le groupe se sépare alors pour panser ses plaies après cette nuit éprouvante.
 
@@ -621,13 +625,15 @@ Dernier badge autorisé avant l'incident : RA-SEC-0042 (badge externe, prestatai
     obst:["0,11","0,13","0,14","0,15","1,0","1,1","1,11","1,12","1,13","1,14","1,15","1,2","1,3","1,4","1,5","1,6","1,9","10,10","10,13","10,6","10,7","10,8","10,9","11,14","11,4","11,5","11,6","12,14","12,4","12,6","12,7","12,8","12,9","13,10","13,14","13,15","13,3","13,4","13,6","13,7","13,8","13,9","14,10","14,15","14,3","14,5","14,6","14,7","14,8","14,9","15,10","15,14","15,15","15,3","15,5","15,6","15,7","15,8","15,9","16,10","16,11","16,12","16,14","16,15","16,3","16,5","16,6","16,7","16,8","16,9","17,10","17,11","17,14","17,15","17,3","17,4","17,6","17,7","17,8","17,9","18,11","18,14","18,15","18,4","19,11","2,0","2,1","2,13","2,14","2,15","2,2","2,3","2,4","2,5","2,6","2,9","20,0","20,1","20,12","20,13","20,14","20,15","20,2","20,3","20,4","20,6","21,6","22,6","23,6","24,6","24,7","25,11","25,12","25,13","25,14","25,15","25,6","25,7","25,8","26,11","26,12","26,13","26,14","26,15","26,6","26,7","26,8","27,11","27,12","27,13","27,14","27,15","27,6","27,7","27,8","28,11","28,12","28,13","28,14","28,15","28,6","28,7","28,8","28,9","29,11","29,12","29,13","29,14","29,15","29,6","29,7","29,8","29,9","3,0","3,1","3,13","3,14","3,15","3,2","3,3","3,4","3,5","3,6","3,9","4,0","4,1","4,10","4,2","4,3","4,4","4,5","4,6","4,9","5,0","5,1","5,10","5,11","5,2","5,3","6,0","6,1","6,11","6,12","6,13","6,14","6,15","6,2","6,3","7,0","7,1","7,2","7,3","8,0","8,1","8,10","8,2","8,3","8,6","8,9","9,0","9,1","9,13","9,2","9,3"]},
   /* ---------- règles de combat (valeurs par défaut, modifiables) ----------
      base : chance de toucher (%) par zone, avant tout modificateur ; le corps est la zone la plus facile, la tête la plus difficile.
-     armure : % retirés par point de PA de la zone visée.     blesse : bonus (%) quand l'ennemi est sous 50 % de ses PV.
-     crit : bonus (%) par blessure critique — tous : sur toutes les zones ; zone : en plus sur la zone blessée ; immobile : en plus si jambe ou corps (l'ennemi ne peut plus bouger).
+     armure : % retirés par point de PA de la zone visée (2 → −2 % par PA).     blesse : bonus (%) quand l'ennemi est sous 50 % de ses PV.
+     crit : bonus (%) par blessure critique — tous : sur toutes les zones ; zone : en plus sur la zone blessée ; immobile : en plus si une jambe est touchée (l'ennemi ne peut plus bouger).
      conv : chance finale = chance de la zone + mult × (compétence + 1d10) ; mult par défaut, modifiable par le MJ pour chaque cible (STATS DE COMBAT).
-     min / max : bornes de la chance finale.   paDegats : l'armure de la zone est retirée des dégâts.   ablation : PA perdus par la zone à chaque tir qui la touche.
-     critTete : multiplicateur des dégâts quand une blessure critique (double 6) touche la tête.   neutralise : seuil de PV (fraction) sous lequel l'ennemi est neutralisé. */
+     min / max : bornes de la chance finale.   paDegats : l'armure est retirée des dégâts (false : l'armure ne joue que sur la chance de toucher).   ablation : PA perdus par la zone à chaque tir qui la touche.
+     effets : effets PERMANENTS des blessures critiques (double 6) — tete.degats : dégâts multipliés pour tout le combat ; corps.degats / corps.mouv : dégâts multipliés et mouvement multiplié ;
+       jambe : immobilisé ; bras : lâche son arme.   neutralise : seuil de PV (fraction) sous lequel l'ennemi est neutralisé. */
   combat:{base:{tir:{tete:25,corps:65,brasD:40,brasG:40,jambeD:45,jambeG:45},bagarre:{tete:35,corps:75,brasD:50,brasG:50,jambeD:50,jambeG:50}},
-    armure:1,blesse:15,crit:{tous:10,zone:25,immobile:10},conv:{mult:1},min:5,max:95,paDegats:true,ablation:1,critTete:2,neutralise:.01,
+    armure:2,blesse:15,crit:{tous:10,zone:25,immobile:10},conv:{mult:1},min:5,max:95,paDegats:false,ablation:1,neutralise:.01,
+    effets:{tete:{degats:2},corps:{degats:1.5,mouv:.5}},
     des:{tir:3,bagarre:1} /* nombre de d6 proposé par défaut (le joueur le modifie selon l'arme ou le coup) */}}]}
 ];
 /* ============ APPLICATIONS EN RÉSERVE (onglet MJ) ============
@@ -692,7 +698,9 @@ function reveal(app,idxs){
 const FIREBASE={apiKey:"AIzaSyBGeJ5Bv00E2W0wj0LeyYZzrGId5GTz4p4",authDomain:"beyond-human-campaign.firebaseapp.com",projectId:"beyond-human-campaign",
   storageBucket:"beyond-human-campaign.firebasestorage.app",messagingSenderId:"931899078066",appId:"1:931899078066:web:0f1bc67c2afaf725bfe0ab"};
 const FBU="https://www.gstatic.com/firebasejs/13.1.0/";
-const DONE={};
+const DONE={},CACHE={}; /* CACHE : état classifié choisi par le MJ (prioritaire sur cache:true du code) */
+const isCache=s=>s.id in CACHE?CACHE[s.id]:!!s.cache;
+try{Object.assign(CACHE,JSON.parse(localStorage.getItem("nr:cache")||"{}"))}catch(e){}
 /* SYNC.kind : "firebase" | "claude" | null (aucun stockage partagé) */
 const SYNC={kind:null,canWrite:false,user:null,set:null,login:null,logout:null};
 /* Documents de jeu partagés (application TRACK…) : SYNC.watch(col,id,cb) → désabonnement ; SYNC.put(col,id,data).
@@ -708,8 +716,8 @@ const nfound=(s,f)=>s.apps.reduce((n,a)=>n+a.files.filter((_,i)=>got(s,a,i,f)).l
 function refresh(){ /* ne coupe ni une application lancée ni une saisie en cours */
   if($("#app")||document.activeElement?.tagName==="INPUT")return;route(true)}
 function applySnap(list){
-  for(const k in DONE)delete DONE[k];
-  list.forEach(([id,v])=>{const m=String(id).match(/^s(\d+)$/);if(m&&v&&v.terminee)DONE[+m[1]]=true});
+  for(const k in DONE)delete DONE[k];for(const k in CACHE)delete CACHE[k];
+  list.forEach(([id,v])=>{const m=String(id).match(/^s(\d+)$/);if(m&&v&&v.terminee)DONE[+m[1]]=true;if(m&&v&&typeof v.cache==="boolean")CACHE[+m[1]]=v.cache});
   refresh()}
 const timeout=(p,ms)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error("timeout")),ms))]);
 async function initFirebase(){
@@ -719,7 +727,7 @@ async function initFirebase(){
     F.onSnapshot(F.collection(db,"sessions"),snap=>{if(SYNC.kind==="claude")return;applySnap(snap.docs.map(d=>[d.id,d.data()]));if(first){first=false;ok()}},
       e=>{if(first){first=false;ko(e)}})});
   Object.assign(SYNC,{kind:"firebase",
-    set:(s,v)=>F.setDoc(F.doc(db,"sessions","s"+s.id),{terminee:v,maj:Date.now()}),
+    set:(s,o)=>F.setDoc(F.doc(db,"sessions","s"+s.id),{...o,maj:Date.now()}),
     login:(e,pw)=>U.signInWithEmailAndPassword(auth,e,pw),logout:()=>U.signOut(auth),
     watch:(c,i,cb)=>F.onSnapshot(F.doc(db,c,i),d=>cb(d.exists()?d.data():null),e=>{console.warn("lecture",c,i,e.code);cb(null,e)}),
     put:(c,i,d)=>F.setDoc(F.doc(db,c,i),d)});
@@ -731,7 +739,7 @@ async function initClaude(){
   const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
   if(!db)throw new Error("no db");
   const owner=user?await user.isOwner():false;
-  Object.assign(SYNC,{kind:"claude",canWrite:owner,set:(s,v)=>db.collection("sessions").doc("s"+s.id).set({terminee:v,maj:Date.now()}),
+  Object.assign(SYNC,{kind:"claude",canWrite:owner,set:(s,o)=>db.collection("sessions").doc("s"+s.id).set({...o,maj:Date.now()}),
     watch:(c,i,cb)=>db.doc(c+"/"+i).onSnapshot(d=>cb(d.exists?d.data():null),e=>cb(null,e)),put:(c,i,d)=>db.doc(c+"/"+i).set(d)});
   db.collection("sessions").onSnapshot(snap=>applySnap(snap.docs.map(d=>[d.id,d.data()])),()=>{});
   refresh()}
@@ -754,7 +762,7 @@ function home(){
   const u=ST.get("unl"),f=ST.get("files");
   view.innerHTML=`<h2>▓ SÉLECTION DE SESSION</h2><div class="sg">${SESSIONS.map(s=>{
     const nf=nfound(s,f),tf=s.apps.reduce((n,a)=>n+a.files.length,0);
-    if(s.cache)return `<${mjOk?`a href="#session-${s.id}"`:`div aria-disabled="true"`} class="card classified${mjOk?"":" locked"}"><span class="stamp">CLASSIFIÉ</span><small class="doc-head">DOSSIER NC-2045-${String(s.id).padStart(2,"0")} // DIFFUSION RESTREINTE</small><b>SESSION ${String(s.id).padStart(2,"0")}</b><span>${bars(14,6,9)}</span><small>${bars(4,11,7)}</small><small>${mjOk?"▓ ACCÈS MJ AUTORISÉ":"ACCÈS : HABILITATION NIVEAU 5 REQUISE"}</small></${mjOk?"a":"div"}>`;
+    if(isCache(s))return `<${mjOk?`a href="#session-${s.id}"`:`div aria-disabled="true"`} class="card classified${mjOk?"":" locked"}"><span class="stamp">CLASSIFIÉ</span><small class="doc-head">DOSSIER NC-2045-${String(s.id).padStart(2,"0")} // DIFFUSION RESTREINTE</small><b>SESSION ${String(s.id).padStart(2,"0")}</b><span>${bars(14,6,9)}</span><small>${bars(4,11,7)}</small><small>${mjOk?"▓ ACCÈS MJ AUTORISÉ":"ACCÈS : HABILITATION NIVEAU 5 REQUISE"}</small></${mjOk?"a":"div"}>`;
     return `<a class="card" href="#session-${s.id}"><b>SESSION ${String(s.id).padStart(2,"0")}</b><span>${esc(s.titre)}</span><small>${esc(s.resume)}</small><small>APPS ${s.apps.filter(a=>done(s)||u[a.id]).length}/${s.apps.length} · FICHIERS ${nf}/${tf}</small>${done(s)?'<small class="fin">▓ SESSION TERMINÉE</small>':""}</a>`}).join("")}</div>
   <div class="row"><button id="rz">EFFACER LA PROGRESSION GÉNÉRALE</button><a href="#carte"><button>🗺 CARTE</button></a><a href="#mj"><button>⚿ ACCÈS MJ</button></a></div>`;
   let armed=false;$("#rz").onclick=e=>{if(!armed){armed=true;e.target.textContent="CONFIRMER L’EFFACEMENT DE TOUTE LA PROGRESSION ?";return}clearProgress(null);home()}}
@@ -787,7 +795,7 @@ function mj(){
     else head=`<p><small>CLÔTURER UNE SESSION DÉVERROUILLE TOUTES SES APPLICATIONS ET TOUS SES FICHIERS POUR TOUS CEUX QUI CONSULTENT LA PAGE.</small></p>`
       +(SYNC.kind==="firebase"?`<div class="row"><small style="flex:1">CONNECTÉ : ${esc(SYNC.user.email||"")}</small><button id="lo">DÉCONNEXION</button></div>`:"");
     const can=SYNC.kind&&SYNC.canWrite;
-    clo.innerHTML=head+SESSIONS.map(s=>`<div class="mj-row"><span>SESSION ${String(s.id).padStart(2,"0")} — ${s.cache?"[CLASSIFIÉE]":esc(s.titre)}<br><small>${done(s)?"▓ TERMINÉE"+(s.terminee?" (FIXÉE DANS LE CODE)":""):"EN COURS"}</small></span>${can&&!s.terminee?`<button data-s="${s.id}">${done(s)?"↺ ROUVRIR":"▓ TERMINER LA SESSION"}</button>`:""}</div>`).join("")+'<div class="msg" id="cm"></div>';
+    clo.innerHTML=head+SESSIONS.map(s=>`<div class="mj-row"><span>SESSION ${String(s.id).padStart(2,"0")} — ${esc(s.titre)}<br><small>${done(s)?"▓ TERMINÉE"+(s.terminee?" (FIXÉE DANS LE CODE)":""):"EN COURS"} · ${isCache(s)?"🔒 CLASSIFIÉE (INACCESSIBLE AUX JOUEURS)":"🔓 ACCESSIBLE"}</small></span><span class="mj-btns"><button data-c="${s.id}" class="${isCache(s)?"on":""}">${isCache(s)?"🔓 DÉCLASSIFIER":"🔒 CLASSIFIER"}</button>${can&&!s.terminee?`<button data-s="${s.id}">${done(s)?"↺ ROUVRIR":"▓ TERMINER LA SESSION"}</button>`:""}</span></div>`).join("")+'<div class="msg" id="cm"></div>';
     const lb=$("#lb",clo);
     if(lb){const go=async()=>{const e=$("#le").value.trim(),pw=$("#lp").value;if(!e||!pw)return;lb.disabled=true;$("#lm").textContent="CONNEXION…";
         try{await SYNC.login(e,pw);document.activeElement?.blur();cloture()}
@@ -797,10 +805,14 @@ function mj(){
             :/too-many-requests/.test(c)?"░ TROP DE TENTATIVES — RÉESSAYER PLUS TARD":"░ ÉCHEC DE CONNEXION : "+c}};
       lb.onclick=go;$("#lp").onkeydown=e=>{if(e.key==="Enter")go()}}
     const lo=$("#lo",clo);if(lo)lo.onclick=async()=>{await SYNC.logout();cloture()};
+    clo.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{const s=SESSIONS.find(x=>x.id===+b.dataset.c),v=!isCache(s);b.disabled=true;
+      try{if(can)await SYNC.set(s,{terminee:!!DONE[s.id],cache:v});CACHE[s.id]=v;if(!can){try{localStorage.setItem("nr:cache",JSON.stringify(CACHE))}catch(e){}}
+        cloture();$("#cm").textContent=(v?"🔒 SESSION CLASSIFIÉE : INACCESSIBLE AUX JOUEURS":"🔓 SESSION DÉCLASSIFIÉE : ACCESSIBLE À TOUS")+(can?"":" (CET APPAREIL SEULEMENT : AUCUN STOCKAGE PARTAGÉ)")}
+      catch(e){b.disabled=false;const c=e&&e.code||"";$("#cm").textContent=/permission/.test(c)?"░ REFUSÉ : CE COMPTE N’EST PAS LE COMPTE MJ":"░ ÉCHEC : "+(c||"ERREUR")}});
     clo.querySelectorAll("[data-s]").forEach(b=>{let armed=false;b.onclick=async()=>{
       const s=SESSIONS.find(x=>x.id===+b.dataset.s),v=!done(s);
       if(!armed){armed=true;b.textContent=v?"CONFIRMER : TOUT DÉVERROUILLER ?":"CONFIRMER LA RÉOUVERTURE ?";return}
-      b.disabled=true;try{await SYNC.set(s,v);if(v)DONE[s.id]=true;else delete DONE[s.id];cloture();$("#cm").textContent=v?"▓ SESSION TERMINÉE — VISIBLE PAR TOUS":"SESSION ROUVERTE"}
+      b.disabled=true;try{await SYNC.set(s,{terminee:v,cache:isCache(s)});if(v)DONE[s.id]=true;else delete DONE[s.id];cloture();$("#cm").textContent=v?"▓ SESSION TERMINÉE — VISIBLE PAR TOUS":"SESSION ROUVERTE"}
       catch(e){b.disabled=false;const c=e&&e.code||"";$("#cm").textContent=/permission/.test(c)?"░ REFUSÉ : CE COMPTE N’EST PAS LE COMPTE MJ (VÉRIFIER L’UID DANS LES RÈGLES FIRESTORE)":"░ ÉCHEC : "+(c||"ERREUR")}}})}
   cloture();
   const tab=$("#tab");
@@ -813,11 +825,11 @@ function mj(){
 
 const TAB={};
 function session(s){
-  if(s.cache&&!mjOk){ /* session classifiée : réservée au MJ */
+  if(isCache(s)&&!mjOk){ /* session classifiée : réservée au MJ */
     view.innerHTML=`<a href="#">← INDEX</a><div class="dossier" style="margin-top:14px"><span class="stamp">CLASSIFIÉ</span><div class="doc-head">NIGHT CITY // DOSSIER NC-2045-${String(s.id).padStart(2,"0")} // TOP SECRET</div>
       <p><b>░ ACCÈS REFUSÉ</b></p><p>Ce dossier est verrouillé. Habilitation niveau 5 requise.</p><p>${bars(12,7,4,10,6)}</p><p>${bars(8,5,11,6)}</p>
       <p class="doc-foot">DÉCLASSIFICATION À LA DISCRÉTION DU MJ</p></div>`;return}
-  view.innerHTML=`<a href="#">← INDEX</a><h2>SESSION ${String(s.id).padStart(2,"0")} // ${s.cache?bars(10,4,12):esc(s.titre.toUpperCase())}</h2>${s.cache?"":`<p><small>${esc(s.resume)}</small></p>`}<div class="tabs"><button data-t="acces">ACCÈS APPLICATIONS</button><button data-t="save">SAUVEGARDE DES INFOS</button>${done(s)?'<button data-t="resume">RÉSUMÉ</button>':""}</div><div id="tab"></div>
+  view.innerHTML=`<a href="#">← INDEX</a><h2>SESSION ${String(s.id).padStart(2,"0")} // ${isCache(s)?bars(10,4,12):esc(s.titre.toUpperCase())}</h2>${isCache(s)?"":`<p><small>${esc(s.resume)}</small></p>`}<div class="tabs"><button data-t="acces">ACCÈS APPLICATIONS</button><button data-t="save">SAUVEGARDE DES INFOS</button>${done(s)?'<button data-t="resume">RÉSUMÉ</button>':""}</div><div id="tab"></div>
     <div class="row sess-rz"><button id="rzs">EFFACER LA PROGRESSION DE LA SESSION</button></div>`;
   {let armed=false;$("#rzs").onclick=e=>{if(!armed){armed=true;e.target.textContent=`CONFIRMER : EFFACER LA SESSION ${String(s.id).padStart(2,"0")} ?`;return}
     clearProgress(s);session(s);$("#rzs").textContent="▓ PROGRESSION DE LA SESSION EFFACÉE"}}
@@ -851,7 +863,7 @@ function session(s){
 
   function resume(){
     document.body.classList.remove("wide");
-    if(s.cache){tab.innerHTML=`<div class="dossier"><span class="stamp">CLASSIFIÉ</span><div class="doc-head">NIGHT CITY // DOSSIER NC-2045-${String(s.id).padStart(2,"0")} // TOP SECRET — DIFFUSION RESTREINTE</div>
+    if(isCache(s)){tab.innerHTML=`<div class="dossier"><span class="stamp">CLASSIFIÉ</span><div class="doc-head">NIGHT CITY // DOSSIER NC-2045-${String(s.id).padStart(2,"0")} // TOP SECRET — DIFFUSION RESTREINTE</div>
       <p><b>OBJET :</b> ${bars(9,5,13)}</p><p><b>RÉF. OPÉRATION :</b> ${bars(6,8)}</p>
       <p>${bars(12,7,4,10,6,9,5,11,8,3,7,12,6)}</p><p>${bars(8,5,11,6,9,4,12,7,5,10)}</p><p>${bars(10,6,8,3,9,12,5,7)}</p>
       <p class="doc-foot">DOCUMENT EXPURGÉ — DÉCLASSIFICATION À LA DISCRÉTION DU MJ</p></div>`;return}
@@ -1385,7 +1397,15 @@ RUN.battle=(root,app)=>{
   const ZDOG={tete:"TÊTE",corps:"CORPS",brasD:"PATTE AV. D",brasG:"PATTE AV. G",jambeD:"PATTE AR. D",jambeG:"PATTE AR. G"},zName=(e,z)=>(e&&e.kind==="chien"?ZDOG:ZL)[z]||z;
   const neut=e=>pvMax(e)!=null&&pvOf(e)<=pvMax(e)*(CB?CB.neutralise:0);
   const paOf=(e,z)=>e.pa&&e.pa[z]!=null?e.pa[z]:((cfgOf(e.id).pa||{})[z]||0),paAll=e=>Object.fromEntries(ZN.map(([z])=>[z,paOf(e,z)]));
-  const crits=e=>e.crits||[],immZ=z=>/^(jambe|corps)/.test(z),immob=e=>crits(e).some(k=>immZ(k.z)),blesse=e=>pvMax(e)!=null&&pvOf(e)<pvMax(e)*.5;
+  const crits=e=>e.crits||[],immZ=z=>/^jambe/.test(z),immob=e=>crits(e).some(k=>immZ(k.z)),blesse=e=>pvMax(e)!=null&&pvOf(e)<pvMax(e)*.5;
+  /* effets permanents des blessures critiques */
+  const EF=()=>CB.effets||{tete:{degats:2},corps:{degats:1.5,mouv:.5}},hasC=(e,re)=>crits(e).some(k=>re.test(k.z)),desarme=e=>hasC(e,/^bras/);
+  const dmgMult=(e,extraZ)=>{const t=hasC(e,/^tete/)||extraZ==="tete",c=hasC(e,/^corps/)||extraZ==="corps";return (t?EF().tete.degats:1)*(c?EF().corps.degats:1)};
+  const mouvMult=e=>hasC(e,/^corps/)?EF().corps.mouv:1;
+  const fx=e=>[immob(e)?["⛓","IMMOBILISÉ","jambe touchée : ne peut plus bouger"]:null,desarme(e)?["✋","DÉSARMÉ","bras touché : a lâché son arme"]:null,
+    hasC(e,/^tete/)?["☠","DÉGÂTS ×"+EF().tete.degats,"tête touchée : dégâts doublés pour tout le combat"]:null,
+    hasC(e,/^corps/)?["🐢","MOUV ×"+EF().corps.mouv+" · DÉGÂTS ×"+EF().corps.degats,"corps touché : mouvement diminué, dégâts ×"+EF().corps.degats]:null].filter(Boolean);
+  const fxRef=()=>`<div class="bt-fxref"><b>⚠ BLESSURES CRITIQUES (double 6 aux dégâts) — effets permanents</b><span>⛓ <b>Jambe</b> : immobilisé</span><span>✋ <b>Bras</b> : lâche son arme</span><span>☠ <b>Tête</b> : dégâts ×${EF().tete.degats} pour tout le combat</span><span>🐢 <b>Corps</b> : mouvement ×${EF().corps.mouv}, dégâts ×${EF().corps.degats}</span></div>`;
   const clampP=p=>Math.max(CB.min,Math.min(CB.max,Math.round(p)));
   function chance(e,act,z){let p=CB.base[act][z]+(+e.mod||0)-paOf(e,z)*CB.armure;if(blesse(e))p+=CB.blesse;
     crits(e).forEach(k=>{p+=CB.crit.tous;if(k.z===z)p+=CB.crit.zone;if(immZ(k.z))p+=CB.crit.immobile});return clampP(p)}
@@ -1405,7 +1425,7 @@ RUN.battle=(root,app)=>{
     return D}
   const can=id=>id.startsWith("e")?isMJ()&&role==="mj":id===role;
   const mouvOf=id=>id.startsWith("e")?((main||defMain()).enn.find(e=>e.id===id)||{}).mouv||6:(toks[id]&&toks[id].mouv)||null;
-  const rest=id=>{const m=mouvOf(id);if(!m)return 0;if(CB&&id.startsWith("e")){const e=(main||defMain()).enn.find(x=>x.id===id);if(e&&(immob(e)||neut(e)))return 0}const u=id.startsWith("e")?usedOf((main||defMain()).enn.find(e=>e.id===id)):usedOf(toks[id]);return Math.max(0,2*m-u)};
+  const rest=id=>{const m=mouvOf(id);if(!m)return 0;if(CB&&id.startsWith("e")){const e=(main||defMain()).enn.find(x=>x.id===id);if(e&&(immob(e)||neut(e)))return 0}const u=id.startsWith("e")?usedOf((main||defMain()).enn.find(e=>e.id===id)):usedOf(toks[id]);const k=CB&&id.startsWith("e")?mouvMult((main||defMain()).enn.find(x=>x.id===id)||{}):1;return Math.max(0,Math.floor(2*m*k)-u)};
   async function move(id,c,r,cost){busy=true;try{
       if(id.startsWith("e")){const m=JSON.parse(JSON.stringify(main||defMain()));const e=m.enn.find(x=>x.id===id);e.used=usedOf(e)+cost;e.t=m.tour;e.c=c;e.r=r;await SYNC.put("traque",ID+"-main",{...m,maj:Date.now()})}
       else{const t=toks[id]||{};await SYNC.put("traque",ID+"-"+id,{...t,c,r,v:LV,mouv:t.mouv||mouvOf(id),used:usedOf(t)+cost,t:tour(),dir:t.dir||0,maj:Date.now()})}
@@ -1500,7 +1520,7 @@ RUN.battle=(root,app)=>{
         <circle cx="${x}" cy="${y}" r="${C*.44}" fill="none" stroke="${col}" stroke-width="3"/>
         <text x="${x}" y="${y+C*.44+12}" font-size="10" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="monospace" font-weight="bold">${esc(nm)}</text>
         ${ko?`<path d="M${x-C*.4} ${y-C*.4}L${x+C*.4} ${y+C*.4}M${x+C*.4} ${y-C*.4}L${x-C*.4} ${y+C*.4}" stroke="#000" stroke-width="5"/><path d="M${x-C*.4} ${y-C*.4}L${x+C*.4} ${y+C*.4}M${x+C*.4} ${y-C*.4}L${x-C*.4} ${y+C*.4}" stroke="#ff3344" stroke-width="3"/>`:""}
-        ${en&&CB&&!ko&&crits(E).length?boneSVG(x+C*.36,y+C*.36):""}
+        ${en&&CB&&!ko&&crits(E).length?boneSVG(x+C*.36,y+C*.36)+`<text x="${x-C*.36}" y="${y+C*.5}" font-size="10" text-anchor="middle">${fx(E).map(f=>f[0]).join("")}</text>`:""}
         ${mjv?`<rect x="${x-C*.45}" y="${y-C*.62}" width="${C*.9}" height="5" fill="#000"/><rect x="${x-C*.45}" y="${y-C*.62}" width="${C*.9*Math.max(0,pvOf(E)/pvMax(E))}" height="5" fill="${pvOf(E)/pvMax(E)>=.5?"#39ff6a":"#ffb000"}"/>`:""}</g>`});
     h=h.replace(/font-size="10" text-anchor="middle" fill="#fff"/g,'font-size="9" text-anchor="middle" fill="#fff"');
     lay.innerHTML=h}
@@ -1510,7 +1530,7 @@ RUN.battle=(root,app)=>{
     if(hit&&CB&&hit.startsWith("e")&&roleOf(role)){actMenu(hit,scr);return}
     if(hit){if(can(hit)){if(!mouvOf(hit)){sel=null;msg="Indiquez d'abord votre MOUV dans le panneau"}else{sel=sel===hit?null:hit;msg=""}}else{msg=hit.startsWith("e")?"Seul le MJ déplace les ennemis":"Ce jeton appartient à un autre joueur";sel=null}draw();render();return}
     if(sel&&can(sel)&&!busy){const R2=reach(sel,Math.floor(rest(sel)/2)),d=R2.get(K(c,r));if(d){move(sel,c,r,d*2);return}
-      const se=sel.startsWith("e")&&CB?enOf(sel):null;msg=se&&immob(se)?"Blessure critique : cet ennemi ne peut plus bouger":rest(sel)<2?"Plus de mouvement ce tour-ci":"Case hors de portée ou bloquée";render();return}
+      const se=sel.startsWith("e")&&CB?enOf(sel):null;msg=se&&immob(se)?"Blessure critique à la jambe : cet ennemi ne peut plus bouger":rest(sel)<2?"Plus de mouvement ce tour-ci":"Case hors de portée ou bloquée";render();return}
     sel=null;draw()}
   /* ---------- combat : menu d'action, fenêtre de visée, jets ---------- */
   const enOf=id=>(main||defMain()).enn.find(e=>e.id===id);
@@ -1551,11 +1571,11 @@ RUN.battle=(root,app)=>{
     const fig=`<svg viewBox="0 0 300 470" class="bv-svg">${cf.cible?`<image href="${esc(cf.cible)}" width="300" height="470" preserveAspectRatio="xMidYMid meet"/>`:silh(dog,e,im)}
       ${ZN.map(([z])=>{const [x,y,w,h]=(cf.zones&&cf.zones[z])||L[z],p=chance(e,act,z),cr=crits(e).some(k=>k.z===z);
         return `<g class="bv-z${vats.z===z?" on":""}${lock&&vats.z!==z?" off":""}" data-z="${z}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${x+w/2}" y="${y+14}" class="bv-l">${dog&&ZSHORT[z]?ZSHORT[z]:ZL[z]}${cr?" ⚠":""}</text><text x="${x+w/2}" y="${y+h-10}" class="bv-p">${p}%</text></g>`}).join("")}</svg>`;
-    const tags=`${ko?`<span class="bt-tag ko">☠ NEUTRALISÉ</span>`:""}${!ko&&blesse(e)?`<span class="bt-tag">BLESSÉ</span>`:""}${immob(e)?`<span class="bt-tag">⛓ IMMOBILISÉ</span>`:""}${crits(e).map(k=>`<span class="bt-tag crit">⚠ ${esc(zName(e,k.z))}</span>`).join("")}`;
+    const tags=`${ko?`<span class="bt-tag ko">☠ NEUTRALISÉ</span>`:""}${!ko&&blesse(e)?`<span class="bt-tag">BLESSÉ</span>`:""}${fx(e).map(([i,t,d])=>`<span class="bt-tag crit" title="${esc(d)}">${i} ${t}</span>`).join("")}`;
     let pan=`<div class="bv-st">${pv!=null?`<div class="bv-pv"><i style="width:${pv*100}%;background:${pv>=.5?"#39ff6a":"#ffb000"}"></i></div>`:""}<div>${tags}</div></div>`;
     const z=vats.z;
     if(!z)pan+=`<p class="bv-hint">▶ Choisissez la zone visée en touchant un cadre vert. Le pourcentage est la chance de toucher avant votre jet.</p>
-      <small>Corps : zone la plus facile · tête : la plus difficile. L'armure réduit la chance ; un ennemi blessé ou victime d'une blessure critique est plus facile à toucher.</small>`;
+      <small>Corps : zone la plus facile · tête : la plus difficile. Chaque point d'armure (PA) de la zone retire ${CB.armure} % ; un ennemi blessé ou victime d'une blessure critique est plus facile à toucher.</small>${fxRef()}`;
     else{pan+=`<p>ZONE VISÉE : <b>${esc(zName(e,z))}</b> — chance de base <b>${vats.base??chance(e,act,z)} %</b></p>`;
       if(vats.step==="zone")pan+=`<label class="bv-in">COMPÉTENCE ${act==="tir"?"(ex. RÉF + arme)":"(ex. DEX + bagarre)"} <input type="number" class="bv-sk" value="${esc(vats.skill)}" placeholder="0"></label>
         <button class="bv-go" data-v="att">🎲 LANCER 1D10 + COMPÉTENCE</button><small>Chance finale = base + ${multOf(e)} × (compétence + 1d10) %, puis tirage sur 100 : touché si le tirage est inférieur ou égal.</small>`;
@@ -1565,9 +1585,9 @@ RUN.battle=(root,app)=>{
         <small>Selon l'arme ou le coup. Un double 6 provoque une blessure critique${z==="tete"?" : à la tête, les dégâts sont doublés":""}.</small>`;
       if(vats.step==="spin2")pan+=`<div class="bv-roll">DÉGÂTS : <b class="bv-spin">…</b></div>`;
       if(vats.step==="done"){const d=vats;pan+=`<div class="bv-res"><div class="bv-dice">${d.dice.map(v=>`<i class="${v===6?"six":""}">${v}</i>`).join("")}</div>
-        TOTAL <b>${d.sum}</b>${d.mult>1?` × ${d.mult} (critique à la tête) = <b>${d.brut}</b>`:""}${CB.paDegats?` − armure ${d.pa}`:""} → <b class="ok">${d.net} DÉGÂT(S) INFLIGÉ(S)</b>
+        TOTAL <b>${d.sum}</b>${d.mult>1?` × ${d.mult} (blessures critiques) = <b>${d.brut}</b>`:""}${CB.paDegats?` − armure ${d.pa}`:""} → <b class="ok">${d.net} DÉGÂT(S) INFLIGÉ(S)</b>
         ${d.abl?`<br><small>L'armure de la zone perd ${d.abl} PA.</small>`:""}</div>
-        ${d.crit?`<div class="bv-crit">⚠ BLESSURE CRITIQUE — ${esc(zName(e,z))}${immZ(z)?" : la cible ne peut plus bouger":""}<small>Le MJ en précise la nature.</small></div>`:""}
+        ${d.crit?`<div class="bv-crit">⚠ BLESSURE CRITIQUE — ${esc(zName(e,z))} : ${/^jambe/.test(z)?"la cible est immobilisée":/^bras/.test(z)?"la cible lâche son arme":z==="tete"?`dégâts ×${EF().tete.degats} pour tout le combat`:`mouvement ×${EF().corps.mouv} et dégâts ×${EF().corps.degats}`}<small>Effet permanent. Le MJ précise la nature de la blessure.</small></div>`:""}
         ${ko?`<div class="bv-crit ko">☠ CIBLE NEUTRALISÉE</div>`:""}`}
       if(/miss|done/.test(vats.step))pan+=`<div class="row">${ko?"":`<button data-v="again">↺ NOUVELLE ATTAQUE</button>`}<button data-v="x">FERMER</button></div>`;
       else if(vats.step==="zone")pan+=`<div class="row"><button data-v="unz">◀ CHANGER DE ZONE</button></div>`}
@@ -1589,7 +1609,7 @@ RUN.battle=(root,app)=>{
       if(hit){GX.ok();renderVats()}else{GX.buzz();mutE(V.eid,()=>{},{par:roleOf(role).nom,cible:e.nom,act:V.act,z:V.z,fin,d100,hit:false})}})}
   function doDmg(){const V=vats,e=enOf(V.eid);if(!e)return;const n=Math.max(1,Math.min(12,parseInt(V.nd,10)||1));lsS(SK(V.act)+":d",String(n));
     const dice=Array.from({length:n},()=>1+Math.floor(Math.random()*6)),crit=dice.filter(d=>d===6).length>=2,sum=dice.reduce((a,b)=>a+b,0),
-      mult=crit&&V.z==="tete"?CB.critTete:1,brut=sum*mult,pa=paOf(e,V.z),net=CB.paDegats?Math.max(0,brut-pa):brut,abl=V.act==="tir"&&CB.ablation?Math.min(pa,CB.ablation):0,z=V.z;
+      mult=dmgMult(e,crit?V.z:null),brut=Math.floor(sum*mult),pa=paOf(e,V.z),net=CB.paDegats?Math.max(0,brut-pa):brut,abl=V.act==="tir"&&CB.ablation?Math.min(pa,CB.ablation):0,z=V.z;
     V.step="spin2";renderVats();spin(n,6,()=>{Object.assign(V,{dice,crit,sum,mult,brut,pa,net,abl,step:"done"});
       if(crit)GX.buzz(160,.35,"sawtooth");else GX.ok();
       mutE(V.eid,q=>{const mx=pvMax(q);if(mx!=null){q.pvmax=mx;q.pv=Math.max(0,pvOf(q)-net)}q.pa=paAll(q);q.pa[z]=Math.max(0,pa-abl);
@@ -1615,18 +1635,18 @@ RUN.battle=(root,app)=>{
         ${m?`<div class="bt-bar"><i style="width:${mx?Math.max(0,(mx-u)/mx*100):0}%"></i><em>${Math.max(0,mx-u)} / ${mx} m</em></div>`:`<small class="warn">Indiquez votre MOUV pour pouvoir vous déplacer.</small>`}
         <div class="tk-ctl"><small>VUE (CÔNE DE 30°)</small><button data-vue="-45" title="Tourner à gauche">⟲ 45°</button><button data-vue="-15">⟲</button><b>${Math.round(t.dir||0)}°</b><button data-vue="15">⟳</button><button data-vue="45" title="Tourner à droite">⟳ 45°</button></div>
         <small>Touchez votre jeton, puis une case en surbrillance (distance indiquée en mètres). Le cône montre votre ligne de vue, bloquée par les obstacles.</small>
-        ${CB?`<small class="bt-help">⚔ Touchez un ennemi dans votre cône de vue pour <b>tirer</b>, ou sur une case voisine pour <b>bagarrer</b>.</small>`:""}</div>`}
+        ${CB?`<small class="bt-help">⚔ Touchez un ennemi dans votre cône de vue pour <b>tirer</b>, ou sur une case voisine pour <b>bagarrer</b>.</small>${fxRef()}`:""}</div>`}
     if(mj){if(!isMJ())h+=`<p class="warn"><small>${SYNC.kind==="firebase"?"CONNECTEZ-VOUS AVEC LE COMPTE MJ DANS ⚿ ACCÈS MJ.":"SEUL LE PROPRIÉTAIRE DE LA PAGE PEUT ÊTRE MJ."}</small></p>`;
       const m=main||defMain();
       h+=`<div class="tk-box"><b>▓ CONTRÔLE MJ</b>${m.enn.map(e=>`<div class="tk-car"><span style="color:${(KIND[e.kind]||KIND.ennemi).col}">■ ${esc(e.nom)}</span><span class="tk-ctl"><button data-rot="${e.id}" title="Tourner le regard">↻</button><small>MOUV</small><button data-mv="${e.id}" data-d="-1">−</button><b>${e.mouv}</b><button data-mv="${e.id}" data-d="1">+</button>
-          <small>${Math.max(0,2*e.mouv-usedOf(e))} m</small><button data-del="${e.id}" title="Retirer">✕</button></span>
+          <small>${rest(e.id)} m</small><button data-del="${e.id}" title="Retirer">✕</button></span>
           ${pvMax(e)!=null?`<span class="tk-ctl bt-pv"><small>PV</small><button data-pv="${e.id}" data-d="-5">−5</button><button data-pv="${e.id}" data-d="-1">−1</button>
             <span class="bt-pvbar"><i style="width:${Math.max(0,pvOf(e)/pvMax(e)*100)}%;background:${pvOf(e)/pvMax(e)>=.5?"#39ff6a":"#ffb000"}"></i><em>${pvOf(e)} / ${pvMax(e)}${pvOf(e)<=0?" ☠":""}</em></span>
             <button data-pv="${e.id}" data-d="1">+1</button><button data-pv="${e.id}" data-d="5">+5</button></span>`:""}${CB&&e.kind!=="enfant"?statsHTML(e):""}</div>`).join("")}
         <div class="row"><button data-a="add">＋ ENNEMI</button>${FOND?`<button data-a="edit" class="bt-edit ${edit?"on":""}">✎ OBSTACLES — CASES INFRANCHISSABLES ${edit?"(ACTIF)":""}</button>`:`<button data-a="shut">${m.rideau?"FERMER":"OUVRIR"} LE RIDEAU</button>`}</div>
         ${FOND?`<small class="${edit?"warn":""}">${edit?"MODE OBSTACLES ACTIF : touchez une case pour la rendre infranchissable (hachurée) ou la libérer. Les cases hachurées bloquent les déplacements et les lignes de vue.":"Les obstacles de la carte (béton, mobilier, murs) sont pré-marqués ; ✎ OBSTACLES pour les afficher et les corriger."}</small>`:""}
         <div class="row"><button data-a="turn" class="tk-go">▶ NOUVEAU TOUR (${m.tour+1})</button></div>
-        <div class="row"><button data-a="reset">↺ RÉINITIALISER LE COMBAT</button>${CB?`<button data-clog="1">EFFACER LE JOURNAL</button>`:""}</div><small>Touchez un ennemi puis une case pour le déplacer.${CB?" Un ennemi avec une blessure critique aux jambes ou au corps ne peut plus bouger.":""}</small></div>`}
+        <div class="row"><button data-a="reset">↺ RÉINITIALISER LE COMBAT</button>${CB?`<button data-clog="1">EFFACER LE JOURNAL</button>`:""}</div><small>Touchez un ennemi puis une case pour le déplacer.${CB?" Blessures critiques : jambe = immobilisé, bras = désarmé, tête = dégâts ×2 pour tout le combat, corps = mouvement ÷2 et dégâts ×1,5.":""}</small></div>`}
     h+=`<div class="msg">${esc(msg)}</div>`;
     if(CB){const lg=((main||{}).log||[]).slice(-8).reverse();h+=`<div class="tk-box bt-log"><b>▓ JOURNAL DE COMBAT</b>${lg.map(l=>`<div class="${l.crit?"crit":l.hit?"hit":"miss"}"><small>T${l.tour}</small> ${esc(l.par)} ${l.act==="tir"?"🔫":"👊"} ${esc(l.cible)} · ${esc(ZL[l.z]||"")} — ${l.fin} % / ${l.d100} → ${l.hit?`touché, ${l.dmg} dégât(s)${l.crit?" · ⚠ BLESSURE CRITIQUE":""}`:"raté"}</div>`).join("")||"<small>Aucune attaque pour l'instant.</small>"}</div>`}
     h+=`<div class="tk-box tk-leg"><b>▓ LÉGENDE</b>
@@ -1669,12 +1689,12 @@ RUN.battle=(root,app)=>{
         await putMain(defMain());for(const [i,ro] of ROLES.entries()){const t=toks[ro.id]||{};await SYNC.put("traque",ID+"-"+ro.id,{c:DEF_P[i][0],r:DEF_P[i][1],v:LV,mouv:t.mouv||null,used:0,t:1,dir:0,maj:Date.now()})}sel=null;msg="▓ COMBAT RÉINITIALISÉ"}}}
   side.addEventListener("focusout",()=>setTimeout(()=>{if(pendR&&!side.contains(document.activeElement)){pendR=false;render()}},0));
   /* panneau MJ : statistiques de combat d'un ennemi */
-  function statsHTML(e){const tg=`${neut(e)?" ☠":""}${blesse(e)&&!neut(e)?" · BLESSÉ":""}${immob(e)?" · ⛓":""}${crits(e).length?` · ⚠${crits(e).length}`:""}${crits(e).some(k=>!k.txt)?" · À RENSEIGNER":""}`;
+  function statsHTML(e){const tg=`${neut(e)?" ☠":""}${blesse(e)&&!neut(e)?" · BLESSÉ":""}${fx(e).map(f=>" · "+f[0]).join("")}${crits(e).length?` · ⚠${crits(e).length}`:""}${crits(e).some(k=>!k.txt)?" · À RENSEIGNER":""}`;
     return `<details class="bt-st" data-st="${e.id}" ${openSt.has(e.id)?"open":""}><summary>STATS DE COMBAT${tg}</summary>
       <div class="bt-grid"><label>PV MAX<input type="number" min="1" data-f="pvmax" data-e="${e.id}" value="${pvMax(e)??""}"></label><label>PV<input type="number" min="0" data-f="pv" data-e="${e.id}" value="${pvMax(e)!=null?pvOf(e):""}"></label><label>MODIF. %<input type="number" data-f="mod" data-e="${e.id}" value="${+e.mod||0}"></label><label title="Chance finale = zone + multiplicateur × (compétence + 1d10)">MULT. JET<input type="number" step="0.1" min="0" data-f="mult" data-e="${e.id}" value="${multOf(e)}"></label></div>
       <small>PA (ARMURE) PAR ZONE</small><div class="bt-grid">${ZN.map(([z])=>`<label>${esc(zName(e,z))}<input type="number" min="0" data-pa="${z}" data-e="${e.id}" value="${paOf(e,z)}"></label>`).join("")}</div>
       <small class="bt-ch">JET : ZONE + ${multOf(e)} × (COMPÉTENCE + 1D10)<br>CHANCE DE BASE · TIR : ${ZN.map(([z])=>`${esc(zName(e,z))} ${chance(e,"tir",z)}%`).join(" · ")}<br>BAGARRE : ${ZN.map(([z])=>`${esc(zName(e,z))} ${chance(e,"bagarre",z)}%`).join(" · ")}</small>
-      <small>BLESSURES CRITIQUES</small>${crits(e).map((k,i)=>`<div class="bt-crit${k.txt?"":" new"}"><select data-cz="${i}" data-e="${e.id}">${ZN.map(([z])=>`<option value="${z}" ${k.z===z?"selected":""}>${esc(zName(e,z))}</option>`).join("")}</select>
+      <small>BLESSURES CRITIQUES</small>${fx(e).length?`<div class="bt-fxon">${fx(e).map(([i,t,d])=>`<span>${i} ${t} <em>— ${esc(d)}</em></span>`).join("")}</div>`:""}${crits(e).map((k,i)=>`<div class="bt-crit${k.txt?"":" new"}"><select data-cz="${i}" data-e="${e.id}">${ZN.map(([z])=>`<option value="${z}" ${k.z===z?"selected":""}>${esc(zName(e,z))}</option>`).join("")}</select>
         <input data-ct="${i}" data-e="${e.id}" value="${esc(k.txt||"")}" placeholder="Nature de la blessure${k.par?" (par "+esc(k.par)+")":""}"><button data-cdel="${i}" data-e="${e.id}" title="Retirer">✕</button></div>`).join("")||"<small><em>Aucune.</em></small>"}
       <button data-cadd="${e.id}">＋ BLESSURE CRITIQUE</button></details>`}
   function bindRole(){side.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{role=b.dataset.role;vats=null;renderVats();closeMenu();try{localStorage.setItem(RK,role)}catch(e){}sel=null;msg="";draw();render()});
