@@ -247,6 +247,8 @@ h2 .redact,.card.classified .redact{background:#000;color:#000;box-shadow:0 0 0 
 .bv-dice{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.bv-dice i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border:2px solid #39ff6a;border-radius:5px;font-weight:bold;color:#fff}.bv-dice i.six{border-color:#ff3344;color:#ff3344;box-shadow:0 0 8px #ff3344}
 .bv-crit{border:2px solid #ff3344;color:#ff3344;padding:8px;font-weight:bold;letter-spacing:.08em;animation:fdb .6s 3}.bv-crit small{display:block;font-weight:normal;color:#ffb0b8}.bv-crit.ko{border-color:#ccc;color:#eee}
 .bt-help{display:block;margin-top:6px;color:#ffb000}
+.bt-hp{margin:8px 0;padding:6px;border:1px solid var(--dim)}.bt-hp>b{display:block;margin-bottom:4px}.bt-hp .bt-pvbar{display:block;min-height:16px;margin:4px 0}.bt-mycrit{display:block;color:#ffb0b8}
+.bt-allies{margin:10px 0;padding-top:6px;border-top:1px solid var(--dim)}.bt-allies>small{display:block;opacity:.75}
 .bt-fxref{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:6px;border:1px dashed #ff334499;font-size:10px;color:#ffb0b8}.bt-fxref b{color:#ff3344}
 .bt-fxon{display:flex;flex-direction:column;gap:2px;font-size:10px;color:#ff3344;margin:3px 0}.bt-fxon em{color:#ffb0b8}
 .bt-st{margin-top:6px;border-top:1px dashed var(--dim);padding-top:4px;width:100%}.bt-st summary{cursor:pointer;font-size:11px;letter-spacing:.08em}
@@ -1425,7 +1427,7 @@ RUN.battle=(root,app)=>{
     return D}
   const can=id=>id.startsWith("e")?isMJ()&&role==="mj":id===role;
   const mouvOf=id=>id.startsWith("e")?((main||defMain()).enn.find(e=>e.id===id)||{}).mouv||6:(toks[id]&&toks[id].mouv)||null;
-  const rest=id=>{const m=mouvOf(id);if(!m)return 0;if(CB&&id.startsWith("e")){const e=(main||defMain()).enn.find(x=>x.id===id);if(e&&(immob(e)||neut(e)))return 0}const u=id.startsWith("e")?usedOf((main||defMain()).enn.find(e=>e.id===id)):usedOf(toks[id]);const k=CB&&id.startsWith("e")?mouvMult((main||defMain()).enn.find(x=>x.id===id)||{}):1;return Math.max(0,Math.floor(2*m*k)-u)};
+  const rest=id=>{const m=mouvOf(id);if(!m)return 0;if(CB){const o=tgt(id);if(o&&(immob(o)||neut(o)))return 0}const u=id.startsWith("e")?usedOf((main||defMain()).enn.find(e=>e.id===id)):usedOf(toks[id]);const k=CB?mouvMult(tgt(id)||{}):1;return Math.max(0,Math.floor(2*m*k)-u)};
   async function move(id,c,r,cost){busy=true;try{
       if(id.startsWith("e")){const m=JSON.parse(JSON.stringify(main||defMain()));const e=m.enn.find(x=>x.id===id);e.used=usedOf(e)+cost;e.t=m.tour;e.c=c;e.r=r;await SYNC.put("traque",ID+"-main",{...m,maj:Date.now()})}
       else{const t=toks[id]||{};await SYNC.put("traque",ID+"-"+id,{...t,c,r,v:LV,mouv:t.mouv||mouvOf(id),used:usedOf(t)+cost,t:tour(),dir:t.dir||0,maj:Date.now()})}
@@ -1513,47 +1515,57 @@ RUN.battle=(root,app)=>{
       const col=en?KD.col:ro.col,lab=en?(E.kind==="police"?"P"+((E.nom.match(/\d+/)||[""])[0]):KD.lab):ro.nom[0],nm=en?E.nom:ro.nom,im=en?(E.img&&imgOk["E:"+E.img]?E.img:""):(imgOk[ro.id]?ro.img:"");
       if(en&&E.img&&imgOk["E:"+E.img]===undefined){imgOk["E:"+E.img]=false;const q=new Image();q.onload=()=>{imgOk["E:"+E.img]=true;draw()};q.src=E.img}
       const dr=(E&&E.dir||0)*Math.PI/180,ax=x+Math.cos(dr)*C*.82,ay=y+Math.sin(dr)*C*.82,bx=x+Math.cos(dr+.62)*C*.4,by=y+Math.sin(dr+.62)*C*.4,cx2=x+Math.cos(dr-.62)*C*.4,cy2=y+Math.sin(dr-.62)*C*.4;
-      const ko=en&&neut(E),mjv=en&&pvMax(E)!=null; /* barre de PV visible de tous, sans chiffres */
+      const HP=en?E:(CB?tgt(id):null),ko=!!HP&&neut(HP),mjv=!!HP&&pvMax(HP)!=null; /* barre de PV visible de tous (chiffres seulement pour les personnages) */
       h+=`<g${ko?' opacity=".45"':""}>${spotted.has(id)?`<circle cx="${x}" cy="${y}" r="${C*.7}" fill="none" stroke="#ff2a3d" stroke-width="3" stroke-dasharray="5 3"/><text x="${x-C*.95}" y="${y-C*.45}" font-size="14">🚨</text>`:""}${seen.has(id)?`<circle cx="${x}" cy="${y}" r="${C*.7}" fill="none" stroke="#fff" stroke-width="3"/><text x="${x+C*.55}" y="${y-C*.45}" font-size="14">👁</text>`:""}${en?`<polygon points="${ax},${ay} ${bx},${by} ${cx2},${cy2}" fill="${col}" stroke="#000" stroke-width="2"/>`:""}${sel===id?`<circle cx="${x}" cy="${y}" r="${C*.62}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/>`:""}
         <circle cx="${x}" cy="${y}" r="${C*.44}" fill="${col}" stroke="#000" stroke-width="3"/><text x="${x}" y="${y+6}" font-size="17" text-anchor="middle" font-weight="bold" fill="#000" font-family="monospace">${esc(lab)}</text>
         ${im?`<clipPath id="btk-${id}"><circle cx="${x}" cy="${y}" r="${C*.42}"/></clipPath><image href="${esc(im)}" x="${x-C*.42}" y="${y-C*.42}" width="${C*.84}" height="${C*.84}" clip-path="url(#btk-${id})" preserveAspectRatio="xMidYMid slice"/>`:""}
         <circle cx="${x}" cy="${y}" r="${C*.44}" fill="none" stroke="${col}" stroke-width="3"/>
         <text x="${x}" y="${y+C*.44+12}" font-size="10" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="monospace" font-weight="bold">${esc(nm)}</text>
         ${ko?`<path d="M${x-C*.4} ${y-C*.4}L${x+C*.4} ${y+C*.4}M${x+C*.4} ${y-C*.4}L${x-C*.4} ${y+C*.4}" stroke="#000" stroke-width="5"/><path d="M${x-C*.4} ${y-C*.4}L${x+C*.4} ${y+C*.4}M${x+C*.4} ${y-C*.4}L${x-C*.4} ${y+C*.4}" stroke="#ff3344" stroke-width="3"/>`:""}
-        ${en&&CB&&!ko&&crits(E).length?boneSVG(x+C*.36,y+C*.36)+`<text x="${x-C*.36}" y="${y+C*.5}" font-size="10" text-anchor="middle">${fx(E).map(f=>f[0]).join("")}</text>`:""}
-        ${mjv?`<rect x="${x-C*.45}" y="${y-C*.62}" width="${C*.9}" height="5" fill="#000"/><rect x="${x-C*.45}" y="${y-C*.62}" width="${C*.9*Math.max(0,pvOf(E)/pvMax(E))}" height="5" fill="${pvOf(E)/pvMax(E)>=.5?"#39ff6a":"#ffb000"}"/>`:""}</g>`});
+        ${CB&&HP&&!ko&&crits(HP).length?boneSVG(x+C*.36,y+C*.36)+`<text x="${x-C*.36}" y="${y+C*.5}" font-size="10" text-anchor="middle">${fx(HP).map(f=>f[0]).join("")}</text>`:""}
+        ${mjv?`<rect x="${x-C*.45}" y="${y-C*.62}" width="${C*.9}" height="5" fill="#000"/><rect x="${x-C*.45}" y="${y-C*.62}" width="${C*.9*Math.max(0,pvOf(HP)/pvMax(HP))}" height="5" fill="${pvOf(HP)/pvMax(HP)>=.5?"#39ff6a":"#ffb000"}"/>${!en?`<text x="${x}" y="${y-C*.68}" font-size="9" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="monospace" font-weight="bold">${pvOf(HP)}/${pvMax(HP)}</text>`:""}`:""}</g>`});
     h=h.replace(/font-size="10" text-anchor="middle" fill="#fff"/g,'font-size="9" text-anchor="middle" fill="#fff"');
     lay.innerHTML=h}
   function onTap(t,p,scr){const c=Math.floor(p[0]/C),r=Math.floor(p[1]/C);closeMenu();
     if(FOND&&edit&&isMJ()&&role==="mj"){if(c<0||r<0||c>=COLS||r>=ROWS)return;const x=JSON.parse(JSON.stringify(main||defMain())),k=K(c,r),L=new Set(x.obst||[]);L.has(k)?L.delete(k):L.add(k);x.obst=[...L];main=x;syncObst();draw();putMain(x);return}
     const hit=allIds().find(id=>{const q=posOf(id);return q&&q[0]===c&&q[1]===r});
-    if(hit&&CB&&hit.startsWith("e")&&roleOf(role)){actMenu(hit,scr);return}
+    if(hit&&CB&&hit.startsWith("e")&&roleOf(role)){actMenu(role,hit,scr);return}
+    if(hit&&CB&&role==="mj"&&isMJ()&&sel&&sel.startsWith("e")&&isP(hit)){actMenu(sel,hit,scr);return}
     if(hit){if(can(hit)){if(!mouvOf(hit)){sel=null;msg="Indiquez d'abord votre MOUV dans le panneau"}else{sel=sel===hit?null:hit;msg=""}}else{msg=hit.startsWith("e")?"Seul le MJ déplace les ennemis":"Ce jeton appartient à un autre joueur";sel=null}draw();render();return}
     if(sel&&can(sel)&&!busy){const R2=reach(sel,Math.floor(rest(sel)/2)),d=R2.get(K(c,r));if(d){move(sel,c,r,d*2);return}
-      const se=sel.startsWith("e")&&CB?enOf(sel):null;msg=se&&immob(se)?"Blessure critique à la jambe : cet ennemi ne peut plus bouger":rest(sel)<2?"Plus de mouvement ce tour-ci":"Case hors de portée ou bloquée";render();return}
+      const se=CB?tgt(sel):null;msg=se&&immob(se)?"Blessure critique à la jambe : ce personnage ne peut plus bouger":rest(sel)<2?"Plus de mouvement ce tour-ci":"Case hors de portée ou bloquée";render();return}
     sel=null;draw()}
   /* ---------- combat : menu d'action, fenêtre de visée, jets ---------- */
   const enOf=id=>(main||defMain()).enn.find(e=>e.id===id);
+  /* cible générique : ennemi (doc principal) ou personnage (doc du joueur : pv, pvmax, pa, crits saisis par le joueur) */
+  const isP=id=>!!roleOf(id);
+  const tgt=id=>{if(!id)return null;if(!isP(id))return enOf(id);const ro=roleOf(id),t=toks[id]||{},p=posOf(id)||[0,0];return{...t,id,nom:ro.nom,img:ro.img,kind:"joueur",c:p[0],r:p[1]}};
+  const attName=id=>isP(id)?roleOf(id).nom:(enOf(id)||{}).nom||"?";
+  /* modifie une cible et l'enregistre (ennemi → doc principal ; personnage → son doc) */
+  const editT=(id,fn)=>{if(!isP(id)){const x=JSON.parse(JSON.stringify(main||defMain())),e=x.enn.find(q=>q.id===id);if(!e)return Promise.resolve();fn(e);main=x;return putMain(x)}
+    const t=JSON.parse(JSON.stringify(toks[id]||{})),p=posOf(id);if(t.v!==LV){t.c=p[0];t.r=p[1];t.v=LV}fn(t);toks[id]=t;return SYNC.put("traque",ID+"-"+id,{...t,maj:Date.now()})};
   const menuEl=document.createElement("div");menuEl.className="bt-menu";boxEl.appendChild(menuEl);
   ["pointerdown","pointerup","pointermove","wheel","dblclick"].forEach(ev=>menuEl.addEventListener(ev,e=>e.stopPropagation()));
   function closeMenu(){menuEl.classList.remove("on");menuEl.innerHTML=""}
   const adjacent=(a,b)=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))===1&&!wall(a[0],a[1],b[0],a[1])&&!wall(b[0],a[1],b[0],b[1]);
-  function actMenu(eid,scr){const e=enOf(eid),me=posOf(role);if(!e||!me)return;
+  function actMenu(att,tid,scr){const e=tgt(tid),A=tgt(att),me=posOf(att);if(!e||!A||!me)return;const pj=isP(att);
     if(e.kind==="enfant"){msg="Cible non hostile";render();return}
     if(neut(e)){msg=e.nom+" est neutralisé";render();return}
-    const t=toks[role]||{},los=inCone(losPoly(role,t.dir||0),[(e.c+.5)*C,(e.r+.5)*C]),adj=adjacent(me,[e.c,e.r]);
-    if(!los&&!adj){msg="Ennemi hors de votre ligne de vue : orientez votre cône vers lui (ou approchez-vous au contact).";render();return}
+    if(neut(A)){msg=A.nom+" est hors de combat";render();return}
+    const dir=pj?((toks[att]||{}).dir||0):(A.dir||0),los=inCone(losPoly(att,dir),[(e.c+.5)*C,(e.r+.5)*C]),adj=adjacent(me,[e.c,e.r]),dis=desarme(A),dog=A.kind==="chien";
+    if(!los&&!adj){msg=pj?"Ennemi hors de votre ligne de vue : orientez votre cône vers lui (ou approchez-vous au contact).":`${A.nom} ne voit pas ${e.nom} : tournez son regard (↻) ou approchez-le au contact.`;render();return}
+    const okT=los&&!dis&&!dog,why=dog?"un chien ne tire pas":dis?"désarmé (blessure critique au bras)":"hors de la ligne de vue";
     const [x,y]=scr||[40,40];msg="";render();
-    menuEl.innerHTML=`<b>▓ ${esc(e.nom)}</b><button data-act="tir" ${los?"":"disabled"}>🔫 TIRER${los?"":"<small>hors de votre ligne de vue</small>"}</button>
-      <button data-act="bagarre" ${adj?"":"disabled"}>👊 BAGARRER${adj?"":"<small>pas sur une case voisine</small>"}</button><button data-act="x">✕ ANNULER</button>`;
+    menuEl.innerHTML=`<b>▓ ${pj?"":esc(A.nom)+" → "}${esc(e.nom)}</b><button data-act="tir" ${okT?"":"disabled"}>🔫 TIRER${okT?"":`<small>${why}</small>`}</button>
+      <button data-act="bagarre" ${adj?"":"disabled"}>${dog?"🐕 MORDRE / BAGARRER":"👊 BAGARRER"}${adj?"":"<small>pas sur une case voisine</small>"}</button><button data-act="x">✕ ANNULER</button>`;
     menuEl.style.left=Math.max(4,Math.min(x+12,boxEl.clientWidth-200))+"px";menuEl.style.top=Math.max(4,Math.min(y+12,boxEl.clientHeight-160))+"px";menuEl.classList.add("on");
-    menuEl.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{closeMenu();if(b.dataset.act!=="x")openVats(eid,b.dataset.act)})}
-  const SK=act=>"nr:bt-skill:"+ID+":"+role+":"+act,lsG=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+    menuEl.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{closeMenu();if(b.dataset.act!=="x")openVats(att,tid,b.dataset.act)})}
+  const SK=(att,act)=>"nr:bt-skill:"+ID+":"+att+":"+act,lsG=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},lsS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   const vEl=document.createElement("div");vEl.className="bt-vats";document.body.appendChild(vEl); /* hors du panneau (son clip-path rognerait la fenêtre) */
   addEventListener("hashchange",()=>setTimeout(()=>{if(!root.isConnected)vEl.remove()},60));let vats=null,pendV=false;
   vEl.addEventListener("focusout",()=>setTimeout(()=>{if(pendV&&!vEl.contains(document.activeElement)){pendV=false;renderVats()}},0));
-  function openVats(eid,act){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-    vats={eid,act,z:null,step:"zone",skill:lsG(SK(act)),nd:lsG(SK(act)+":d")||String((CB.des||{})[act]||1)};renderVats()}
+  function openVats(att,tid,act){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    vats={att,tid,act,z:null,step:"zone",skill:lsG(SK(att,act)),nd:lsG(SK(att,act)+":d")||String((CB.des||{})[act]||1)};renderVats()}
   /* disposition des 6 zones (viewBox 300 × 470) : silhouette humaine de face, ou chien de profil */
   const LAY={humain:{tete:[92,8,116,112],corps:[100,126,100,136],brasD:[40,130,58,132],brasG:[202,130,58,132],jambeD:[102,266,48,192],jambeG:[150,266,48,192]},
     chien:{tete:[172,92,112,112],corps:[46,168,170,100],brasD:[146,274,38,150],brasG:[188,274,38,150],jambeD:[48,274,38,150],jambeG:[90,274,38,150]}};
@@ -1566,7 +1578,7 @@ RUN.battle=(root,app)=>{
       <path d="M108 264 L148 264 L144 452 L114 452 Z" ${st}/><path d="M152 264 L192 264 L186 452 L156 452 Z" ${st}/><path d="M110 160 H190 M114 200 H186 M150 130 V260" stroke="#39ff6a" stroke-opacity=".18"/>${port(150,62,50)}`}
   function renderVats(){if(!vats){vEl.classList.remove("on");vEl.innerHTML="";return}
     if(vEl.contains(document.activeElement)&&/^(INPUT|SELECT)$/.test(document.activeElement.tagName)&&vats.step!=="spin"){pendV=true;return}
-    const e=enOf(vats.eid);if(!e){vats=null;return renderVats()}
+    const e=tgt(vats.tid);if(!e){vats=null;return renderVats()}
     const act=vats.act,dog=e.kind==="chien",cf=cfgOf(e.id),L=LAY[dog?"chien":"humain"],im=cf.img||e.img||"",ko=neut(e),pv=pvMax(e)!=null?Math.max(0,pvOf(e)/pvMax(e)):null,lock=vats.step!=="zone";
     const fig=`<svg viewBox="0 0 300 470" class="bv-svg">${cf.cible?`<image href="${esc(cf.cible)}" width="300" height="470" preserveAspectRatio="xMidYMid meet"/>`:silh(dog,e,im)}
       ${ZN.map(([z])=>{const [x,y,w,h]=(cf.zones&&cf.zones[z])||L[z],p=chance(e,act,z),cr=crits(e).some(k=>k.z===z);
@@ -1591,48 +1603,53 @@ RUN.battle=(root,app)=>{
         ${ko?`<div class="bv-crit ko">☠ CIBLE NEUTRALISÉE</div>`:""}`}
       if(/miss|done/.test(vats.step))pan+=`<div class="row">${ko?"":`<button data-v="again">↺ NOUVELLE ATTAQUE</button>`}<button data-v="x">FERMER</button></div>`;
       else if(vats.step==="zone")pan+=`<div class="row"><button data-v="unz">◀ CHANGER DE ZONE</button></div>`}
-    vEl.innerHTML=`<div class="bv-win"><div class="bv-hd"><b>${act==="tir"?"🔫 TIR":"👊 BAGARRE"} — ${esc(e.nom)}</b><button data-v="x">✕</button></div>
+    vEl.innerHTML=`<div class="bv-win"><div class="bv-hd"><b>${act==="tir"?"🔫 TIR":"👊 BAGARRE"} — ${esc(attName(vats.att))} → ${esc(e.nom)}</b><button data-v="x">✕</button></div>
       <div class="bv-body"><div class="bv-fig">${fig}</div><div class="bv-pan">${pan}</div></div></div>`;vEl.classList.add("on");
     vEl.onclick=ev=>{if(ev.target===vEl&&!/spin/.test(vats.step)){vats=null;renderVats()}};
     vEl.querySelectorAll(".bv-z").forEach(g=>g.onclick=()=>{if(lock||ko)return;vats.z=g.dataset.z;renderVats()});
     const sk=$(".bv-sk",vEl);sk&&(sk.oninput=()=>vats.skill=sk.value);const nd=$(".bv-nd",vEl);nd&&(nd.oninput=()=>vats.nd=nd.value);
     vEl.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v;
-      if(v==="x"){vats=null;renderVats()}else if(v==="unz"){vats.z=null;renderVats()}else if(v==="again")openVats(vats.eid,vats.act);else if(v==="att")doAttack();else if(v==="dmg")doDmg()})}
+      if(v==="x"){vats=null;renderVats()}else if(v==="unz"){vats.z=null;renderVats()}else if(v==="again")openVats(vats.att,vats.tid,vats.act);else if(v==="att")doAttack();else if(v==="dmg")doDmg()})}
   function spin(n,faces,done){let k=0;const iv=setInterval(()=>{const el=$(".bv-spin",vEl);if(el)el.textContent=Array.from({length:n},()=>1+Math.floor(Math.random()*faces)).join(" ");
     GX.buzz(500+Math.random()*400,.02,"square");if(++k>=12){clearInterval(iv);done()}},55)}
-  async function mutE(eid,fn,entry){const x=JSON.parse(JSON.stringify(main||defMain())),e=x.enn.find(q=>q.id===eid);if(!e)return;fn(e);
+  async function mutT(id,fn,entry){if(!isP(id))return mutE(id,fn,entry);
+    try{await editT(id,fn)}catch(er){msg="░ ÉCHEC D'ENREGISTREMENT : "+(er&&er.code||er)}if(entry)await mutE(null,null,entry);else{draw();render();renderVats()}}
+  async function mutE(eid,fn,entry){const x=JSON.parse(JSON.stringify(main||defMain())),e=eid?x.enn.find(q=>q.id===eid):null;if(eid&&!e)return;if(e)fn(e);
     if(entry)x.log=[...(x.log||[]),{...entry,id:Date.now(),tour:x.tour}].slice(-30);main=x;draw();render();renderVats();
     try{await putMain(x)}catch(er){msg="░ ÉCHEC D'ENREGISTREMENT : "+(er&&er.code||er);render()}}
-  function doAttack(){const V=vats,e=enOf(V.eid);if(!e||!V.z)return;const sk=parseInt(V.skill,10)||0;lsS(SK(V.act),String(sk));
+  function doAttack(){const V=vats,e=tgt(V.tid);if(!e||!V.z)return;const sk=parseInt(V.skill,10)||0;lsS(SK(V.att,V.act),String(sk));
     const d10=1+Math.floor(Math.random()*10),total=d10+sk,base=chance(e,V.act,V.z),mult=multOf(e),md=conv(e,total),fin=clampP(base+md),d100=1+Math.floor(Math.random()*100),hit=d100<=fin;
     V.base=base;V.mult=mult;V.md=md;V.step="spin";renderVats();spin(1,10,()=>{Object.assign(V,{d10,sk,total,fin,d100,hit,step:hit?"hit":"miss"});if(vats!==V)return;
-      if(hit){GX.ok();renderVats()}else{GX.buzz();mutE(V.eid,()=>{},{par:roleOf(role).nom,cible:e.nom,act:V.act,z:V.z,fin,d100,hit:false})}})}
-  function doDmg(){const V=vats,e=enOf(V.eid);if(!e)return;const n=Math.max(1,Math.min(12,parseInt(V.nd,10)||1));lsS(SK(V.act)+":d",String(n));
+      if(hit){GX.ok();renderVats()}else{GX.buzz();mutT(V.tid,()=>{},{par:attName(V.att),cible:e.nom,act:V.act,z:V.z,fin,d100,hit:false})}})}
+  function doDmg(){const V=vats,e=tgt(V.tid);if(!e)return;const n=Math.max(1,Math.min(12,parseInt(V.nd,10)||1));lsS(SK(V.att,V.act)+":d",String(n));
     const dice=Array.from({length:n},()=>1+Math.floor(Math.random()*6)),crit=dice.filter(d=>d===6).length>=2,sum=dice.reduce((a,b)=>a+b,0),
       mult=dmgMult(e,crit?V.z:null),brut=Math.floor(sum*mult),pa=paOf(e,V.z),net=CB.paDegats?Math.max(0,brut-pa):brut,abl=V.act==="tir"&&CB.ablation?Math.min(pa,CB.ablation):0,z=V.z;
     V.step="spin2";renderVats();spin(n,6,()=>{Object.assign(V,{dice,crit,sum,mult,brut,pa,net,abl,step:"done"});
       if(crit)GX.buzz(160,.35,"sawtooth");else GX.ok();
-      mutE(V.eid,q=>{const mx=pvMax(q);if(mx!=null){q.pvmax=mx;q.pv=Math.max(0,pvOf(q)-net)}q.pa=paAll(q);q.pa[z]=Math.max(0,pa-abl);
-        if(crit)q.crits=[...crits(q),{id:Date.now(),z,txt:"",par:roleOf(role).nom}]},
-        {par:roleOf(role).nom,cible:e.nom,act:V.act,z,fin:V.fin,d100:V.d100,hit:true,dmg:net,crit})})}
+      mutT(V.tid,q=>{const mx=pvMax(q);if(mx!=null){q.pvmax=mx;q.pv=Math.max(0,pvOf(q)-net)}q.pa=paAll(q);q.pa[z]=Math.max(0,pa-abl);
+        if(crit)q.crits=[...crits(q),{id:Date.now(),z,txt:"",par:attName(V.att)}]},
+        {par:attName(V.att),cible:e.nom,act:V.act,z,fin:V.fin,d100:V.d100,hit:true,dmg:net,crit})})}
   /* ---------- abonnements ---------- */
   SYNC.ready.then(()=>{if(!alive())return;
     unsubs.push(SYNC.watch("traque",ID+"-main",d=>{if(!alive())return;main=d&&d.v===LV?d:null;syncObst();
-      const lg=(main&&main.log)||[],last=lg[lg.length-1];if(CB&&last&&lastLog!==null&&last.id!==lastLog&&role==="mj"&&last.crit){msg=`⚠ BLESSURE CRITIQUE : ${last.par} → ${last.cible} (${ZL[last.z]}) — à renseigner dans STATS DE COMBAT`;openSt.add((main.enn.find(e=>e.nom===last.cible)||{}).id);GX.buzz(160,.3,"sawtooth")}
+      const lg=(main&&main.log)||[],last=lg[lg.length-1];if(CB&&last&&lastLog!==null&&last.id!==lastLog){const me=roleOf(role);
+        if(role==="mj"&&last.crit){msg=`⚠ BLESSURE CRITIQUE : ${last.par} → ${last.cible} (${ZL[last.z]}) — à renseigner dans STATS DE COMBAT`;const tg=(main.enn.find(e=>e.nom===last.cible)||ROLES.find(r=>r.nom===last.cible)||{}).id;if(tg)openSt.add(tg);GX.buzz(160,.3,"sawtooth")}
+        if(me&&last.cible===me.nom){msg=`💥 ${last.par} ${last.act==="tir"?"vous tire dessus":"vous attaque"} (${ZL[last.z]}) : ${last.hit?`touché, ${last.dmg} dégât(s)${last.crit?" — ⚠ BLESSURE CRITIQUE":""}`:"raté"}`;GX.buzz(last.hit?140:600,.25,"square")}}
       lastLog=last?last.id:0;draw();render();if(vats&&!/spin/.test(vats.step))renderVats()}));
-    ROLES.forEach(ro=>unsubs.push(SYNC.watch("traque",ID+"-"+ro.id,d=>{if(!alive())return;toks[ro.id]=d;draw();render()})));render()});
+    ROLES.forEach(ro=>unsubs.push(SYNC.watch("traque",ID+"-"+ro.id,d=>{if(!alive())return;toks[ro.id]=d;draw();render();if(vats&&!/spin/.test(vats.step))renderVats()})));render()});
   /* ---------- panneau ---------- */
   function render(){if(!side.isConnected)return;
-    const ae=document.activeElement;if(CB&&role==="mj"&&side.contains(ae)&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)){pendR=true;return} /* ne pas effacer une saisie MJ en cours */
+    const ae=document.activeElement;if(CB&&side.contains(ae)&&ae.closest(".bt-st,.bt-hp")&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)){pendR=true;return} /* ne pas effacer une saisie en cours */
     if(!role){side.innerHTML=`<div class="tk-intro"><b>▓ COMBAT — ENTREPÔT</b><p>Les héros ont suivi les policiers corrompus jusqu'à ce bâtiment gris. Choisissez votre personnage.</p><p><small>Chaque case fait 2 m. Déplacement maximal par tour : 2 × MOUV mètres.</small></p></div>
       <div class="tk-pick bt-pick">${ROLES.map(r=>`<button data-role="${r.id}" style="--k:${r.col}"><span class="bt-av" style="background:${r.col}">${imgOk[r.id]?`<img src="${esc(r.img)}" alt="">`:""}<b>${esc(r.nom[0])}</b></span> ${esc(r.nom)}</button>`).join("")}${mjOk?`<button data-role="mj" style="--k:#ff2a3d">■ MJ (ENNEMIS)</button>`:""}</div>`;bindRole();return}
     const mj=role==="mj",ro=roleOf(role);
     let h=`<div class="tk-tour">TOUR ${tour()}</div>`;if(!SYNC.kind)h+=`<p class="warn"><small>MODE LOCAL : la carte n'est pas partagée entre appareils.</small></p>`;
     if(mjOk)h+=`<div class="tk-role">VUE : ${[...ROLES.map(r=>[r.id,r.nom]),["mj","MJ"]].map(([k,n])=>`<button data-role="${k}" class="${role===k?"on":""}">${esc(n)}</button>`).join("")}</div>`;
-    if(ro){const t=toks[ro.id]||{},m=t.mouv||"",u=usedOf(t),mx=m?2*m:0;
+    if(ro){const t=toks[ro.id]||{},m=t.mouv||"",u=usedOf(t),T0=CB?tgt(ro.id):null,mx=m?(T0&&immob(T0)?0:Math.floor(2*m*(T0?mouvMult(T0):1))):0;
       h+=`<div class="tk-box"><b style="color:${ro.col}">▓ ${esc(ro.nom)}</b>
         <label class="nt-if">MOUV <input type="number" min="1" max="12" class="bt-mv" value="${m}" placeholder="?"></label>
         ${m?`<div class="bt-bar"><i style="width:${mx?Math.max(0,(mx-u)/mx*100):0}%"></i><em>${Math.max(0,mx-u)} / ${mx} m</em></div>`:`<small class="warn">Indiquez votre MOUV pour pouvoir vous déplacer.</small>`}
+        ${CB?hpHTML(ro.id):""}
         <div class="tk-ctl"><small>VUE (CÔNE DE 30°)</small><button data-vue="-45" title="Tourner à gauche">⟲ 45°</button><button data-vue="-15">⟲</button><b>${Math.round(t.dir||0)}°</b><button data-vue="15">⟳</button><button data-vue="45" title="Tourner à droite">⟳ 45°</button></div>
         <small>Touchez votre jeton, puis une case en surbrillance (distance indiquée en mètres). Le cône montre votre ligne de vue, bloquée par les obstacles.</small>
         ${CB?`<small class="bt-help">⚔ Touchez un ennemi dans votre cône de vue pour <b>tirer</b>, ou sur une case voisine pour <b>bagarrer</b>.</small>${fxRef()}`:""}</div>`}
@@ -1643,10 +1660,12 @@ RUN.battle=(root,app)=>{
           ${pvMax(e)!=null?`<span class="tk-ctl bt-pv"><small>PV</small><button data-pv="${e.id}" data-d="-5">−5</button><button data-pv="${e.id}" data-d="-1">−1</button>
             <span class="bt-pvbar"><i style="width:${Math.max(0,pvOf(e)/pvMax(e)*100)}%;background:${pvOf(e)/pvMax(e)>=.5?"#39ff6a":"#ffb000"}"></i><em>${pvOf(e)} / ${pvMax(e)}${pvOf(e)<=0?" ☠":""}</em></span>
             <button data-pv="${e.id}" data-d="1">+1</button><button data-pv="${e.id}" data-d="5">+5</button></span>`:""}${CB&&e.kind!=="enfant"?statsHTML(e):""}</div>`).join("")}
+        ${CB?`<div class="bt-allies"><b>▓ ALLIÉS (PERSONNAGES)</b><small>PV et PA saisis par les joueurs. Pour attaquer : touchez un ennemi sur la carte, puis un personnage.</small>${ROLES.map(r=>{const o=tgt(r.id),mx=pvMax(o);
+          return `<div class="tk-car"><span style="color:${r.col}">■ ${esc(r.nom)}</span>${mx!=null?`<span class="bt-pvbar"><i style="width:${Math.max(0,pvOf(o)/mx*100)}%;background:${pvOf(o)/mx>=.5?"#39ff6a":"#ffb000"}"></i><em>${pvOf(o)} / ${mx}${neut(o)?" ☠":""}</em></span>`:`<small class="warn">PV non renseignés</small>`}${statsHTML(o)}</div>`}).join("")}</div>`:""}
         <div class="row"><button data-a="add">＋ ENNEMI</button>${FOND?`<button data-a="edit" class="bt-edit ${edit?"on":""}">✎ OBSTACLES — CASES INFRANCHISSABLES ${edit?"(ACTIF)":""}</button>`:`<button data-a="shut">${m.rideau?"FERMER":"OUVRIR"} LE RIDEAU</button>`}</div>
         ${FOND?`<small class="${edit?"warn":""}">${edit?"MODE OBSTACLES ACTIF : touchez une case pour la rendre infranchissable (hachurée) ou la libérer. Les cases hachurées bloquent les déplacements et les lignes de vue.":"Les obstacles de la carte (béton, mobilier, murs) sont pré-marqués ; ✎ OBSTACLES pour les afficher et les corriger."}</small>`:""}
         <div class="row"><button data-a="turn" class="tk-go">▶ NOUVEAU TOUR (${m.tour+1})</button></div>
-        <div class="row"><button data-a="reset">↺ RÉINITIALISER LE COMBAT</button>${CB?`<button data-clog="1">EFFACER LE JOURNAL</button>`:""}</div><small>Touchez un ennemi puis une case pour le déplacer.${CB?" Blessures critiques : jambe = immobilisé, bras = désarmé, tête = dégâts ×2 pour tout le combat, corps = mouvement ÷2 et dégâts ×1,5.":""}</small></div>`}
+        <div class="row"><button data-a="reset">↺ RÉINITIALISER LE COMBAT</button>${CB?`<button data-clog="1">EFFACER LE JOURNAL</button>`:""}</div><small>Touchez un ennemi puis une case pour le déplacer${CB?", ou un personnage pour l'attaquer":""}.${CB?" Blessures critiques : jambe = immobilisé, bras = désarmé, tête = dégâts ×2 pour tout le combat, corps = mouvement ÷2 et dégâts ×1,5.":""}</small></div>`}
     h+=`<div class="msg">${esc(msg)}</div>`;
     if(CB){const lg=((main||{}).log||[]).slice(-8).reverse();h+=`<div class="tk-box bt-log"><b>▓ JOURNAL DE COMBAT</b>${lg.map(l=>`<div class="${l.crit?"crit":l.hit?"hit":"miss"}"><small>T${l.tour}</small> ${esc(l.par)} ${l.act==="tir"?"🔫":"👊"} ${esc(l.cible)} · ${esc(ZL[l.z]||"")} — ${l.fin} % / ${l.d100} → ${l.hit?`touché, ${l.dmg} dégât(s)${l.crit?" · ⚠ BLESSURE CRITIQUE":""}`:"raté"}</div>`).join("")||"<small>Aucune attaque pour l'instant.</small>"}</div>`}
     h+=`<div class="tk-box tk-leg"><b>▓ LÉGENDE</b>
@@ -1663,6 +1682,9 @@ RUN.battle=(root,app)=>{
     side.querySelectorAll("details[data-st]").forEach(d=>d.ontoggle=()=>{d.open?openSt.add(d.dataset.st):openSt.delete(d.dataset.st)});
     const mv=$(".bt-mv",side);if(mv)mv.onchange=async()=>{const v=Math.max(1,Math.min(12,parseInt(mv.value,10)||0));if(!v)return;const t=toks[role]||{},p=posOf(role);
       try{await SYNC.put("traque",ID+"-"+role,{...t,c:p[0],r:p[1],v:LV,mouv:v,dir:t.dir||0,maj:Date.now()})}catch(e){msg="░ ÉCHEC";render()}};
+    side.querySelectorAll("[data-hf]").forEach(i=>i.onchange=()=>{const v=parseInt(i.value,10);editT(role,t=>{if(i.dataset.hf==="pvmax"){if(!(v>0))return;t.pv=Math.min(t.pv??v,v);t.pvmax=v}
+      else{if(t.pvmax==null)return;t.pv=Math.max(0,Math.min(t.pvmax,v||0))}}).catch(()=>{msg="░ ÉCHEC";render()})});
+    side.querySelectorAll("[data-hpa]").forEach(i=>i.onchange=()=>editT(role,t=>{t.pa=paAll(t);t.pa[i.dataset.hpa]=Math.max(0,parseInt(i.value,10)||0)}).catch(()=>{}));
     side.querySelectorAll("[data-vue]").forEach(b=>b.onclick=async()=>{const t=toks[role]||{},p=posOf(role),d=((t.dir||0)+ +b.dataset.vue+360)%360;
       toks[role]={...t,c:p[0],r:p[1],v:LV,dir:d};draw();try{await SYNC.put("traque",ID+"-"+role,{...t,c:p[0],r:p[1],v:LV,dir:d,maj:Date.now()})}catch(e){}});
     const A=a=>side.querySelector(`[data-a="${a}"]`);
@@ -1674,21 +1696,29 @@ RUN.battle=(root,app)=>{
       A("shut")&&(A("shut").onclick=()=>{const x=m();x.rideau=!x.rideau;putMain(x)});
       A("edit")&&(A("edit").onclick=()=>{edit=!edit;sel=null;draw();render()});
       side.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>{const x=m(),e=x.enn.find(q=>q.id===b.dataset.pv);const mx=pvMax(e);e.pvmax=mx;e.pv=Math.max(0,Math.min(mx,pvOf(e)+ +b.dataset.d));putMain(x)});
-      if(CB){const E=el=>{const x=m();return[x,x.enn.find(q=>q.id===el.dataset.e)]};
-        side.querySelectorAll("[data-f]").forEach(i=>i.onchange=()=>{const [x,e]=E(i),v=parseInt(i.value,10);if(i.dataset.f==="pvmax"){if(!(v>0))return;const old=pvOf(e);e.pvmax=v;e.pv=Math.min(old??v,v)}
-          else if(i.dataset.f==="pv"){const mx=pvMax(e);if(mx==null)return;e.pvmax=mx;e.pv=Math.max(0,Math.min(mx,v||0))}else if(i.dataset.f==="mult"){const f=parseFloat(String(i.value).replace(",","."));e.mult=isFinite(f)&&f>=0?Math.round(f*100)/100:CB.conv.mult}else e.mod=v||0;putMain(x)});
-        side.querySelectorAll("[data-pa]").forEach(i=>i.onchange=()=>{const [x,e]=E(i);e.pa=paAll(e);e.pa[i.dataset.pa]=Math.max(0,parseInt(i.value,10)||0);putMain(x)});
-        side.querySelectorAll("[data-cz]").forEach(i=>i.onchange=()=>{const [x,e]=E(i);e.crits=crits(e);e.crits[+i.dataset.cz].z=i.value;putMain(x)});
-        side.querySelectorAll("[data-ct]").forEach(i=>i.onchange=()=>{const [x,e]=E(i);e.crits=crits(e);e.crits[+i.dataset.ct].txt=i.value.slice(0,200);putMain(x)});
-        side.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>{const [x,e]=E(b);e.crits=crits(e).filter((k,j)=>j!==+b.dataset.cdel);putMain(x)});
-        side.querySelectorAll("[data-cadd]").forEach(b=>b.onclick=()=>{const [x,e]=E(b);e.crits=[...crits(e),{id:Date.now(),z:"corps",txt:"",par:"MJ"}];openSt.add(e.id);putMain(x)});
+      if(CB){const ed=(el,fn)=>editT(el.dataset.e,fn).catch(er=>{msg="░ ÉCHEC : "+(er&&er.code||er);render()});
+        side.querySelectorAll("[data-f]").forEach(i=>i.onchange=()=>{const v=parseInt(i.value,10);ed(i,e=>{if(i.dataset.f==="pvmax"){if(!(v>0))return;const old=pvOf(e);e.pvmax=v;e.pv=Math.min(old??v,v)}
+          else if(i.dataset.f==="pv"){const mx=pvMax(e);if(mx==null)return;e.pvmax=mx;e.pv=Math.max(0,Math.min(mx,v||0))}else if(i.dataset.f==="mult"){const f=parseFloat(String(i.value).replace(",","."));e.mult=isFinite(f)&&f>=0?Math.round(f*100)/100:CB.conv.mult}else e.mod=v||0})});
+        side.querySelectorAll("[data-pa]").forEach(i=>i.onchange=()=>ed(i,e=>{e.pa=paAll(e);e.pa[i.dataset.pa]=Math.max(0,parseInt(i.value,10)||0)}));
+        side.querySelectorAll("[data-cz]").forEach(i=>i.onchange=()=>ed(i,e=>{e.crits=crits(e);e.crits[+i.dataset.cz].z=i.value}));
+        side.querySelectorAll("[data-ct]").forEach(i=>i.onchange=()=>ed(i,e=>{e.crits=crits(e);e.crits[+i.dataset.ct].txt=i.value.slice(0,200)}));
+        side.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>ed(b,e=>{e.crits=crits(e).filter((k,j)=>j!==+b.dataset.cdel)}));
+        side.querySelectorAll("[data-cadd]").forEach(b=>b.onclick=()=>{openSt.add(b.dataset.e);ed(b,e=>{e.crits=[...crits(e),{id:Date.now(),z:"corps",txt:"",par:"MJ"}]})});
         side.querySelectorAll("[data-clog]").forEach(b=>b.onclick=()=>{const x=m();x.log=[];putMain(x)})}
       side.querySelectorAll("[data-rot]").forEach(b=>b.onclick=()=>{const x=m(),e=x.enn.find(q=>q.id===b.dataset.rot);e.dir=((e.dir||0)+45)%360;putMain(x)});
       A("turn").onclick=()=>{const x=m();x.tour++;putMain(x);msg="▓ TOUR "+x.tour+" — mouvements remis à zéro"};
       let armed=false;A("reset").onclick=async e=>{if(!armed){armed=true;e.target.textContent="CONFIRMER LA RÉINITIALISATION ?";return}
-        await putMain(defMain());for(const [i,ro] of ROLES.entries()){const t=toks[ro.id]||{};await SYNC.put("traque",ID+"-"+ro.id,{c:DEF_P[i][0],r:DEF_P[i][1],v:LV,mouv:t.mouv||null,used:0,t:1,dir:0,maj:Date.now()})}sel=null;msg="▓ COMBAT RÉINITIALISÉ"}}}
+        await putMain(defMain());for(const [i,ro] of ROLES.entries()){const t=toks[ro.id]||{};await SYNC.put("traque",ID+"-"+ro.id,{c:DEF_P[i][0],r:DEF_P[i][1],v:LV,mouv:t.mouv||null,used:0,t:1,dir:0,...(CB?{pvmax:t.pvmax??null,pv:t.pvmax??null,pa:t.pa||null,crits:[]}:{}),maj:Date.now()})}sel=null;msg="▓ COMBAT RÉINITIALISÉ"}}}
   side.addEventListener("focusout",()=>setTimeout(()=>{if(pendR&&!side.contains(document.activeElement)){pendR=false;render()}},0));
-  /* panneau MJ : statistiques de combat d'un ennemi */
+  /* panneau joueur : PV et PA saisis par le joueur, blessures (nature renseignée par le MJ) */
+  function hpHTML(id){const o=tgt(id),mx=pvMax(o),pv=mx!=null?Math.max(0,pvOf(o)/mx):null;
+    return `<div class="bt-hp"><b>▓ SANTÉ & ARMURE</b>${mx==null?`<small class="warn">Renseignez vos PV et vos PA (armure) par zone : ils servent quand les ennemis vous attaquent.</small>`:
+      `<span class="bt-pvbar"><i style="width:${pv*100}%;background:${pv>=.5?"#39ff6a":"#ffb000"}"></i><em>${pvOf(o)} / ${mx}${neut(o)?" ☠ HORS DE COMBAT":""}</em></span>`}
+      <div class="bt-grid"><label>PV MAX<input type="number" min="1" data-hf="pvmax" value="${mx??""}"></label><label>PV<input type="number" min="0" data-hf="pv" value="${mx!=null?pvOf(o):""}"></label></div>
+      <small>PA (ARMURE) PAR ZONE</small><div class="bt-grid">${ZN.map(([z,n])=>`<label>${n}<input type="number" min="0" data-hpa="${z}" value="${paOf(o,z)}"></label>`).join("")}</div>
+      ${fx(o).length?`<div class="bt-fxon">${fx(o).map(([i,t,d])=>`<span>${i} ${t} <em>— ${esc(d)}</em></span>`).join("")}</div>`:""}
+      ${crits(o).map(k=>`<small class="bt-mycrit">🦴 ${esc(ZL[k.z]||k.z)} — ${k.txt?esc(k.txt):"<em>nature à préciser par le MJ</em>"}</small>`).join("")}</div>`}
+  /* panneau MJ : statistiques de combat d'un ennemi ou d'un personnage */
   function statsHTML(e){const tg=`${neut(e)?" ☠":""}${blesse(e)&&!neut(e)?" · BLESSÉ":""}${fx(e).map(f=>" · "+f[0]).join("")}${crits(e).length?` · ⚠${crits(e).length}`:""}${crits(e).some(k=>!k.txt)?" · À RENSEIGNER":""}`;
     return `<details class="bt-st" data-st="${e.id}" ${openSt.has(e.id)?"open":""}><summary>STATS DE COMBAT${tg}</summary>
       <div class="bt-grid"><label>PV MAX<input type="number" min="1" data-f="pvmax" data-e="${e.id}" value="${pvMax(e)??""}"></label><label>PV<input type="number" min="0" data-f="pv" data-e="${e.id}" value="${pvMax(e)!=null?pvOf(e):""}"></label><label>MODIF. %<input type="number" data-f="mod" data-e="${e.id}" value="${+e.mod||0}"></label><label title="Chance finale = zone + multiplicateur × (compétence + 1d10)">MULT. JET<input type="number" step="0.1" min="0" data-f="mult" data-e="${e.id}" value="${multOf(e)}"></label></div>
