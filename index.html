@@ -267,7 +267,7 @@ h2 .redact,.card.classified .redact{background:#000;color:#000;box-shadow:0 0 0 
 .bt-queue{position:absolute;z-index:5;top:6px;left:6px;right:64px;display:flex;flex-direction:column;gap:3px;padding:5px 6px;background:#020806e6;border:1px solid var(--c);box-shadow:0 0 12px var(--dim);cursor:default;pointer-events:auto}
 .bq-h{font-size:11px;letter-spacing:.1em}.bq-h b{color:#ffb000}.bq-l{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
 .bq-c{flex:none;display:flex;align-items:center;gap:4px;padding:2px 6px 2px 2px;border:1px solid var(--k);border-radius:14px;font-size:10px;background:#000;opacity:.85}
-.bq-c i{width:20px;height:20px;border-radius:50%;background:var(--k);display:grid;place-items:center;overflow:hidden;font-style:normal;color:#000;font-weight:bold}.bq-c i img{width:100%;height:100%;object-fit:cover}
+.bq-c i{width:20px;height:20px;border-radius:50%;background:var(--k);display:grid;place-items:center;overflow:hidden;font-style:normal;color:#000;font-weight:bold}.bq-c i{position:relative}.bq-c i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bq-c small{color:#ffb000}.bq-c.cur{opacity:1;box-shadow:0 0 10px var(--k);border-width:2px;transform:scale(1.08)}.bq-c.done{opacity:.45}.bq-c.ko{opacity:.3;text-decoration:line-through}
 .bt-turn{margin:6px 0;padding:6px;border:1px dashed var(--dim);font-size:11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bt-turn.on{border-color:#ffb000;color:#ffb000}.bt-turn button{margin-left:auto}
 .bt-mswitch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.bt-mswitch button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;font-size:14px;font-weight:bold;border:2px solid var(--dim);opacity:.7}.bt-mswitch button small{font-size:9px;font-weight:normal;opacity:.8;letter-spacing:0}.bt-mswitch button.on,.bt-mswitch button.on:hover{opacity:1;border-color:#ffb000!important;color:#000!important;background:#ffb000!important;text-shadow:none!important;box-shadow:0 0 14px #ffb00088}
@@ -701,17 +701,16 @@ constructeur joint au présent dossier « en cas d'incident de manipulation ».
   titre:"Clinique de Heywood",img:"Images/Session 4/IMAGE-04/Clinique.png" /* image à placer dans ce dossier du dépôt */},
  {id:"s4img2",type:"image",nom:"IMAGE // Vous avez échoué",code:"IMAGE-04-2",desc:"Affiche la clinique de Heywood après l'échec.",files:[],
   titre:"Vous avez échoué",img:"Images/Session 4/IMAGE-04/Clinique-echec.png"},
- {id:"s4battle",type:"battle",intro:{titre:"COMBAT — CLINIQUE DE HEYWOOD",texte:"Les mercenaires de BY Corp ont investi la clinique de Heywood. Entrez par la porte vitrée et choisissez votre personnage."},dim:"clinique : 56 m × 32 m",lv:6 /* version de disposition : la changer fait ignorer les anciennes positions enregistrées */,nom:"BATTLE // Clinique de Heywood — combat",code:"BATTLE-04",desc:"Battle map tactique avec combat : visez une zone, lancez les dés, l'armure et les blessures critiques sont gérées en temps réel.",files:[],
+ {id:"s4battle",type:"battle",intro:{titre:"COMBAT — CLINIQUE DE HEYWOOD",texte:"Nuit noire sur Heywood. Trois mercenaires des Lames de Rouille, payés par BY Corp, ont investi la clinique médicale : personnel ligoté, patients terrorisés, et quelque part dans le bâtiment un dispositif NC/7 armé. Entrez par la porte vitrée et choisissez votre personnage."},dim:"clinique : 56 m × 32 m",lv:7 /* version de disposition : la changer fait ignorer les anciennes positions enregistrées */,nom:"BATTLE // Clinique de Heywood — combat",code:"BATTLE-04",desc:"Clinique médicale de Heywood, en pleine nuit : trois mercenaires de BY Corp tiennent le hall, les chambres et la réserve pendant que leur bombe tourne. Combat tactique : visée par zone, armure, blessures critiques, initiative ou brawl.",files:[],
   /* jetons : images dans Images/Jetons/ (sinon pastille de couleur avec l'initiale) */
   roles:[{id:"fixer",nom:"Fixer",col:"#ffb000",img:"Images/Jetons/Jeton Fixer.png"},{id:"medtech",nom:"Medtech",col:"#39ff6a",img:"Images/Jetons/Jeton Medtech.png"},
     {id:"techie",nom:"Techie",col:"#00e5ff",img:"Images/Jetons/Jeton Techie.png"},{id:"media",nom:"Media",col:"#ff4dd2",img:"Images/Jetons/Jeton Media.png"},
     {id:"justicier",nom:"Justicier",col:"#3d8bff",img:"Images/Jetons/Jeton Justicier.png"},{id:"netrunner",nom:"Netrunner",col:"#d27bff",img:"Images/Jetons/Jeton Netrunner.png"}],
   /* jetons du MJ (pa = pouvoir d'arrêt de l'armure par zone : tete, corps, brasD, brasG, jambeD, jambeG ; position de départ en case colonne/rangée, regard en degrés : 0 = vers la droite, 180 = vers la gauche ; c:"milieu" = à mi-chemin joueurs / policiers) */
-  ennemis:[{kind:"police",nom:"Policier 1",init:6,arme:"pistolet-lourd",pa:{tete:7,corps:11,brasD:7,brasG:7,jambeD:7,jambeG:7},c:22,r:8,dir:180,pv:35,img:"Images/Jetons/Policier 1.png"},
-    {kind:"police",nom:"Policier 2",init:5,arme:"smg",pa:{tete:7,corps:11,brasD:7,brasG:7,jambeD:7,jambeG:7},c:24,r:11,dir:180,pv:45,img:"Images/Jetons/Policier 2.png"},
-    {kind:"capitaine",nom:"Capitaine du trafic",init:7,arme:"shotgun",pa:{tete:0,corps:7,brasD:4,brasG:4,jambeD:4,jambeG:4},c:20,r:12,dir:180,pv:25,img:"Images/Jetons/Capitaine du traffic.png"},
-    {kind:"chien",nom:"Chien de garde",init:8,pa:{tete:0,corps:4,brasD:0,brasG:0,jambeD:0,jambeG:0},c:15,r:9,dir:180,mouv:8,pv:35,img:"Images/Jetons/Chien.png"},
-    {kind:"enfant",nom:"Enfant",c:21,r:15,dir:0,mouv:3,img:"Images/Session 3/BATTLE-03/enfant.png"}],
+  /* mercenaires des « Lames de Rouille » (images à déposer dans Images/Session 4/BATTLE-04/ ; sans image : pastille orange « M1 », « M2 »…) */
+  ennemis:[{kind:"merc",nom:"Mercenaire 1",init:7,arme:"pistolet-lourd",pa:{tete:11,corps:11,brasD:7,brasG:7,jambeD:7,jambeG:7},c:22,r:8,dir:180,pv:40,img:"Images/Session 4/BATTLE-04/Mercenaire 1.png"},
+    {kind:"merc",nom:"Mercenaire 2",init:6,arme:"fusil-assaut",pa:{tete:11,corps:13,brasD:11,brasG:11,jambeD:11,jambeG:11},c:24,r:11,dir:180,pv:45,img:"Images/Session 4/BATTLE-04/Mercenaire 2.png"},
+    {kind:"merc",nom:"Mercenaire 3",init:8,arme:"shotgun",pa:{tete:7,corps:11,brasD:7,brasG:7,jambeD:7,jambeG:7},c:20,r:12,dir:180,pv:35,img:"Images/Session 4/BATTLE-04/Mercenaire 3.png"}],
   /* battle map personnalisée (facultatif) : décommenter et indiquer l'image et sa taille en cases de 2 m
      (ex. image de 3200 × 1700 px = 32 × 17 cases de 100 px). Les obstacles se marquent ensuite par le MJ (✎ OBSTACLES). */
   /* clinique de Heywood : image 1726 × 911 px → 36 × 19 cases de 2 m ; joueurs dans la rue, porte d'entrée vitrée (rangées 8 à 10) ;
@@ -1486,7 +1485,7 @@ RUN.battle=(root,app)=>{
   const isMJ=()=>!!mjOk&&(SYNC.kind==="firebase"?!!SYNC.user:SYNC.kind==="claude"?!!SYNC.canWrite:true);
   const mid=Math.floor(ROWS/2),DEF_P=FOND&&FOND.depart?FOND.depart:FOND?[[COLS-2,mid-1],[COLS-1,mid-1],[COLS-2,mid+1],[COLS-1,mid+1],[COLS-2,mid+2],[COLS-1,mid+2]]:[[30,12],[31,12],[30,14],[31,14],[30,15],[31,15]],
     DEF_E=[[3,3],[5,6],[15,8],[17,8],[11,9],[23,7]];
-  const KIND={police:{col:"#ff2a3d",lab:"P"},capitaine:{col:"#ff8a00",lab:"CP"},trafiquant:{col:"#b3001a",lab:"T"},chien:{col:"#b5651d",lab:"C"},enfant:{col:"#f2f2f2",lab:"E"},ennemi:{col:"#ff2a3d",lab:"X"}};
+  const KIND={police:{col:"#ff2a3d",lab:"P"},capitaine:{col:"#ff8a00",lab:"CP"},trafiquant:{col:"#b3001a",lab:"T"},chien:{col:"#b5651d",lab:"C"},merc:{col:"#ff5a1f",lab:"M"},enfant:{col:"#f2f2f2",lab:"E"},ennemi:{col:"#ff2a3d",lab:"X"}};
   /* case libre la plus proche d'un point (pour le jeton placé « au milieu ») */
   const nearFree=(x,y,taken)=>{let best=null,bd=1e9;for(let c=0;c<COLS;c++)for(let r=0;r<ROWS;r++){if(blocked.has(K(c,r))||taken.has(K(c,r)))continue;const d=Math.hypot(c-x,r-y);if(d<bd){bd=d;best=[c,r]}}return best};
   const defMain=()=>{const L=app.ennemis||DEF_E.slice(0,4).map((p,i)=>({kind:"police",nom:"Policier "+(i+1),c:p[0],r:p[1]})),fixed=L.filter(e=>e.c!=="milieu"),taken=new Set([...fixed.map(e=>K(e.c,e.r)),...DEF_P.map(p=>K(...p))]);
@@ -1629,7 +1628,7 @@ RUN.battle=(root,app)=>{
       ROLES.forEach(ro=>{const q=posOf(ro.id);if(q&&inCone(pts,[(q[0]+.5)*C,(q[1]+.5)*C]))spotted.add(ro.id)})});
     if(FOND&&edit)blocked.forEach(k=>{const [c,r]=k.split(",").map(Number);h+=`<rect x="${c*C}" y="${r*C}" width="${C}" height="${C}" fill="url(#btz)" opacity=".55"/>`});
     allIds().forEach(id=>{const p=posOf(id);if(!p)return;const x=p[0]*C+C/2,y=p[1]*C+C/2,ro=roleOf(id),en=!ro,E=en?(main||defMain()).enn.find(e=>e.id===id)||{}:null,KD=en?KIND[E.kind]||KIND.ennemi:null;if(en){const cf=(app.ennemis||[])[+id.slice(1)-1];if(cf&&cf.img)E.img=cf.img}
-      const col=en?KD.col:ro.col,lab=en?(E.kind==="police"?"P"+((E.nom.match(/\d+/)||[""])[0]):KD.lab):ro.nom[0],nm=en?E.nom:ro.nom,im=en?(E.img&&imgOk["E:"+E.img]?E.img:""):(imgOk[ro.id]?ro.img:"");
+      const col=en?KD.col:ro.col,lab=en?(E.kind==="police"||E.kind==="merc"?KD.lab+((E.nom.match(/\d+/)||[""])[0]):KD.lab):ro.nom[0],nm=en?E.nom:ro.nom,im=en?(E.img&&imgOk["E:"+E.img]?E.img:""):(imgOk[ro.id]?ro.img:"");
       if(en&&E.img&&imgOk["E:"+E.img]===undefined){imgOk["E:"+E.img]=false;const q=new Image();q.onload=()=>{imgOk["E:"+E.img]=true;draw()};q.src=E.img}
       const dr=(E&&E.dir||0)*Math.PI/180,ax=x+Math.cos(dr)*C*.82,ay=y+Math.sin(dr)*C*.82,bx=x+Math.cos(dr+.62)*C*.4,by=y+Math.sin(dr+.62)*C*.4,cx2=x+Math.cos(dr-.62)*C*.4,cy2=y+Math.sin(dr-.62)*C*.4;
       const HP=en?E:(CB?tgt(id):null),ko=!!HP&&neut(HP),mjv=!!HP&&pvMax(HP)!=null; /* barre de PV visible de tous (chiffres seulement pour les personnages) */
@@ -1776,7 +1775,7 @@ RUN.battle=(root,app)=>{
   ["pointerdown","pointerup","pointermove","wheel","dblclick"].forEach(ev=>qEl.addEventListener(ev,e=>e.stopPropagation()));
   function renderQueue(){if(!CB||!qEl.isConnected){qEl.style.display="none";return}qEl.style.display="";
     const md=modeOf(),I=main&&main.ini,chip=(id,cls,lab)=>{const o=tgt(id);if(!o)return"";const ro=roleOf(id),col=ro?ro.col:(KIND[o.kind]||KIND.ennemi).col,im=ro?(imgOk[id]?ro.img:""):(cfgOf(id).img||o.img||"");
-      return `<span class="bq-c ${cls}${neut(o)?" ko":""}" style="--k:${col}" title="${esc(o.nom)}"><i>${im?`<img src="${esc(im)}" alt="">`:esc(o.nom[0])}</i><b>${esc(o.nom)}</b>${lab!==""?`<small>${lab}</small>`:""}</span>`};
+      return `<span class="bq-c ${cls}${neut(o)?" ko":""}" style="--k:${col}" title="${esc(o.nom)}"><i>${esc(o.nom[0])}${im?`<img src="${esc(im)}" alt="" onerror="this.remove()">`:""}</i><b>${esc(o.nom)}</b>${lab!==""?`<small>${lab}</small>`:""}</span>`};
     let L;if(md==="init"&&I&&I.order.length)L=I.order.map((q,i)=>chip(q.id,i===I.idx?"cur":i<I.idx?"done":"",q.v)).join("");
     else L=[...ROLES.filter(r=>toks[r.id]).map(r=>r.id),...((main||defMain()).enn.filter(e=>e.kind!=="enfant").map(e=>e.id))].map(id=>chip(id,acted(id)?"done":"",acted(id)?"✔":"")).join("");
     qEl.innerHTML=`<div class="bq-h">${md==="init"?"⚔ INITIATIVE":"💥 BRAWL"} · TOUR ${tour()}${md==="init"&&curTurn()?` · <b>${esc(attName(curTurn()))}</b> joue`:" · actions simultanées"}${role==="mj"&&isMJ()?`<span class="bq-sw"><button data-q="brawl" class="${md!=="init"?"on":""}">💥 SIMULTANÉ</button><button data-q="ini" class="${md==="init"?"on":""}">⚔ JOUEUR PAR JOUEUR</button>${md==="init"?`<button data-q="next">⏭ SUIVANT</button>`:""}</span>`:""}</div><div class="bq-l">${L||"<small>Aucun participant</small>"}</div>`;
@@ -1824,11 +1823,11 @@ RUN.battle=(root,app)=>{
     h+=`<div class="msg">${esc(msg)}</div>`;
     if(CB){const lg=((main||{}).log||[]).slice(-8).reverse();h+=`<div class="tk-box bt-log"><b>▓ JOURNAL DE COMBAT</b>${lg.map(l=>`<div class="${l.crit?"crit":l.hit?"hit":"miss"}"><small>T${l.tour}</small> ${esc(l.par)} ${l.act==="tir"?"🔫":"👊"} ${esc(l.cible)} · ${esc(ZL[l.z]||"")} — ${l.annule?"✘ action annulée (cible hors de portée)":`${l.fin} % / ${l.d100} → ${l.hit?`touché, ${l.dmg} dégât(s)${l.crit?" · ⚠ BLESSURE CRITIQUE":""}`:"raté"}`}</div>`).join("")||"<small>Aucune attaque pour l'instant.</small>"}</div>`}
     h+=`<div class="tk-box tk-leg"><b>▓ LÉGENDE</b>
-      <div><svg width="26" height="18"><rect x="3" y="4" width="20" height="10" rx="2" fill="#a8a59d" stroke="#555"/></svg><span>Bloc de béton (couvert)</span></div>
-      <div><svg width="26" height="18"><rect x="5" y="3" width="16" height="12" fill="#7b5a32" stroke="#3a2a14"/></svg><span>Caisses, palettes, piliers, mobilier (infranchissables)</span></div>
+      ${app.intro?"":`<div><svg width="26" height="18"><rect x="3" y="4" width="20" height="10" rx="2" fill="#a8a59d" stroke="#555"/></svg><span>Bloc de béton (couvert)</span></div>`}
+      <div><svg width="26" height="18"><rect x="5" y="3" width="16" height="12" fill="#7b5a32" stroke="#3a2a14"/></svg><span>${app.intro?"Murs, cloisons et mobilier (infranchissables)":"Caisses, palettes, piliers, mobilier (infranchissables)"}</span></div>
       <div><svg width="26" height="18"><rect x="3" y="3" width="20" height="12" fill="#00ff9c" fill-opacity=".25" stroke="#00ff9c"/></svg><span>Cases atteignables ce tour (distance en m)</span></div>
-      <div><svg width="26" height="18"><rect x="9" y="1" width="8" height="16" fill="url(#btz)"/></svg><span>Rideau métallique (fermé : infranchissable)</span></div>
-      ${[["police","Policier"],["capitaine","Capitaine du trafic (CP)"],["chien","Chien de garde (C)"],["enfant","Enfant"]].map(([k,t])=>`<div><svg width="26" height="18"><circle cx="11" cy="9" r="7" fill="${KIND[k].col}" stroke="#000"/><polygon points="24,9 17,5 17,13" fill="${KIND[k].col}" stroke="#000"/></svg><span>${t} (MJ) — la pointe indique le regard</span></div>`).join("")}
+      ${app.intro?"":`<div><svg width="26" height="18"><rect x="9" y="1" width="8" height="16" fill="url(#btz)"/></svg><span>Rideau métallique (fermé : infranchissable)</span></div>`}
+      ${[["police","Policier"],["capitaine","Capitaine du trafic (CP)"],["chien","Chien de garde (C)"],["merc","Mercenaire (M)"],["enfant","Enfant"]].filter(([k])=>!app.ennemis||app.ennemis.some(e=>e.kind===k)).map(([k,t])=>`<div><svg width="26" height="18"><circle cx="11" cy="9" r="7" fill="${KIND[k].col}" stroke="#000"/><polygon points="24,9 17,5 17,13" fill="${KIND[k].col}" stroke="#000"/></svg><span>${t} (MJ) — la pointe indique le regard</span></div>`).join("")}
       <div><svg width="26" height="18"><path d="M3 9L24 3L24 15Z" fill="#00e5ff" fill-opacity=".25" stroke="#00e5ff" stroke-dasharray="3 2"/></svg><span>Ligne de vue (cône de 30°) ; 👁 = ennemi dans votre champ de vision</span></div>
       <div><svg width="26" height="18"><path d="M3 9L24 3L24 15Z" fill="#ff2a3d" fill-opacity=".2" stroke="#ff2a3d" stroke-dasharray="3 2"/></svg><span>Vue des ennemis (30°, sauf l'enfant) ; 🚨 = héros dans le champ de vision d'un ennemi</span></div>
       <small>Une case = 2 m · ${esc(app.dim||"longueur de l'entrepôt : 60 m")}.</small></div>`;
