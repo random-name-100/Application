@@ -619,7 +619,7 @@ Dernier badge autorisé avant l'incident : RA-SEC-0042 (badge externe, prestatai
   /* destination secrète de la police (visible du MJ seulement) : si elle l'atteint avant le 3e repérage, la traque est réussie */
   objectif:{rues:["Blackout St","S 4th St"],nom:"Bâtiment gris",
     txt:"🎯 Traque réussie : la voiture de police s'arrête devant un bâtiment gris, au coin de Blackout St et de S 4th St. Vous observez la scène à distance, sans avoir été repérés."}}]},
-{id:4,cache:true,titre:"Compte à rebours",resume:"La bombe, le manuel et les nerfs",histoire:"",apps:[
+{id:4,cache:true,titre:"",resume:"",histoire:"",apps:[
  {id:"s4bomb",type:"bomb",nom:"TECH // Désamorçage",code:"TECH-04",desc:"Une bombe, deux joueurs : le désarmeur manipule le boîtier en 3D, le connaisseur lit le manuel. Le MJ surveille et communique.",files:[],
   duree:300 /* compte à rebours par défaut, en secondes (modifiable par le MJ) */},
  {id:"s4img",type:"image",nom:"IMAGE // Clinique de Heywood",code:"IMAGE-04",desc:"Affiche la clinique de Heywood.",files:[],
@@ -820,7 +820,7 @@ function mj(){
     else head=`<p><small>CLÔTURER UNE SESSION DÉVERROUILLE TOUTES SES APPLICATIONS ET TOUS SES FICHIERS POUR TOUS CEUX QUI CONSULTENT LA PAGE.</small></p>`
       +(SYNC.kind==="firebase"?`<div class="row"><small style="flex:1">CONNECTÉ : ${esc(SYNC.user.email||"")}</small><button id="lo">DÉCONNEXION</button></div>`:"");
     const can=SYNC.kind&&SYNC.canWrite;
-    clo.innerHTML=head+SESSIONS.map(s=>`<div class="mj-row"><span>SESSION ${String(s.id).padStart(2,"0")} — ${esc(s.titre)}<br><small>${done(s)?"▓ TERMINÉE"+(s.terminee?" (FIXÉE DANS LE CODE)":""):"EN COURS"} · ${isCache(s)?"🔒 CLASSIFIÉE (INACCESSIBLE AUX JOUEURS)":"🔓 ACCESSIBLE"}</small></span><span class="mj-btns"><button data-c="${s.id}" class="${isCache(s)?"on":""}">${isCache(s)?"🔓 DÉCLASSIFIER":"🔒 CLASSIFIER"}</button>${can&&!s.terminee?`<button data-s="${s.id}">${done(s)?"↺ ROUVRIR":"▓ TERMINER LA SESSION"}</button>`:""}</span></div>`).join("")+'<div class="msg" id="cm"></div>';
+    clo.innerHTML=head+SESSIONS.map(s=>`<div class="mj-row"><span>SESSION ${String(s.id).padStart(2,"0")} ${s.titre?"— "+esc(s.titre):""}<br><small>${done(s)?"▓ TERMINÉE"+(s.terminee?" (FIXÉE DANS LE CODE)":""):"EN COURS"} · ${isCache(s)?"🔒 CLASSIFIÉE (INACCESSIBLE AUX JOUEURS)":"🔓 ACCESSIBLE"}</small></span><span class="mj-btns"><button data-c="${s.id}" class="${isCache(s)?"on":""}">${isCache(s)?"🔓 DÉCLASSIFIER":"🔒 CLASSIFIER"}</button>${can&&!s.terminee?`<button data-s="${s.id}">${done(s)?"↺ ROUVRIR":"▓ TERMINER LA SESSION"}</button>`:""}</span></div>`).join("")+'<div class="msg" id="cm"></div>';
     const lb=$("#lb",clo);
     if(lb){const go=async()=>{const e=$("#le").value.trim(),pw=$("#lp").value;if(!e||!pw)return;lb.disabled=true;$("#lm").textContent="CONNEXION…";
         try{await SYNC.login(e,pw);document.activeElement?.blur();cloture()}
@@ -854,7 +854,7 @@ function session(s){
     view.innerHTML=`<a href="#">← INDEX</a><div class="dossier" style="margin-top:14px"><span class="stamp">CLASSIFIÉ</span><div class="doc-head">NIGHT CITY // DOSSIER NC-2045-${String(s.id).padStart(2,"0")} // TOP SECRET</div>
       <p><b>░ ACCÈS REFUSÉ</b></p><p>Ce dossier est verrouillé. Habilitation niveau 5 requise.</p><p>${bars(12,7,4,10,6)}</p><p>${bars(8,5,11,6)}</p>
       <p class="doc-foot">DÉCLASSIFICATION À LA DISCRÉTION DU MJ</p></div>`;return}
-  view.innerHTML=`<a href="#">← INDEX</a><h2>SESSION ${String(s.id).padStart(2,"0")} // ${isCache(s)?bars(10,4,12):esc(s.titre.toUpperCase())}</h2>${isCache(s)?"":`<p><small>${esc(s.resume)}</small></p>`}<div class="tabs"><button data-t="acces">ACCÈS APPLICATIONS</button><button data-t="save">SAUVEGARDE DES INFOS</button>${done(s)?'<button data-t="resume">RÉSUMÉ</button>':""}</div><div id="tab"></div>
+  view.innerHTML=`<a href="#">← INDEX</a><h2>SESSION ${String(s.id).padStart(2,"0")}${isCache(s)?" // "+bars(10,4,12):s.titre?" // "+esc(s.titre.toUpperCase()):""}</h2>${isCache(s)||!s.resume?"":`<p><small>${esc(s.resume)}</small></p>`}<div class="tabs"><button data-t="acces">ACCÈS APPLICATIONS</button><button data-t="save">SAUVEGARDE DES INFOS</button>${done(s)?'<button data-t="resume">RÉSUMÉ</button>':""}</div><div id="tab"></div>
     <div class="row sess-rz"><button id="rzs">EFFACER LA PROGRESSION DE LA SESSION</button></div>`;
   {let armed=false;$("#rzs").onclick=e=>{if(!armed){armed=true;e.target.textContent=`CONFIRMER : EFFACER LA SESSION ${String(s.id).padStart(2,"0")} ?`;return}
     clearProgress(s);session(s);$("#rzs").textContent="▓ PROGRESSION DE LA SESSION EFFACÉE"}}
