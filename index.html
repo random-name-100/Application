@@ -638,7 +638,7 @@ Dernier badge autorisé avant l'incident : RA-SEC-0042 (badge externe, prestatai
   /* destination secrète de la police (visible du MJ seulement) : si elle l'atteint avant le 3e repérage, la traque est réussie */
   objectif:{rues:["Blackout St","S 4th St"],nom:"Bâtiment gris",
     txt:"🎯 Traque réussie : la voiture de police s'arrête devant un bâtiment gris, au coin de Blackout St et de S 4th St. Vous observez la scène à distance, sans avoir été repérés."}}]},
-{id:4,titre:"",resume:"",histoire:"",apps:[
+{id:4,cacheMaj:1796330316438 /* déblocage du 03/12 : ignore la classification enregistrée avant cette date */,titre:"",resume:"",histoire:"",apps:[
  {id:"s4net",type:"net",nom:"NET // Réseau des mercenaires",code:"NET-04",desc:"Architecture NET du groupe de mercenaires : pare-feu, nœuds de contrôle du repaire, défenses actives et coffre de données.",
   /* documents du coffre : 0 = ordre de mission de BY Corp ; 1 = guide de désamorçage (le même manuel que TECH-04, affiché en pages) */
   files:[
@@ -844,7 +844,8 @@ const FIREBASE={apiKey:"AIzaSyBGeJ5Bv00E2W0wj0LeyYZzrGId5GTz4p4",authDomain:"bey
   storageBucket:"beyond-human-campaign.firebasestorage.app",messagingSenderId:"931899078066",appId:"1:931899078066:web:0f1bc67c2afaf725bfe0ab"};
 const FBU="https://www.gstatic.com/firebasejs/13.1.0/";
 const DONE={},CACHE={}; /* CACHE : état classifié choisi par le MJ (prioritaire sur cache:true du code) */
-const isCache=s=>s.id in CACHE?CACHE[s.id]:!!s.cache;
+/* CMAJ : date d'enregistrement du choix du MJ ; un choix antérieur à s.cacheMaj (date écrite dans le code) est ignoré */
+const CMAJ={},isCache=s=>s.id in CACHE&&(CMAJ[s.id]??Infinity)>(s.cacheMaj||0)?CACHE[s.id]:!!s.cache;
 try{Object.assign(CACHE,JSON.parse(localStorage.getItem("nr:cache")||"{}"))}catch(e){}
 /* SYNC.kind : "firebase" | "claude" | null (aucun stockage partagé) */
 const SYNC={kind:null,canWrite:false,user:null,set:null,login:null,logout:null};
@@ -861,8 +862,8 @@ const nfound=(s,f)=>s.apps.reduce((n,a)=>n+a.files.filter((_,i)=>got(s,a,i,f)).l
 function refresh(){ /* ne coupe ni une application lancée ni une saisie en cours */
   if($("#app")||document.activeElement?.tagName==="INPUT")return;route(true)}
 function applySnap(list){
-  for(const k in DONE)delete DONE[k];for(const k in CACHE)delete CACHE[k];
-  list.forEach(([id,v])=>{const m=String(id).match(/^s(\d+)$/);if(m&&v&&v.terminee)DONE[+m[1]]=true;if(m&&v&&typeof v.cache==="boolean")CACHE[+m[1]]=v.cache});
+  for(const k in DONE)delete DONE[k];for(const k in CACHE)delete CACHE[k];for(const k in CMAJ)delete CMAJ[k];
+  list.forEach(([id,v])=>{const m=String(id).match(/^s(\d+)$/);if(m&&v&&v.terminee)DONE[+m[1]]=true;if(m&&v&&typeof v.cache==="boolean"){CACHE[+m[1]]=v.cache;CMAJ[+m[1]]=+v.maj||0}});
   refresh()}
 const timeout=(p,ms)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error("timeout")),ms))]);
 async function initFirebase(){
@@ -951,7 +952,7 @@ function mj(){
       lb.onclick=go;$("#lp").onkeydown=e=>{if(e.key==="Enter")go()}}
     const lo=$("#lo",clo);if(lo)lo.onclick=async()=>{await SYNC.logout();cloture()};
     clo.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{const s=SESSIONS.find(x=>x.id===+b.dataset.c),v=!isCache(s);b.disabled=true;
-      try{if(can)await SYNC.set(s,{terminee:!!DONE[s.id],cache:v});CACHE[s.id]=v;if(!can){try{localStorage.setItem("nr:cache",JSON.stringify(CACHE))}catch(e){}}
+      try{if(can)await SYNC.set(s,{terminee:!!DONE[s.id],cache:v});CACHE[s.id]=v;CMAJ[s.id]=Date.now();if(!can){try{localStorage.setItem("nr:cache",JSON.stringify(CACHE))}catch(e){}}
         cloture();$("#cm").textContent=(v?"🔒 SESSION CLASSIFIÉE : INACCESSIBLE AUX JOUEURS":"🔓 SESSION DÉCLASSIFIÉE : ACCESSIBLE À TOUS")+(can?"":" (CET APPAREIL SEULEMENT : AUCUN STOCKAGE PARTAGÉ)")}
       catch(e){b.disabled=false;const c=e&&e.code||"";$("#cm").textContent=/permission/.test(c)?"░ REFUSÉ : CE COMPTE N’EST PAS LE COMPTE MJ":"░ ÉCHEC : "+(c||"ERREUR")}});
     clo.querySelectorAll("[data-s]").forEach(b=>{let armed=false;b.onclick=async()=>{
