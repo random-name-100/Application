@@ -741,6 +741,44 @@ constructeur joint au présent dossier « en cas d'incident de manipulation ».
       "pistolet-tres-lourd":{nom:"Pistolet très lourd",des:4,ideal:10,sigma:10},"smg":{nom:"Pistolet-mitrailleur (SMG)",des:2,ideal:10,sigma:10},
       "smg-lourd":{nom:"Pistolet-mitrailleur lourd",des:3,ideal:10,sigma:10},"shotgun":{nom:"Fusil à pompe (shotgun)",des:5,ideal:4,sigma:6},
       "fusil-assaut":{nom:"Fusil d'assaut",des:5,ideal:25,sigma:18},"fusil-precision":{nom:"Fusil de précision",des:5,ideal:50,sigma:30},
+      "arc":{nom:"Arc / arbalète",des:4,ideal:20,sigma:14},"lance-grenades":{nom:"Lance-grenades",des:6,ideal:30,sigma:18},"lance-roquettes":{nom:"Lance-roquettes",des:8,ideal:40,sigma:22}}}},
+ {id:"s4battle2",type:"battle",intro:{titre:"COMBAT — PLANQUE DES MERCENAIRES",texte:"Le repaire des Lames de Rouille : un ancien garage reconverti en base, établi d'armurier, table de planification couverte de plans de la clinique, armurerie au fond. Les trois mercenaires sont chez eux. Entrez par la porte de garage et choisissez votre personnage."},dim:"planque : 40 m × 28 m",lv:1 /* version de disposition : la changer fait ignorer les anciennes positions enregistrées */,nom:"BATTLE // Planque des mercenaires — combat",code:"BATTLE-04-2",desc:"La planque des Lames de Rouille, mercenaires de BY Corp : garage reconverti, établi, salle de planification et armurerie. Combat tactique contre les trois mercenaires : visée par zone, armure, blessures critiques, initiative ou brawl.",files:[],
+  /* jetons : images dans Images/Jetons/ (sinon pastille de couleur avec l'initiale) */
+  roles:[{id:"fixer",nom:"Fixer",col:"#ffb000",img:"Images/Jetons/Jeton Fixer.png"},{id:"medtech",nom:"Medtech",col:"#39ff6a",img:"Images/Jetons/Jeton Medtech.png"},
+    {id:"techie",nom:"Techie",col:"#00e5ff",img:"Images/Jetons/Jeton Techie.png"},{id:"media",nom:"Media",col:"#ff4dd2",img:"Images/Jetons/Jeton Media.png"},
+    {id:"justicier",nom:"Justicier",col:"#3d8bff",img:"Images/Jetons/Jeton Justicier.png"},{id:"netrunner",nom:"Netrunner",col:"#d27bff",img:"Images/Jetons/Jeton Netrunner.png"}],
+  /* jetons du MJ (pa = pouvoir d'arrêt de l'armure par zone : tete, corps, brasD, brasG, jambeD, jambeG ; position de départ en case colonne/rangée, regard en degrés : 0 = vers la droite, 180 = vers la gauche ; c:"milieu" = à mi-chemin joueurs / policiers) */
+  /* mercenaires des « Lames de Rouille » (images : voir MERC plus haut) */
+  /* fiche « Mook » (Cyberpunk RED) : INT 3 · REF 5 · DEX 5 · TECH 2 · COOL 2 · WILL 5 · MOVE 5 · BODY 5 · EMP 1 · PV 35 (gravement blessé à 18)
+     armes : PQ Heavy Pistol 3d6 (ROF 2), arme de mêlée moyenne 2d6 ; armure : tête aucune, corps « Leathers » PA 4 (couvre aussi bras et jambes)
+     init = REF ; comp = compétence proposée au MJ pour l'attaque (REF + Handgun 10 = 15 ; DEX + Brawling 10 = 15) ; des = d6 de dégâts proposés en bagarre (mêlée moyenne) */
+  ennemis:[{kind:"merc",nom:"Mercenaire 1",init:5,mouv:5,arme:"pistolet-lourd",comp:{tir:15,bagarre:15},des:{bagarre:2},pa:{tete:0,corps:4,brasD:4,brasG:4,jambeD:4,jambeG:4},c:13,r:10,dir:180,pv:35,...MERC},
+    {kind:"merc",nom:"Mercenaire 2",init:5,mouv:5,arme:"pistolet-lourd",comp:{tir:15,bagarre:15},des:{bagarre:2},pa:{tete:0,corps:4,brasD:4,brasG:4,jambeD:4,jambeG:4},c:17,r:12,dir:180,pv:35,...MERC},
+    {kind:"merc",nom:"Mercenaire 3",init:5,mouv:5,arme:"pistolet-lourd",comp:{tir:15,bagarre:15},des:{bagarre:2},pa:{tete:0,corps:4,brasD:4,brasG:4,jambeD:4,jambeG:4},c:8,r:6,dir:180,pv:35,...MERC}],
+  /* battle map personnalisée (facultatif) : décommenter et indiquer l'image et sa taille en cases de 2 m
+     (ex. image de 3200 × 1700 px = 32 × 17 cases de 100 px). Les obstacles se marquent ensuite par le MJ (✎ OBSTACLES). */
+  /* planque des mercenaires : image 1536 × 1024 px → 24 × 16 cases de 2 m ; joueurs dans la rue à gauche, entrée par la porte de garage (rangées 5 à 9) ;
+     obstacles pré-marqués (murs, établi, cuisine, tables, sanitaires, armurerie) à corriger par le MJ avec ✎ OBSTACLES */
+  fond:{img:"Images/Session 4/BATTLE-04/planque.jpg",cols:24,rows:16,depart:[[0,5],[0,6],[0,7],[1,6],[1,7],[1,8]],
+    obst:["10,0","10,1","10,14","10,15","10,2","10,3","10,5","11,0","11,1","11,14","11,15","11,2","11,3","11,7","11,8","11,9","12,0","12,1","12,14","12,15","12,2","12,3","12,7","12,8","12,9","13,0","13,1","13,14","13,15","13,2","13,3","13,7","13,8","13,9","14,0","14,1","14,14","14,15","14,2","14,3","14,7","14,8","14,9","15,0","15,1","15,14","15,15","15,2","15,3","15,7","15,8","15,9","16,0","16,1","16,11","16,12","16,13","16,14","16,15","16,2","16,3","16,4","16,5","17,0","17,1","17,14","17,15","17,2","17,3","17,4","17,5","18,0","18,1","18,10","18,11","18,13","18,14","18,15","18,2","18,3","19,0","19,1","19,10","19,11","19,14","19,15","2,0","2,1","2,10","2,11","2,12","2,13","2,14","2,15","2,2","2,3","2,4","20,0","20,1","20,10","20,11","20,14","20,15","20,2","20,3","20,4","20,5","20,7","20,8","21,0","21,1","21,10","21,11","21,12","21,13","21,14","21,15","21,2","21,3","21,4","21,8","21,9","22,0","22,1","22,10","22,11","22,12","22,13","22,14","22,15","22,2","22,3","22,4","22,5","22,6","22,7","22,8","22,9","23,0","23,1","23,10","23,11","23,12","23,13","23,14","23,15","23,2","23,3","23,4","23,5","23,6","23,7","23,8","23,9","3,0","3,1","3,10","3,11","3,12","3,13","3,14","3,15","3,2","3,3","3,4","4,0","4,1","4,12","4,13","4,14","4,15","4,2","4,3","5,0","5,1","5,12","5,13","5,14","5,15","5,2","5,3","5,4","6,0","6,1","6,12","6,13","6,14","6,15","6,2","6,3","7,0","7,1","7,12","7,13","7,14","7,15","7,2","7,3","7,5","7,7","8,0","8,1","8,14","8,15","8,2","8,3","8,5","8,7","9,0","9,1","9,12","9,14","9,15","9,2","9,3","9,5","9,7"]},
+  /* ---------- règles de combat (valeurs par défaut, modifiables) ----------
+     base : chance de toucher (%) par zone, avant tout modificateur ; le corps est la zone la plus facile, la tête la plus difficile.
+     armure : % retirés par point de PA de la zone visée (2 → −2 % par PA).     blesse : bonus (%) quand l'ennemi est sous 50 % de ses PV.
+     crit : bonus (%) par blessure critique — tous : sur toutes les zones ; zone : en plus sur la zone blessée ; immobile : en plus si une jambe est touchée (l'ennemi ne peut plus bouger).
+     conv : chance finale = chance de la zone + mult × (compétence + 1d10) ; mult par défaut, modifiable par le MJ pour chaque cible (STATS DE COMBAT).
+     min / max : bornes de la chance finale.   paDegats : l'armure est retirée des dégâts (false : l'armure ne joue que sur la chance de toucher).   ablation : PA perdus par la zone à chaque tir qui la touche.
+     effets : effets PERMANENTS des blessures critiques (double 6) — tete.degats : dégâts multipliés pour tout le combat ; corps.degats / corps.mouv : dégâts multipliés et mouvement multiplié ;
+       jambe : immobilisé ; bras : lâche son arme.   neutralise : seuil de PV (fraction) sous lequel l'ennemi est neutralisé. */
+  combat:{base:{tir:{tete:25,corps:65,brasD:40,brasG:40,jambeD:45,jambeG:45},bagarre:{tete:35,corps:75,brasD:50,brasG:50,jambeD:50,jambeG:50}},
+    armure:2,blesse:15,crit:{tous:10,zone:25,immobile:10},conv:{mult:1},min:5,max:95,paDegats:false,ablation:1,neutralise:.01,
+    effets:{tete:{degats:2},corps:{degats:1.5,mouv:.5}},
+    des:{tir:3,bagarre:1}, /* nombre de d6 proposé par défaut (pour un tir : celui de l'arme) */
+    /* armes à distance (univers Cyberpunk RED) : des = d6 de dégâts ; ideal = distance idéale (m) ; sigma = largeur (m) de la gaussienne.
+       Facteur de distance = exp(−(distance − ideal)² / (2 × sigma²)) : 1 à la distance idéale, plus faible trop près ou trop loin. */
+    armes:{"pistolet-moyen":{nom:"Pistolet moyen",des:2,ideal:8,sigma:10},"pistolet-lourd":{nom:"Pistolet lourd",des:3,ideal:8,sigma:10},
+      "pistolet-tres-lourd":{nom:"Pistolet très lourd",des:4,ideal:10,sigma:10},"smg":{nom:"Pistolet-mitrailleur (SMG)",des:2,ideal:10,sigma:10},
+      "smg-lourd":{nom:"Pistolet-mitrailleur lourd",des:3,ideal:10,sigma:10},"shotgun":{nom:"Fusil à pompe (shotgun)",des:5,ideal:4,sigma:6},
+      "fusil-assaut":{nom:"Fusil d'assaut",des:5,ideal:25,sigma:18},"fusil-precision":{nom:"Fusil de précision",des:5,ideal:50,sigma:30},
       "arc":{nom:"Arc / arbalète",des:4,ideal:20,sigma:14},"lance-grenades":{nom:"Lance-grenades",des:6,ideal:30,sigma:18},"lance-roquettes":{nom:"Lance-roquettes",des:8,ideal:40,sigma:22}}}}]}
 ];
 /* ============ APPLICATIONS EN RÉSERVE (onglet MJ) ============
