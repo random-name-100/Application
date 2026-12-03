@@ -246,6 +246,7 @@ h2 .redact,.card.classified .redact{background:#000;color:#000;box-shadow:0 0 0 
 .bv-res{border:1px solid #39ff6a66;padding:8px;line-height:1.7}.bv-res .ok{color:#39ff6a}.bv-res .ko{color:#ff3344}
 .bv-dice{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.bv-dice i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;border:2px solid #39ff6a;border-radius:5px;font-weight:bold;color:#fff}.bv-dice i.six{border-color:#ff3344;color:#ff3344;box-shadow:0 0 8px #ff3344}
 .bv-crit{border:2px solid #ff3344;color:#ff3344;padding:8px;font-weight:bold;letter-spacing:.08em;animation:fdb .6s 3}.bv-crit small{display:block;font-weight:normal;color:#ffb0b8}.bv-crit.ko{border-color:#ccc;color:#eee}
+.im-t{text-align:center;letter-spacing:.2em}.im-f{margin:0;text-align:center}.im-f img{max-width:100%;max-height:78vh;border:1px solid var(--c);box-shadow:0 0 18px var(--dim);cursor:zoom-in;background:#000}.im-f img:fullscreen{max-height:none;object-fit:contain;cursor:zoom-out}
 .bt-help{display:block;margin-top:6px;color:#ffb000}
 .bt-queue{position:absolute;z-index:5;top:6px;left:6px;right:64px;display:flex;flex-direction:column;gap:3px;padding:5px 6px;background:#020806e6;border:1px solid var(--c);box-shadow:0 0 12px var(--dim);cursor:default;pointer-events:auto}
 .bq-h{font-size:11px;letter-spacing:.1em}.bq-h b{color:#ffb000}.bq-l{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
@@ -253,7 +254,9 @@ h2 .redact,.card.classified .redact{background:#000;color:#000;box-shadow:0 0 0 
 .bq-c i{width:20px;height:20px;border-radius:50%;background:var(--k);display:grid;place-items:center;overflow:hidden;font-style:normal;color:#000;font-weight:bold}.bq-c i img{width:100%;height:100%;object-fit:cover}
 .bq-c small{color:#ffb000}.bq-c.cur{opacity:1;box-shadow:0 0 10px var(--k);border-width:2px;transform:scale(1.08)}.bq-c.done{opacity:.45}.bq-c.ko{opacity:.3;text-decoration:line-through}
 .bt-turn{margin:6px 0;padding:6px;border:1px dashed var(--dim);font-size:11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bt-turn.on{border-color:#ffb000;color:#ffb000}.bt-turn button{margin-left:auto}
-.bt-modes{margin:8px 0;padding:6px;border:1px solid #ffb00088}.bt-modes>small{display:block;opacity:.75}.bt-modes button.on{border-color:#ffb000;color:#ffb000}
+.bt-mswitch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.bt-mswitch button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;font-size:14px;font-weight:bold;border:2px solid var(--dim);opacity:.7}.bt-mswitch button small{font-size:9px;font-weight:normal;opacity:.8;letter-spacing:0}.bt-mswitch button.on,.bt-mswitch button.on:hover{opacity:1;border-color:#ffb000!important;color:#000!important;background:#ffb000!important;text-shadow:none!important;box-shadow:0 0 14px #ffb00088}
+.bq-sw{float:right;display:inline-flex;gap:4px}.bq-sw button{padding:1px 6px;font-size:10px}.bq-sw button.on{background:#ffb000!important;color:#000!important;border-color:#ffb000!important;text-shadow:none!important}
+.bt-modes{margin:8px 0;padding:8px;border:2px solid #ffb000;box-shadow:0 0 12px #ffb00044}.bt-modes>small{display:block;opacity:.75}.bt-modes button.on{border-color:#ffb000;color:#ffb000}
 .bt-grid .bt-wide{grid-column:span 2}.bt-grid select{width:100%;font:inherit;font-size:11px;background:#000;color:var(--c);border:1px solid var(--dim);padding:2px}
 .bv-dist{font-size:12px;color:#d4ffdf;border:1px dashed #39ff6a66;padding:6px}
 .bt-hp{margin:8px 0;padding:6px;border:1px solid var(--dim)}.bt-hp>b{display:block;margin-bottom:4px}.bt-hp .bt-pvbar{display:block;min-height:16px;margin:4px 0}.bt-mycrit{display:block;color:#ffb0b8}
@@ -619,6 +622,8 @@ Dernier badge autorisé avant l'incident : RA-SEC-0042 (badge externe, prestatai
 {id:4,cache:true,titre:"Compte à rebours",resume:"La bombe, le manuel et les nerfs",histoire:"",apps:[
  {id:"s4bomb",type:"bomb",nom:"TECH // Désamorçage",code:"TECH-04",desc:"Une bombe, deux joueurs : le désarmeur manipule le boîtier en 3D, le connaisseur lit le manuel. Le MJ surveille et communique.",files:[],
   duree:300 /* compte à rebours par défaut, en secondes (modifiable par le MJ) */},
+ {id:"s4img",type:"image",nom:"IMAGE // Clinique de Heywood",code:"IMAGE-04",desc:"Affiche la clinique de Heywood.",files:[],
+  titre:"Clinique de Heywood",img:"Images/Session 4/IMAGE-04/Clinique.png" /* image à placer dans ce dossier du dépôt */},
  {id:"s4battle",type:"battle",nom:"BATTLE // Entrepôt du bâtiment gris — combat",code:"BATTLE-04",desc:"Battle map tactique avec combat : visez une zone, lancez les dés, l'armure et les blessures critiques sont gérées en temps réel.",files:[],
   /* jetons : images dans Images/Jetons/ (sinon pastille de couleur avec l'initiale) */
   roles:[{id:"fixer",nom:"Fixer",col:"#ffb000",img:"Images/Jetons/Jeton Fixer.png"},{id:"medtech",nom:"Medtech",col:"#39ff6a",img:"Images/Jetons/Jeton Medtech.png"},
@@ -793,7 +798,7 @@ function clearProgress(s){
 
 /* ---------- Onglet MJ (code "MJ", non mémorisé : redemandé à chaque chargement) ---------- */
 const MJ_CODE="MJ";let mjOk=false;
-const TYPES={cam:"CAMÉRA",breach:"BREACH PROTOCOL",lock:"CRACK-LOCK",feed:"FLUX CAMÉRAS",net:"ARCHITECTURE NET"};
+const TYPES={image:"IMAGE",cam:"CAMÉRA",breach:"BREACH PROTOCOL",lock:"CRACK-LOCK",feed:"FLUX CAMÉRAS",net:"ARCHITECTURE NET"};
 function mj(){
   document.body.classList.remove("wide");
   if(!mjOk){
@@ -899,6 +904,11 @@ function session(s){
   setTab(TAB[s.id]||"acces")}
 
 /* ============ APP : CAMÉRA ============ */
+/* ============ APP : IMAGE (affiche une image et son titre) ============ */
+RUN.image=(root,app)=>{document.body.classList.add("wide");
+  root.innerHTML=`<h2 class="im-t">${esc(app.titre||app.nom)}</h2><figure class="im-f"><img src="${esc(app.img)}" alt="${esc(app.titre||app.nom)}"></figure>`;
+  const im=$("img",root);im.onerror=()=>{im.closest("figure").innerHTML=`<p class="warn">░ IMAGE INTROUVABLE — ajoutez le fichier « ${esc(app.img)} » au dépôt.</p>`};
+  im.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else im.requestFullscreen?.().catch(()=>{})}};
 RUN.cam=(root,app)=>{
   root.innerHTML=`<h2>${esc(app.nom)}</h2><canvas width="640" height="400"></canvas><div class="row"><button data-a="on">▶ ACTIVER</button><button data-a="mode">MODE : <b>NORMAL</b></button><button data-a="snap">◉ CAPTURE</button></div><div class="msg"></div>`;
   const cv=$("canvas",root),x=cv.getContext("2d"),v=document.createElement("video"),M=$(".msg",root),C="#00ff9c";
@@ -1690,7 +1700,8 @@ RUN.battle=(root,app)=>{
       return `<span class="bq-c ${cls}${neut(o)?" ko":""}" style="--k:${col}" title="${esc(o.nom)}"><i>${im?`<img src="${esc(im)}" alt="">`:esc(o.nom[0])}</i><b>${esc(o.nom)}</b>${lab!==""?`<small>${lab}</small>`:""}</span>`};
     let L;if(md==="init"&&I&&I.order.length)L=I.order.map((q,i)=>chip(q.id,i===I.idx?"cur":i<I.idx?"done":"",q.v)).join("");
     else L=[...ROLES.filter(r=>toks[r.id]).map(r=>r.id),...((main||defMain()).enn.filter(e=>e.kind!=="enfant").map(e=>e.id))].map(id=>chip(id,acted(id)?"done":"",acted(id)?"✔":"")).join("");
-    qEl.innerHTML=`<div class="bq-h">${md==="init"?"⚔ INITIATIVE":"💥 BRAWL"} · TOUR ${tour()}${md==="init"&&curTurn()?` · <b>${esc(attName(curTurn()))}</b> joue`:" · actions simultanées"}</div><div class="bq-l">${L||"<small>Aucun participant</small>"}</div>`}
+    qEl.innerHTML=`<div class="bq-h">${md==="init"?"⚔ INITIATIVE":"💥 BRAWL"} · TOUR ${tour()}${md==="init"&&curTurn()?` · <b>${esc(attName(curTurn()))}</b> joue`:" · actions simultanées"}${role==="mj"&&isMJ()?`<span class="bq-sw"><button data-q="brawl" class="${md!=="init"?"on":""}">💥 SIMULTANÉ</button><button data-q="ini" class="${md==="init"?"on":""}">⚔ JOUEUR PAR JOUEUR</button>${md==="init"?`<button data-q="next">⏭ SUIVANT</button>`:""}</span>`:""}</div><div class="bq-l">${L||"<small>Aucun participant</small>"}</div>`;
+    qEl.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==="brawl")startBrawl();else if(q==="ini")startInit();else nextTurn()})}
   /* ---------- abonnements ---------- */
   SYNC.ready.then(()=>{if(!alive())return;
     unsubs.push(SYNC.watch("traque",ID+"-main",d=>{if(!alive())return;main=d&&d.v===LV?d:null;syncObst();
@@ -1717,7 +1728,11 @@ RUN.battle=(root,app)=>{
         ${CB?`<small class="bt-help">⚔ Touchez un ennemi dans votre cône de vue pour <b>tirer</b>, ou sur une case voisine pour <b>bagarrer</b>.</small>${fxRef()}`:""}</div>`}
     if(mj){if(!isMJ())h+=`<p class="warn"><small>${SYNC.kind==="firebase"?"CONNECTEZ-VOUS AVEC LE COMPTE MJ DANS ⚿ ACCÈS MJ.":"SEUL LE PROPRIÉTAIRE DE LA PAGE PEUT ÊTRE MJ."}</small></p>`;
       const m=main||defMain();
-      h+=`<div class="tk-box"><b>▓ CONTRÔLE MJ</b>${m.enn.map(e=>`<div class="tk-car"><span style="color:${(KIND[e.kind]||KIND.ennemi).col}">■ ${esc(e.nom)}</span><span class="tk-ctl"><button data-rot="${e.id}" title="Tourner le regard">↻</button><small>MOUV</small><button data-mv="${e.id}" data-d="-1">−</button><b>${e.mouv}</b><button data-mv="${e.id}" data-d="1">+</button>
+      h+=`<div class="tk-box"><b>▓ CONTRÔLE MJ</b>${CB?`<div class="bt-modes"><b>▓ DÉROULÉ DU COMBAT</b>
+          <div class="bt-mswitch"><button data-a="brawl" class="${modeOf()!=="init"?"on":""}">💥 SIMULTANÉ<small>BRAWL · tout le monde agit en même temps</small></button><button data-a="ini" class="${modeOf()==="init"?"on":""}">⚔ JOUEUR PAR JOUEUR<small>INITIATIVE · ${modeOf()==="init"?"relancer les jets":"lancer les jets (1D10 + INIT)"}</small></button></div>
+          ${modeOf()==="init"?`<div class="row"><button data-a="next" class="tk-go">⏭ TOUR SUIVANT — ${esc(attName(curTurn()))} joue</button></div>`:`<div class="row"><button data-a="turn" class="tk-go">▶ NOUVEAU TOUR (${m.tour+1})</button></div>`}
+          <small>Une action par tour (tir, bagarre ou changement d'arme) en plus du déplacement. Une attaque est annulée si, au moment du jet, la cible est sortie de la ligne de mire (tir) ou du contact (bagarre).</small></div>`
+          :`<div class="row"><button data-a="turn" class="tk-go">▶ NOUVEAU TOUR (${m.tour+1})</button></div>`}${m.enn.map(e=>`<div class="tk-car"><span style="color:${(KIND[e.kind]||KIND.ennemi).col}">■ ${esc(e.nom)}</span><span class="tk-ctl"><button data-rot="${e.id}" title="Tourner le regard">↻</button><small>MOUV</small><button data-mv="${e.id}" data-d="-1">−</button><b>${e.mouv}</b><button data-mv="${e.id}" data-d="1">+</button>
           <small>${rest(e.id)} m</small><button data-del="${e.id}" title="Retirer">✕</button></span>
           ${pvMax(e)!=null?`<span class="tk-ctl bt-pv"><small>PV</small><button data-pv="${e.id}" data-d="-5">−5</button><button data-pv="${e.id}" data-d="-1">−1</button>
             <span class="bt-pvbar"><i style="width:${Math.max(0,pvOf(e)/pvMax(e)*100)}%;background:${pvOf(e)/pvMax(e)>=.5?"#39ff6a":"#ffb000"}"></i><em>${pvOf(e)} / ${pvMax(e)}${pvOf(e)<=0?" ☠":""}</em></span>
@@ -1726,11 +1741,6 @@ RUN.battle=(root,app)=>{
           return `<div class="tk-car"><span style="color:${r.col}">■ ${esc(r.nom)}</span>${mx!=null?`<span class="bt-pvbar"><i style="width:${Math.max(0,pvOf(o)/mx*100)}%;background:${pvOf(o)/mx>=.5?"#39ff6a":"#ffb000"}"></i><em>${pvOf(o)} / ${mx}${neut(o)?" ☠":""}</em></span>`:`<small class="warn">PV non renseignés</small>`}${statsHTML(o)}</div>`}).join("")}</div>`:""}
         <div class="row"><button data-a="add">＋ ENNEMI</button>${FOND?`<button data-a="edit" class="bt-edit ${edit?"on":""}">✎ OBSTACLES — CASES INFRANCHISSABLES ${edit?"(ACTIF)":""}</button>`:`<button data-a="shut">${m.rideau?"FERMER":"OUVRIR"} LE RIDEAU</button>`}</div>
         ${FOND?`<small class="${edit?"warn":""}">${edit?"MODE OBSTACLES ACTIF : touchez une case pour la rendre infranchissable (hachurée) ou la libérer. Les cases hachurées bloquent les déplacements et les lignes de vue.":"Les obstacles de la carte (béton, mobilier, murs) sont pré-marqués ; ✎ OBSTACLES pour les afficher et les corriger."}</small>`:""}
-        ${CB?`<div class="bt-modes"><b>▓ DÉROULÉ DU COMBAT</b> <small>mode : ${modeOf()==="init"?"⚔ INITIATIVE":"💥 BRAWL (simultané)"}</small>
-          <div class="row"><button data-a="ini">⚔ ${modeOf()==="init"?"RELANCER":"LANCER"} L'INITIATIVE</button><button data-a="brawl" class="${modeOf()!=="init"?"on":""}">💥 MODE BRAWL</button></div>
-          ${modeOf()==="init"?`<div class="row"><button data-a="next" class="tk-go">⏭ TOUR SUIVANT — ${esc(attName(curTurn()))} joue</button></div>`:`<div class="row"><button data-a="turn" class="tk-go">▶ NOUVEAU TOUR (${m.tour+1})</button></div>`}
-          <small>Initiative : 1D10 + INITIATIVE pour chaque personnage et ennemi ; chacun joue à son tour (déplacement + 1 action). Brawl : tout le monde agit en même temps, 1 action par tour. Une attaque est annulée si, au moment du jet, la cible est sortie de la ligne de mire (tir) ou du contact (bagarre).</small></div>`
-          :`<div class="row"><button data-a="turn" class="tk-go">▶ NOUVEAU TOUR (${m.tour+1})</button></div>`}
         <div class="row"><button data-a="reset">↺ RÉINITIALISER LE COMBAT</button>${CB?`<button data-clog="1">EFFACER LE JOURNAL</button>`:""}</div><small>Touchez un ennemi puis une case pour le déplacer${CB?", ou un personnage pour l'attaquer":""}.${CB?" Blessures critiques : jambe = immobilisé, bras = désarmé, tête = dégâts ×2 pour tout le combat, corps = mouvement ÷2 et dégâts ×1,5.":""}</small></div>`}
     h+=`<div class="msg">${esc(msg)}</div>`;
     if(CB){const lg=((main||{}).log||[]).slice(-8).reverse();h+=`<div class="tk-box bt-log"><b>▓ JOURNAL DE COMBAT</b>${lg.map(l=>`<div class="${l.crit?"crit":l.hit?"hit":"miss"}"><small>T${l.tour}</small> ${esc(l.par)} ${l.act==="tir"?"🔫":"👊"} ${esc(l.cible)} · ${esc(ZL[l.z]||"")} — ${l.annule?"✘ action annulée (cible hors de portée)":`${l.fin} % / ${l.d100} → ${l.hit?`touché, ${l.dmg} dégât(s)${l.crit?" · ⚠ BLESSURE CRITIQUE":""}`:"raté"}`}</div>`).join("")||"<small>Aucune attaque pour l'instant.</small>"}</div>`}
