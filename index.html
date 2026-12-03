@@ -219,6 +219,8 @@ h2 .redact,.card.classified .redact{background:#000;color:#000;box-shadow:0 0 0 
 .bk-toc li{display:flex;justify-content:space-between;border-bottom:1px dotted #888}
 .bk-nav{display:flex;gap:6px;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap}.bk-nav select{font:inherit;background:#000;color:var(--c);border:1px solid var(--c);padding:6px;flex:1;min-width:160px}
 .bm-rz button{border-color:#ffb000;color:#ffb000}
+.bk-ov{max-width:820px!important}.bk-ov .bk-page{min-height:0}.bm-guide{display:block;width:100%;margin-top:8px;padding:12px;font-size:15px;border:2px solid #ffb000;color:#ffb000}
+.nt-guide{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;margin:0 0 14px;padding:16px;font-size:18px;letter-spacing:.12em;border:2px solid #ffb000;color:#ffb000;background:#1a1200;box-shadow:0 0 18px #ffb00055}.nt-guide small{font-size:11px;letter-spacing:.05em;opacity:.85}
 /* --- App : TRACK --- */
 .tk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;align-items:start}
 @media(max-width:900px){.tk{grid-template-columns:1fr}}
@@ -634,6 +636,65 @@ Dernier badge autorisé avant l'incident : RA-SEC-0042 (badge externe, prestatai
   objectif:{rues:["Blackout St","S 4th St"],nom:"Bâtiment gris",
     txt:"🎯 Traque réussie : la voiture de police s'arrête devant un bâtiment gris, au coin de Blackout St et de S 4th St. Vous observez la scène à distance, sans avoir été repérés."}}]},
 {id:4,cache:true,titre:"",resume:"",histoire:"",apps:[
+ {id:"s4net",type:"net",nom:"NET // Réseau des mercenaires",code:"NET-04",desc:"Architecture NET du groupe de mercenaires : pare-feu, nœuds de contrôle du repaire, défenses actives et coffre de données.",
+  /* documents du coffre : 0 = ordre de mission de BY Corp ; 1 = guide de désamorçage (le même manuel que TECH-04, affiché en pages) */
+  files:[
+   {titre:"Ordre de mission — BY Corp Holding",texte:`================================================================
+// CANAL CHIFFRÉ — BY CORP HOLDING / DIVISION « SOLUTIONS EXTERNES »
+// DESTINATAIRE : CHEF D'ÉQUIPE « LAMES DE ROUILLE »
+// CLASSIFICATION : NOIR — DÉTRUIRE APRÈS LECTURE
+================================================================
+OBJET : Opération CAUTÉRISATION — neutralisation d'un groupe d'enquêteurs
+
+1. CONTEXTE
+Un groupe mixte remonte la chaîne d'approvisionnement de la holding : deux agents du Precinct #1 (indicatifs JUSTHUG et GLITCH) et leurs associés civils (un fixer, un medtech, un techie, une média). Ils ont démantelé le centre de tri de Kord, récupéré la puce de Lino Clark et collaborent avec Elon « Elman » Mandela (Network 54).
+
+2. OBJECTIF PRINCIPAL
+Frapper le groupe là où il se soigne : la CLINIQUE MÉDICALE DE HEYWOOD, qu'ils fréquentent et protègent.
+> Dépôt d'un dispositif explosif de série NC/7 dans le bâtiment.
+> Déclenchement à distance dès que la cible principale est sur place.
+> Aucune revendication. Le récit officiel sera celui d'un règlement de comptes entre gangs.
+
+3. OBJECTIFS SECONDAIRES
+> Récupérer ou détruire la puce de données de Lino Clark.
+> Éliminer Elon Mandela ou saisir ses enregistrements avant diffusion.
+> Ne laisser aucun lien vers BY Corp Holding.
+
+4. RÈGLES D'ENGAGEMENT
+> Les deux agents du NCPD doivent disparaître « en service » : aucune balle de calibre corpo dans les corps.
+> Les civils sont des pertes acceptables.
+> En cas de capture : vous ne nous connaissez pas.
+
+5. RÉMUNÉRATION
+25 000 eb à la confirmation, 15 000 eb déjà versés sur le relais habituel.
+Bonus de 10 000 eb pour la puce de Lino Clark intacte.
+
+6. MATÉRIEL FOURNI
+Deux dispositifs NC/7 (dont un de réserve), le guide de désamorçage
+constructeur joint au présent dossier « en cas d'incident de manipulation ».
+
+— Division Solutions Externes, BY Corp Holding
+« Building Your Future »
+================================================================`},
+   {titre:"Guide de désamorçage — dispositifs NC/7",manuel:true,texte:`================================================================
+// DOCUMENT CONSTRUCTEUR — DISPOSITIFS DE SÉRIE NC/7
+// MANUEL DE DÉSAMORÇAGE COMPLET (12 PAGES)
+================================================================`}],
+  strates:[
+   {nom:"STRATE 1 - Pare-feu « Rouille »",nodes:[
+    {id:"pw1",type:"password",nom:"Porte d'entrée du réseau",diff:"SD 8",ouvre:2}]},
+   {nom:"STRATE 2 - Contrôle du repaire",nodes:[
+    {id:"portes",type:"controle",nom:"Portes blindées du repaire",diff:"SD 8",etats:["VERROUILLÉES","OUVERTES"],verbes:["OUVRIR LES PORTES","REFERMER LES PORTES"]},
+    {id:"alarme",type:"controle",nom:"Système d'alarme",diff:"SD 8",etats:["ARMÉ","DÉSARMÉ"],verbes:["DÉSARMER L'ALARME","RÉARMER L'ALARME"]},
+    {id:"pw2",type:"password",nom:"Accès Strate 3",diff:"SD 10",ouvre:3}]},
+   {nom:"STRATE 3 - Défenses actives",nodes:[
+    {id:"tour",type:"tourelles",nom:"Tourelles automatiques du hangar",diff:"SD 10"},
+    {id:"brouil",type:"controle",nom:"Brouilleur des communications",diff:"SD 10",etats:["ACTIF","COUPÉ"],verbes:["COUPER LE BROUILLEUR","RÉACTIVER LE BROUILLEUR"],info:"Tant qu'il est actif, aucune communication radio ne sort du repaire."},
+    {id:"ice",type:"blackice",nom:"Glace de garde",diff:"SD 10",image:"",nomIA:"Hellhound",stats:"PER 6 · VIT 6 · ATT 6 · DÉF 2 · REZ 20 — 2D6 et brûlure"},
+    {id:"pw3",type:"password",nom:"Accès au coffre de données",diff:"SD 12",ouvre:4}]},
+   {nom:"STRATE 4 - Coffre de données",nodes:[
+    {id:"ordre",type:"paydata",nom:"Ordre de mission — BY Corp Holding",f:0},
+    {id:"guide",type:"manuel",nom:"Guide de désamorçage — dispositifs NC/7",f:1}]}]},
  {id:"s4bomb",type:"bomb",nom:"TECH // Désamorçage",code:"TECH-04",desc:"Une bombe, deux joueurs : le désarmeur manipule le boîtier en 3D, le connaisseur lit le manuel. Le MJ surveille et communique.",files:[],
   duree:600 /* compte à rebours par défaut, en secondes (modifiable par le MJ) */},
  {id:"s4img",type:"image",nom:"IMAGE // Clinique de Heywood",code:"IMAGE-04",desc:"Affiche la clinique de Heywood.",files:[],
@@ -715,7 +776,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!ovLock)ov.classList.remove(
 /* ---------- Fichiers ---------- */
 /* séparateurs ==== / ---- rendus en traits (ils ne se replient plus sur plusieurs lignes à l'écran) */
 const fmtTxt=t=>t.split("\n").map(l=>/^\s*[=\-]{8,}\s*$/.test(l)?"\u0000":l).join("\n").replace(/\n?\u0000\n?/g,'<hr class="sep">');
-const fileBody=f=>`<pre>${fmtTxt(f.html?f.texte:esc(f.texte))}</pre>`
+const fileBody=f=>`<pre>${fmtTxt(f.html?f.texte:esc(f.texte))}</pre>`+(f.manuel?`<button class="bk-open bm-guide">📖 OUVRIR LE GUIDE DE DÉSAMORÇAGE</button>`:"")
   +(f.table?`<div class="tw"><table><thead><tr>${f.table.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map(r=>`<tr class="${r[1]==="IN"?"in":"out"}">${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"")
   +(f.pied?`<pre>${esc(f.pied)}</pre>`:"");
 function openFiles(app,idxs,fresh){
@@ -1834,6 +1895,74 @@ RUN.battle=(root,app)=>{
     const chg=side.querySelector('[data-a="chg"]');if(chg){let armed=false;chg.onclick=e=>{e.preventDefault();if(!armed){armed=true;chg.textContent="CONFIRMER LE CHANGEMENT DE PERSONNAGE ?";return}role="";try{localStorage.removeItem(RK)}catch(er){}render();draw()}}}
   draw();render()};
 
+/* ============ MANUEL DE DÉSAMORÇAGE (partagé : TECH-04 et le document récupéré dans NET-04) ============ */
+const BOMB=(()=>{
+  const COLS=[["rouge","#ff3344"],["bleu","#3d6bff"],["jaune","#ffd400"],["blanc","#f2f2f2"],["noir","#1a1a1a"],["vert","#39ff6a"]];
+  const LET="ABCDEFGHJKLMNPRSTVXZ",ROW_A=[7,2,9,4,0,6,1,8,3,5,2,7,4,9,0,6,8,1,5,3],ROW_B=[4,8,1,6,3,9,5,0,7,2,6,1,8,3,9,4,2,7,0,5];
+  const ICONS=[["☢︎","Radiation",7],["⚡︎","Éclair",12],["☠︎","Crâne",3],["◆︎","Diamant",9],["✚︎","Croix",15],["⬤︎","Cercle",5]]; /* ︎ : symbole texte, pas emoji */
+  const FRAMES={cyan:"#00e5ff",magenta:"#ff4dd2",orange:"#ff8a00"};
+  const DLED=[["rouge","#ff3344"],["vert","#39ff6a"],["bleu","#3d6bff"],["blanc","#f2f2f2"]],MOL=[[3,6,1,8,5,2],[5,2,7,4,1,8],[8,4,2,6,3,7],[1,7,5,3,8,4]];
+  const MAKERS=["MILITECH","ARASAKA","KANG TAO"],PORTS=["NET","OPT","AUX","DATA","PWR"],INDS=["ARM","SYS","NET","BIO","CPU","SEC"];
+  const PCOL=[["rouge","#ff3344"],["bleu","#3d6bff"],["jaune","#ffd400"],["blanc","#f2f2f2"]],PLAB={PURGE:2,"ARRÊT":3,VIDER:4};
+  const FAMP=[5,10,15,20,30],FCAP=[["rouge","#ff3344"],["bleu","#3d6bff"],["jaune","#ffd400"],["vert","#39ff6a"]];
+  const WORDS=["NOIR","FLUX","CODE","RUSE","GRIS","CIEL","LOUP","ROUE","MURS","FUME","DATA","ZONE","PUCE","VIDE","RAGE","LAME"];
+  const AZ="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const MODS=["cab","purge","pin","fq","sw","ice","fuse","dial","reg","crypt"];
+  const MODN={cab:"Câbles",purge:"Bouton de purge",pin:"Code d'accès",fq:"Fréquence",sw:"Interrupteurs",ice:"Grille ICE",fuse:"Fusibles",dial:"Molette",reg:"Régulateur",crypt:"Cryptogramme"};
+  /* ---------- manuel en pages (aucune indication de l'emplacement des modules) ---------- */
+  function pages(){const T=(t,b)=>({t,b}),rule=(...l)=>`<ol>${l.map(x=>`<li>${x}</li>`).join("")}</ol>`;return[
+    T("COUVERTURE",`<div class="bk-cover"><div>☢︎</div><h2>MANUEL DE DÉSAMORÇAGE</h2><p>DISPOSITIFS DE SÉRIE NC/7</p><p class="bk-conf">DIFFUSION RESTREINTE</p></div>
+      <h4>SOMMAIRE</h4><ol class="bk-toc">${["Identification",...MODS.map(k=>MODN[k])].map((x,i)=>`<li><a href="#" data-pg="${i+1}">${x}</a> <span>p. ${i+2}</span></li>`).join("")}</ol>`),
+    T("IDENTIFICATION",`<p>Le dispositif comporte <b>10 modules</b>. Un module désamorcé allume son voyant vert. Toute erreur provoque un <b>avertissement</b> ; au <b>troisième</b>, ou à la fin du compte à rebours, le dispositif explose.</p>
+      <table class="bk-t"><tr><th>ÉLÉMENT</th><th>DÉFINITION</th></tr>
+      <tr><td>Numéro de série</td><td>8 caractères (le tiret ne compte pas). Les lettres I et O ne sont jamais utilisées. Le dernier caractère est toujours un chiffre. Voyelles : A, E, U, Y.</td></tr>
+      <tr><td>Fabricant</td><td>MILITECH, ARASAKA ou KANG TAO.</td></tr><tr><td>Numéro de lot</td><td>3 chiffres.</td></tr>
+      <tr><td>Ports</td><td>NET, OPT, AUX, DATA, PWR (0 à 5).</td></tr><tr><td>Cellules d'énergie</td><td>0 à 4.</td></tr>
+      <tr><td>Voyants indicateurs</td><td>4 voyants étiquetés parmi ARM, SYS, NET, BIO, CPU, SEC, chacun allumé ou éteint. Ne pas confondre le <b>voyant</b> NET et le <b>port</b> NET.</td></tr></table>`),
+    T("MODULE : CÂBLES",`<p>3 à 6 câbles, numérotés de haut en bas. Couper <b>un seul</b> câble : appliquer la première règle vraie.</p>
+      <h4>3 câbles</h4>${rule("Premier et dernier câble de même couleur → le câble du milieu.","Fabricant MILITECH et au moins un câble vert → le premier câble vert.","Voyant SEC allumé → le dernier câble.","Sinon → le premier câble.")}
+      <h4>4 câbles</h4>${rule("2 cellules ou plus → le dernier câble.","Exactement un câble jaune → le câble juste en dessous du jaune (si le jaune est le dernier : le premier).","Port DATA présent → le deuxième câble.","Sinon → le troisième câble.")}
+      <h4>5 câbles</h4>${rule("Dernier chiffre du numéro de série pair → le deuxième câble.","Aucun câble noir → le quatrième câble.","Numéro de série avec une voyelle → le premier câble noir.","Sinon → le dernier câble noir.")}
+      <h4>6 câbles</h4>${rule("Port NET présent → le premier câble blanc (à défaut : le cinquième).","Plus de câbles rouges que de bleus → le dernier câble rouge.","Fabricant ARASAKA → le quatrième câble.","Sinon → le premier câble.")}`),
+    T("MODULE : BOUTON DE PURGE",`<p>Un gros bouton de couleur portant une inscription. Il faut l'enfoncer un nombre précis de fois, puis valider. Le compteur se remet à zéro avec RAZ sans pénalité.</p>
+      <table class="bk-t"><tr><th>INSCRIPTION</th><th>BASE</th></tr>${Object.entries(PLAB).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>
+      <ul><li>+1 si le bouton est <b>rouge</b>.</li><li>+ le nombre de voyants allumés si le fabricant est <b>KANG TAO</b>.</li><li>+2 si le port <b>PWR</b> est présent.</li><li>Au-delà de 9, retirer 9 (10 → 1, 11 → 2…).</li></ul>`),
+    T("MODULE : CODE D'ACCÈS",`<p>Un code de 4 lettres. Numéro de série avec une voyelle → <b>ligne B</b>, sinon <b>ligne A</b>. Remplacer chaque lettre par son chiffre.</p>
+      <div class="tw"><table class="bk-t"><tr><th>LETTRE</th>${LET.split("").map(l=>`<th>${l}</th>`).join("")}</tr><tr><td>LIGNE A</td>${ROW_A.map(d=>`<td>${d}</td>`).join("")}</tr><tr><td>LIGNE B</td>${ROW_B.map(d=>`<td>${d}</td>`).join("")}</tr></table></div>
+      ${rule("Port PWR présent → ajouter 1 à chaque chiffre (9 devient 0).","Fabricant ARASAKA → saisir les 4 chiffres dans l'ordre inverse.","Valider avec OK.")}`),
+    T("MODULE : FRÉQUENCE",`<p>Trois symboles. Fréquence (MHz) = 100 + la somme de leurs valeurs, puis :</p>
+      <ul><li>+5 si le port <b>AUX</b> est présent ;</li><li>+2 par cellule d'énergie ;</li><li>−5 si le voyant <b>NET</b> est allumé.</li></ul><p>Régler la fréquence puis ÉMETTRE.</p>
+      <table class="bk-t"><tr><th>SYMBOLE</th><th>NOM</th><th>VALEUR</th></tr>${ICONS.map(([s,n,v])=>`<tr><td class="bm-ico">${s}</td><td>${n}</td><td>${v}</td></tr>`).join("")}</table>`),
+    T("MODULE : INTERRUPTEURS",`<p>Cinq voyants au-dessus de cinq interrupteurs numérotés de 1 à 5, dans un cadre de couleur.</p>
+      <ul><li><b>Cadre CYAN</b> : interrupteur HAUT si son voyant est allumé, BAS sinon.</li><li><b>Cadre MAGENTA</b> : HAUT si le voyant est éteint.</li>
+      <li><b>Cadre ORANGE</b> : comme le cyan, sauf l'interrupteur dont le numéro est égal au nombre de cellules, à inverser.</li>
+      <li>Ensuite, si le voyant indicateur <b>ARM</b> est allumé, inverser l'interrupteur 1.</li></ul><p>Puis VERROUILLER.</p>`),
+    T("MODULE : GRILLE ICE",`<p>Neuf nombres de deux chiffres. Calculer la <b>clé</b> = (nombre de ports + nombre de cellules + nombre de voyants allumés), en ne gardant que le chiffre des unités.</p>
+      <p>Sélectionner <b>toutes</b> les cases dont la somme des deux chiffres a pour chiffre des unités la clé (exemple : clé 3 → 21, 48, 93…). Puis INJECTER. Une sélection incomplète ou en trop est une erreur.</p>`),
+    T("MODULE : FUSIBLES",`<p>Six fusibles numérotés de 1 à 6 de gauche à droite, chacun avec un ampérage et un capuchon de couleur. Retirer <b>exactement</b> ceux qu'indique le fabricant ; retirer un autre fusible est une erreur.</p>
+      <table class="bk-t"><tr><th>FABRICANT</th><th>FUSIBLES À RETIRER</th></tr><tr><td>MILITECH</td><td>Ceux de 20 A ou plus.</td></tr><tr><td>ARASAKA</td><td>Ceux à capuchon rouge, et ceux de 5 A.</td></tr>
+      <tr><td>KANG TAO</td><td>Numéro de lot pair : ceux en position paire ; impair : ceux en position impaire. Jamais ceux à capuchon vert.</td></tr></table>`),
+    T("MODULE : MOLETTE",`<p>Molette à 8 positions et un voyant de couleur. Lire la position selon la couleur du voyant et le nombre de ports, puis :</p>
+      <ul><li>aucune cellule → position suivante (8 → 1) ;</li><li>fabricant MILITECH → avancer encore de 2 positions (après 8 vient 1).</li></ul><p>Puis ENGAGER (⚙).</p>
+      <table class="bk-t"><tr><th>VOYANT</th>${[0,1,2,3,4,5].map(p=>`<th>${p} PORT${p>1?"S":""}</th>`).join("")}</tr>${DLED.map(([n],i)=>`<tr><td>${n.toUpperCase()}</td>${MOL[i].map(p=>`<td>${p}</td>`).join("")}</tr>`).join("")}</table>`),
+    T("MODULE : RÉGULATEUR",`<p>Trois compteurs A, B et C de 0 à 9.</p>
+      <ul><li><b>A</b> = dernier chiffre du numéro de lot.</li><li><b>B</b> = nombre de chiffres dans le numéro de série.</li><li><b>C</b> = (cellules × ports), chiffre des unités.</li>
+      <li>Si le voyant <b>BIO</b> est allumé, échanger les valeurs de A et C.</li></ul><p>Puis STABILISER.</p>`),
+    T("MODULE : CRYPTOGRAMME",`<p>Un mot de 4 lettres chiffré. Calculer le <b>décalage</b> = nombre de voyants allumés + nombre de ports + 1, et encore +3 si le numéro de série commence par un chiffre.</p>
+      <p>Reculer chaque lettre du décalage dans l'alphabet (avant A vient Z), régler les quatre roues sur le mot obtenu, puis DÉCHIFFRER.</p>
+      <div class="tw"><table class="bk-t"><tr>${AZ.split("").map(l=>`<td>${l}</td>`).join("")}</tr><tr>${AZ.split("").map((l,i)=>`<td><small>${i+1}</small></td>`).join("")}</tr></table></div>`)]}
+  /* une page du manuel et sa navigation (data-pg / .bk-sel) */
+  function book(i){const P=pages();i=Math.max(0,Math.min(P.length-1,i|0));const p=P[i];
+    return `<div class="bk-page"><div class="bk-hd"><span>MANUEL — DISPOSITIFS NC/7</span><span>p. ${i+1} / ${P.length}</span></div>
+      <h3>${p.t}</h3><div class="bk-body">${p.b}</div><div class="bk-ft">— ${i+1} —</div></div>
+      <div class="bk-nav"><button data-pg="${i-1}" ${i?"":"disabled"}>◀ PAGE PRÉCÉDENTE</button><select class="bk-sel">${P.map((q,k)=>`<option value="${k}" ${k===i?"selected":""}>${k+1}. ${q.t}</option>`).join("")}</select><button data-pg="${i+1}" ${i<P.length-1?"":"disabled"}>PAGE SUIVANTE ▶</button></div>`}
+  return{COLS,LET,ROW_A,ROW_B,ICONS,FRAMES,DLED,MOL,MAKERS,PORTS,INDS,PCOL,PLAB,FAMP,FCAP,WORDS,AZ,MODS,MODN,pages,book}})();
+/* ouvre le manuel dans la fenêtre superposée */
+function openManual(i){ovLock=false;
+  ov.innerHTML=`<div class="panel wide bk-ov"><div class="bk">${BOMB.book(i)}</div><div class="row"><button id="x">FERMER</button></div></div>`;ov.classList.add("show");
+  ov.querySelectorAll("[data-pg]").forEach(b=>b.onclick=e=>{e.preventDefault();openManual(+b.dataset.pg)});
+  const sl=$(".bk-sel",ov);sl&&(sl.onchange=()=>openManual(+sl.value));$("#x").onclick=()=>ov.classList.remove("show")}
+document.addEventListener("click",e=>{const b=e.target.closest(".bk-open");if(b){e.preventDefault();openManual(0)}});
 /* ============ APP : BOMB (désamorçage à deux : désarmeur + connaisseur, messages du MJ) ============
    Le désarmeur voit un boîtier en 3D (parallélépipède) qu'il fait pivoter : 10 modules répartis sur les 6 faces,
    plus les éléments d'identification (n° de série, fabricant, lot, ports, cellules, voyants étiquetés).
@@ -1849,16 +1978,7 @@ RUN.bomb=(root,app)=>{
   const alive=()=>{if(root.isConnected)return true;unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];clearInterval(tk);return false};
   /* ---------- génération de la bombe ---------- */
   const rngOf=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
-  const COLS=[["rouge","#ff3344"],["bleu","#3d6bff"],["jaune","#ffd400"],["blanc","#f2f2f2"],["noir","#1a1a1a"],["vert","#39ff6a"]];
-  const LET="ABCDEFGHJKLMNPRSTVXZ",ROW_A=[7,2,9,4,0,6,1,8,3,5,2,7,4,9,0,6,8,1,5,3],ROW_B=[4,8,1,6,3,9,5,0,7,2,6,1,8,3,9,4,2,7,0,5];
-  const ICONS=[["☢︎","Radiation",7],["⚡︎","Éclair",12],["☠︎","Crâne",3],["◆︎","Diamant",9],["✚︎","Croix",15],["⬤︎","Cercle",5]]; /* ︎ : symbole texte, pas emoji */
-  const FRAMES={cyan:"#00e5ff",magenta:"#ff4dd2",orange:"#ff8a00"};
-  const DLED=[["rouge","#ff3344"],["vert","#39ff6a"],["bleu","#3d6bff"],["blanc","#f2f2f2"]],MOL=[[3,6,1,8,5,2],[5,2,7,4,1,8],[8,4,2,6,3,7],[1,7,5,3,8,4]];
-  const MAKERS=["MILITECH","ARASAKA","KANG TAO"],PORTS=["NET","OPT","AUX","DATA","PWR"],INDS=["ARM","SYS","NET","BIO","CPU","SEC"];
-  const PCOL=[["rouge","#ff3344"],["bleu","#3d6bff"],["jaune","#ffd400"],["blanc","#f2f2f2"]],PLAB={PURGE:2,"ARRÊT":3,VIDER:4};
-  const FAMP=[5,10,15,20,30],FCAP=[["rouge","#ff3344"],["bleu","#3d6bff"],["jaune","#ffd400"],["vert","#39ff6a"]];
-  const WORDS=["NOIR","FLUX","CODE","RUSE","GRIS","CIEL","LOUP","ROUE","MURS","FUME","DATA","ZONE","PUCE","VIDE","RAGE","LAME"];
-  const AZ="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const {COLS,LET,ROW_A,ROW_B,ICONS,FRAMES,DLED,MOL,MAKERS,PORTS,INDS,PCOL,PLAB,FAMP,FCAP,WORDS,AZ,MODS,MODN,pages}=BOMB;
   function gen(seed){const R=rngOf(seed),n=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[n(0,a.length-1)],SL="ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
     let serial="";for(let i=0;i<7;i++)serial+=SL[n(0,SL.length-1)];serial+=String(n(0,9));
     const inds=[...INDS].sort(()=>R()-.5).slice(0,4).map(l=>({l,on:R()<.5}));
@@ -1891,8 +2011,6 @@ RUN.bomb=(root,app)=>{
   const dialOf=b=>{let p=MOL[b.dled][b.ports.length];if(b.bat===0)p=p%8+1;if(b.maker==="MILITECH")p=(p+1)%8+1;return p};
   const regOf=b=>{let r=[b.lot%10,nDig(b),(b.bat*b.ports.length)%10];if(litHas(b,"BIO"))r=[r[2],r[1],r[0]];return r};
   const shiftOf=b=>lit(b)+b.ports.length+1+(/\d/.test(b.serial[0])?3:0);
-  const MODS=["cab","purge","pin","fq","sw","ice","fuse","dial","reg","crypt"];
-  const MODN={cab:"Câbles",purge:"Bouton de purge",pin:"Code d'accès",fq:"Fréquence",sw:"Interrupteurs",ice:"Grille ICE",fuse:"Fusibles",dial:"Molette",reg:"Régulateur",crypt:"Cryptogramme"};
   const fmtSer=s=>s.slice(0,4)+"-"+s.slice(4);
   /* ---------- état partagé ---------- */
   const DEF=()=>({v:1,seed:Math.floor(Math.random()*1e9),rv:Date.now(),dur:app.duree||600,t0:0,left:null,status:"attente",strikes:0,solved:{},cut:[],fus:[]});
@@ -1996,52 +2114,7 @@ RUN.bomb=(root,app)=>{
   function applyView(anim){const c=$(".bx-cube",root);if(!c)return;c.style.transition=anim?"transform .6s ease":"none";
     c.style.transform=`translate(-50%,-50%) scale(${view.z*view.fit}) rotateX(${view.ax}deg) rotateY(${view.ay}deg)`}
   function fitBox(){const s=$(".bx-stage",root);if(!s)return;view.fit=Math.min(1,s.clientWidth/(BW*1.3),s.clientHeight/(BH*1.45));applyView(false)}
-  /* ---------- manuel en pages (aucune indication de l'emplacement des modules) ---------- */
-  function pages(){const T=(t,b)=>({t,b}),rule=(...l)=>`<ol>${l.map(x=>`<li>${x}</li>`).join("")}</ol>`;return[
-    T("COUVERTURE",`<div class="bk-cover"><div>☢︎</div><h2>MANUEL DE DÉSAMORÇAGE</h2><p>DISPOSITIFS DE SÉRIE NC/7</p><p class="bk-conf">DIFFUSION RESTREINTE</p></div>
-      <h4>SOMMAIRE</h4><ol class="bk-toc">${["Identification",...MODS.map(k=>MODN[k])].map((x,i)=>`<li><a href="#" data-pg="${i+1}">${x}</a> <span>p. ${i+2}</span></li>`).join("")}</ol>`),
-    T("IDENTIFICATION",`<p>Le dispositif comporte <b>10 modules</b>. Un module désamorcé allume son voyant vert. Toute erreur provoque un <b>avertissement</b> ; au <b>troisième</b>, ou à la fin du compte à rebours, le dispositif explose.</p>
-      <table class="bk-t"><tr><th>ÉLÉMENT</th><th>DÉFINITION</th></tr>
-      <tr><td>Numéro de série</td><td>8 caractères (le tiret ne compte pas). Les lettres I et O ne sont jamais utilisées. Le dernier caractère est toujours un chiffre. Voyelles : A, E, U, Y.</td></tr>
-      <tr><td>Fabricant</td><td>MILITECH, ARASAKA ou KANG TAO.</td></tr><tr><td>Numéro de lot</td><td>3 chiffres.</td></tr>
-      <tr><td>Ports</td><td>NET, OPT, AUX, DATA, PWR (0 à 5).</td></tr><tr><td>Cellules d'énergie</td><td>0 à 4.</td></tr>
-      <tr><td>Voyants indicateurs</td><td>4 voyants étiquetés parmi ARM, SYS, NET, BIO, CPU, SEC, chacun allumé ou éteint. Ne pas confondre le <b>voyant</b> NET et le <b>port</b> NET.</td></tr></table>`),
-    T("MODULE : CÂBLES",`<p>3 à 6 câbles, numérotés de haut en bas. Couper <b>un seul</b> câble : appliquer la première règle vraie.</p>
-      <h4>3 câbles</h4>${rule("Premier et dernier câble de même couleur → le câble du milieu.","Fabricant MILITECH et au moins un câble vert → le premier câble vert.","Voyant SEC allumé → le dernier câble.","Sinon → le premier câble.")}
-      <h4>4 câbles</h4>${rule("2 cellules ou plus → le dernier câble.","Exactement un câble jaune → le câble juste en dessous du jaune (si le jaune est le dernier : le premier).","Port DATA présent → le deuxième câble.","Sinon → le troisième câble.")}
-      <h4>5 câbles</h4>${rule("Dernier chiffre du numéro de série pair → le deuxième câble.","Aucun câble noir → le quatrième câble.","Numéro de série avec une voyelle → le premier câble noir.","Sinon → le dernier câble noir.")}
-      <h4>6 câbles</h4>${rule("Port NET présent → le premier câble blanc (à défaut : le cinquième).","Plus de câbles rouges que de bleus → le dernier câble rouge.","Fabricant ARASAKA → le quatrième câble.","Sinon → le premier câble.")}`),
-    T("MODULE : BOUTON DE PURGE",`<p>Un gros bouton de couleur portant une inscription. Il faut l'enfoncer un nombre précis de fois, puis valider. Le compteur se remet à zéro avec RAZ sans pénalité.</p>
-      <table class="bk-t"><tr><th>INSCRIPTION</th><th>BASE</th></tr>${Object.entries(PLAB).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>
-      <ul><li>+1 si le bouton est <b>rouge</b>.</li><li>+ le nombre de voyants allumés si le fabricant est <b>KANG TAO</b>.</li><li>+2 si le port <b>PWR</b> est présent.</li><li>Au-delà de 9, retirer 9 (10 → 1, 11 → 2…).</li></ul>`),
-    T("MODULE : CODE D'ACCÈS",`<p>Un code de 4 lettres. Numéro de série avec une voyelle → <b>ligne B</b>, sinon <b>ligne A</b>. Remplacer chaque lettre par son chiffre.</p>
-      <div class="tw"><table class="bk-t"><tr><th>LETTRE</th>${LET.split("").map(l=>`<th>${l}</th>`).join("")}</tr><tr><td>LIGNE A</td>${ROW_A.map(d=>`<td>${d}</td>`).join("")}</tr><tr><td>LIGNE B</td>${ROW_B.map(d=>`<td>${d}</td>`).join("")}</tr></table></div>
-      ${rule("Port PWR présent → ajouter 1 à chaque chiffre (9 devient 0).","Fabricant ARASAKA → saisir les 4 chiffres dans l'ordre inverse.","Valider avec OK.")}`),
-    T("MODULE : FRÉQUENCE",`<p>Trois symboles. Fréquence (MHz) = 100 + la somme de leurs valeurs, puis :</p>
-      <ul><li>+5 si le port <b>AUX</b> est présent ;</li><li>+2 par cellule d'énergie ;</li><li>−5 si le voyant <b>NET</b> est allumé.</li></ul><p>Régler la fréquence puis ÉMETTRE.</p>
-      <table class="bk-t"><tr><th>SYMBOLE</th><th>NOM</th><th>VALEUR</th></tr>${ICONS.map(([s,n,v])=>`<tr><td class="bm-ico">${s}</td><td>${n}</td><td>${v}</td></tr>`).join("")}</table>`),
-    T("MODULE : INTERRUPTEURS",`<p>Cinq voyants au-dessus de cinq interrupteurs numérotés de 1 à 5, dans un cadre de couleur.</p>
-      <ul><li><b>Cadre CYAN</b> : interrupteur HAUT si son voyant est allumé, BAS sinon.</li><li><b>Cadre MAGENTA</b> : HAUT si le voyant est éteint.</li>
-      <li><b>Cadre ORANGE</b> : comme le cyan, sauf l'interrupteur dont le numéro est égal au nombre de cellules, à inverser.</li>
-      <li>Ensuite, si le voyant indicateur <b>ARM</b> est allumé, inverser l'interrupteur 1.</li></ul><p>Puis VERROUILLER.</p>`),
-    T("MODULE : GRILLE ICE",`<p>Neuf nombres de deux chiffres. Calculer la <b>clé</b> = (nombre de ports + nombre de cellules + nombre de voyants allumés), en ne gardant que le chiffre des unités.</p>
-      <p>Sélectionner <b>toutes</b> les cases dont la somme des deux chiffres a pour chiffre des unités la clé (exemple : clé 3 → 21, 48, 93…). Puis INJECTER. Une sélection incomplète ou en trop est une erreur.</p>`),
-    T("MODULE : FUSIBLES",`<p>Six fusibles numérotés de 1 à 6 de gauche à droite, chacun avec un ampérage et un capuchon de couleur. Retirer <b>exactement</b> ceux qu'indique le fabricant ; retirer un autre fusible est une erreur.</p>
-      <table class="bk-t"><tr><th>FABRICANT</th><th>FUSIBLES À RETIRER</th></tr><tr><td>MILITECH</td><td>Ceux de 20 A ou plus.</td></tr><tr><td>ARASAKA</td><td>Ceux à capuchon rouge, et ceux de 5 A.</td></tr>
-      <tr><td>KANG TAO</td><td>Numéro de lot pair : ceux en position paire ; impair : ceux en position impaire. Jamais ceux à capuchon vert.</td></tr></table>`),
-    T("MODULE : MOLETTE",`<p>Molette à 8 positions et un voyant de couleur. Lire la position selon la couleur du voyant et le nombre de ports, puis :</p>
-      <ul><li>aucune cellule → position suivante (8 → 1) ;</li><li>fabricant MILITECH → avancer encore de 2 positions (après 8 vient 1).</li></ul><p>Puis ENGAGER (⚙).</p>
-      <table class="bk-t"><tr><th>VOYANT</th>${[0,1,2,3,4,5].map(p=>`<th>${p} PORT${p>1?"S":""}</th>`).join("")}</tr>${DLED.map(([n],i)=>`<tr><td>${n.toUpperCase()}</td>${MOL[i].map(p=>`<td>${p}</td>`).join("")}</tr>`).join("")}</table>`),
-    T("MODULE : RÉGULATEUR",`<p>Trois compteurs A, B et C de 0 à 9.</p>
-      <ul><li><b>A</b> = dernier chiffre du numéro de lot.</li><li><b>B</b> = nombre de chiffres dans le numéro de série.</li><li><b>C</b> = (cellules × ports), chiffre des unités.</li>
-      <li>Si le voyant <b>BIO</b> est allumé, échanger les valeurs de A et C.</li></ul><p>Puis STABILISER.</p>`),
-    T("MODULE : CRYPTOGRAMME",`<p>Un mot de 4 lettres chiffré. Calculer le <b>décalage</b> = nombre de voyants allumés + nombre de ports + 1, et encore +3 si le numéro de série commence par un chiffre.</p>
-      <p>Reculer chaque lettre du décalage dans l'alphabet (avant A vient Z), régler les quatre roues sur le mot obtenu, puis DÉCHIFFRER.</p>
-      <div class="tw"><table class="bk-t"><tr>${AZ.split("").map(l=>`<td>${l}</td>`).join("")}</tr><tr>${AZ.split("").map((l,i)=>`<td><small>${i+1}</small></td>`).join("")}</tr></table></div>`)]}
-  function bookHTML(){const P=pages(),i=Math.max(0,Math.min(P.length-1,local.page)),p=P[i];
-    return `<div class="bk"><div class="bk-page"><div class="bk-hd"><span>MANUEL — DISPOSITIFS NC/7</span><span>p. ${i+1} / ${P.length}</span></div>
-      <h3>${p.t}</h3><div class="bk-body">${p.b}</div><div class="bk-ft">— ${i+1} —</div></div>
-      <div class="bk-nav"><button data-pg="${i-1}" ${i?"":"disabled"}>◀ PAGE PRÉCÉDENTE</button><select class="bk-sel">${P.map((q,k)=>`<option value="${k}" ${k===i?"selected":""}>${k+1}. ${q.t}</option>`).join("")}</select><button data-pg="${i+1}" ${i<P.length-1?"":"disabled"}>PAGE SUIVANTE ▶</button></div></div>`}
+  function bookHTML(){return `<div class="bk">${BOMB.book(local.page)}</div>`}
   /* ---------- MJ ---------- */
   function mjHTML(){if(!isMJ())return `<p class="warn"><small>${SYNC.kind==="firebase"?"CONNECTEZ-VOUS AVEC LE COMPTE MJ DANS ⚿ ACCÈS MJ.":"SEUL LE PROPRIÉTAIRE DE LA PAGE PEUT ÊTRE MJ."}</small></p>`;
     const b=B,s=st.status,o=b.sol,mod=(k,t,sol)=>`<div class="tk-car"><span>${st.solved[k]?"✔":"·"} ${t}</span><small>SOLUTION : ${sol}</small></div>`;
@@ -2356,9 +2429,9 @@ RUN.track=(root,app)=>{
 /* ============ APP : ARCHITECTURE NET (strates + nœuds) ============ */
 RUN.net=(root,app,ctx)=>{
   const K="net:"+app.id,
-  LB={password:"MOT DE PASSE",cameras:"NŒUD DE CONTRÔLE",tourelles:"NŒUD DE CONTRÔLE",blackice:"PROGRAMME BLACK ICE",fichier:"FICHIER",paydata:"FICHIER PAYDATA",mail:"MAIL",breach:"DÉCRYPTAGE"},
-  fresh=()=>({max:1,cracked:{},revealed:{},won:{},tourelles:true,iface:st&&st.iface,dec:app.strates.flatMap(s=>s.nodes).filter(n=>n.inst!==undefined).map(()=>0),err:0,ice:false});
-  let st=null;st=Object.assign(fresh(),ST.get(K));
+  LB={controle:"NŒUD DE CONTRÔLE",manuel:"DOCUMENT",password:"MOT DE PASSE",cameras:"NŒUD DE CONTRÔLE",tourelles:"NŒUD DE CONTRÔLE",blackice:"PROGRAMME BLACK ICE",fichier:"FICHIER",paydata:"FICHIER PAYDATA",mail:"MAIL",breach:"DÉCRYPTAGE"},
+  fresh=()=>({max:1,cracked:{},revealed:{},won:{},ctl:{},tourelles:true,iface:st&&st.iface,dec:app.strates.flatMap(s=>s.nodes).filter(n=>n.inst!==undefined).map(()=>0),err:0,ice:false});
+  let st=null;st=Object.assign(fresh(),ST.get(K));if(!st.ctl)st.ctl={};
   /* SD d'un nœud : « SD 10 » → 10 ; difficultés nommées → table ci-dessous */
   const DIFF={facile:4,moyen:8,difficile:12},
   sdOf=nd=>{const d=String(nd.diff||""),m=d.match(/SD\s*(\d+)/i);return m?+m[1]:DIFF[d.trim().toLowerCase()]||null};
@@ -2380,6 +2453,7 @@ RUN.net=(root,app,ctx)=>{
     if(nd.type==="blackice")return st.won[nd.id]?T(1,"NEUTRALISÉE"):T(0,"HOSTILE");
     if(nd.type==="breach"){const n=st.dec.filter(Boolean).length;return n>=st.dec.length?T(1,"DÉCRYPTÉ"):T(0,`${n}/${st.dec.length} · ERREURS ${st.err}/3`)}
     if(nd.type==="mail"&&nd.inst!==undefined&&!st.dec[nd.inst])return T(0,"CHIFFRÉ");
+    if(nd.type==="controle"){const E=nd.etats||["ACTIF","INACTIF"];return !st.cracked[nd.id]?T(0,"VERROUILLÉ"):st.ctl[nd.id]?T(1,E[1]):T(0,E[0])}
     if(nd.type==="tourelles")return !st.cracked[nd.id]?T(0,"VERROUILLÉ"):st.tourelles?T(0,"ACTIVÉ"):T(1,"DÉSACTIVÉ");
     return ""}
   /* ---- décryptage (breach) : une instance par mail, 2 séquences par instance ; 3 erreurs = combat contre une GLACE ---- */
@@ -2434,8 +2508,9 @@ RUN.net=(root,app,ctx)=>{
         else modal(head+res+`<p class="warn">░ Résultat trop bas, hacking échoué</p>`,[["🎲 RELANCER (1 ACTION)",ask],FERMER])}],FERMER]);
     ask()}
   const B=$(".nt-body",root);
+  const GUIDE=app.strates.flatMap(s=>s.nodes).find(n=>n.type==="manuel");
   function render(){
-    B.innerHTML=app.strates.map((s,i)=>i+1>st.max?"":`<section class="nt-strate"><h3>&gt; ${esc(s.nom)}</h3><div class="nt-nodes">${s.nodes.map(nd=>{
+    B.innerHTML=(GUIDE&&opened(GUIDE)?`<button class="nt-guide" data-guide="1">📖 ${esc(GUIDE.nom)}<small>Document récupéré — ouvrir le manuel complet</small></button>`:"")+app.strates.map((s,i)=>i+1>st.max?"":`<section class="nt-strate"><h3>&gt; ${esc(s.nom)}</h3><div class="nt-nodes">${s.nodes.map(nd=>{
       if(!st.revealed[nd.id]&&nd.type!=="mail")return `<button class="nt-node" data-n="${nd.id}"><span>[ ??? ] Donnée non identifiée<small>Cliquer pour analyser</small></span></button>`;
       const done=st.cracked[nd.id]||st.won[nd.id]||(nd.f!==undefined&&opened(nd))||(nd.type==="breach"&&st.dec.every(Boolean));
       return `<button class="nt-node${done?" done":""}" data-n="${nd.id}"><span>[${LB[nd.type]}] ${esc(nd.nom)}${nd.diff?`<small>Difficulté : ${esc(nd.diff)}</small>`:""}</span>${tag(nd)}</button>`}).join("")}</div></section>`).join("")
@@ -2463,12 +2538,20 @@ RUN.net=(root,app,ctx)=>{
       return modal(head+`<img class="nt-img" src="${esc(nd.image)}" alt="${esc(nd.nomIA)}" onerror="this.remove()"><p>Nom de Glace : <b>${esc(nd.nomIA)}</b> - ${esc(nd.stats)}</p><p class="warn">Combat en cours : impossible de quitter sans choisir.</p>`,
         [["FUIR (1 ACTION)",close],["VICTOIRE",()=>{st.won[nd.id]=true;keep();render();close()}]],true);
     case "breach":return breach(nd);
+    case "controle":{const E=nd.etats||["ACTIF","INACTIF"],V=nd.verbes||["DÉSACTIVER","RÉACTIVER"];
+      if(!ok)return epreuve(nd,head,"<p>Le nœud de contrôle est verrouillé.</p>",()=>{st.cracked[nd.id]=true;keep();render();openNode(nd)});
+      return modal(head+(nd.info?`<p>${esc(nd.info)}</p>`:"")+`<p>Accès au nœud obtenu. État : <b class="${st.ctl[nd.id]?"":"warn"}">${st.ctl[nd.id]?E[1]:E[0]}</b></p>`,
+        [[`${st.ctl[nd.id]?V[1]:V[0]} (1 ACTION)`,()=>{st.ctl[nd.id]=!st.ctl[nd.id];keep();render();openNode(nd)}],FERMER])}
+    case "manuel":
+      if(opened(nd))return openManual(0);
+      return modal(head+"<p>Document volumineux et chiffré : il faut l’analyser pour le lire.</p>",[["ANALYSER (1 ACTION)",()=>{const fs=ST.get("files");fs[fid(app,nd.f)]=Date.now();ST.set("files",fs);render();openManual(0)}],FERMER]);
     case "mail":if(nd.inst!==undefined&&!st.dec[nd.inst])return modal(head+`<p>Fichier chiffré : terminez l'instance ${nd.inst+1} du décryptage du serveur.</p>`,[FERMER]);return reveal(app,[nd.f]);
     default:
       if(opened(nd))return openFiles(app,[nd.f],[]);
       return modal(head+"<p>Fichier verrouillé : il faut l’analyser pour le lire.</p>",[["ANALYSER (1 ACTION)",()=>{reveal(app,[nd.f]);render()}],FERMER])}}
   root.onclick=e=>{
     if(e.target.closest(".nt-rs")){st=fresh();keep();render();return}
+    if(e.target.closest("[data-guide]"))return openManual(0);
     const b=e.target.closest("[data-n]");if(b)openNode(app.strates.flatMap(s=>s.nodes).find(n=>n.id===b.dataset.n))};
   render()};
 
