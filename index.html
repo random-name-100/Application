@@ -274,6 +274,7 @@ h2 .redact,.card.classified .redact{background:#000;color:#000;box-shadow:0 0 0 
 .bq-sw{float:right;display:inline-flex;gap:4px}.bq-sw button{padding:1px 6px;font-size:10px}.bq-sw button.on{background:#ffb000!important;color:#000!important;border-color:#ffb000!important;text-shadow:none!important}
 .bt-modes{margin:8px 0;padding:8px;border:2px solid #ffb000;box-shadow:0 0 12px #ffb00044}.bt-modes>small{display:block;opacity:.75}.bt-modes button.on{border-color:#ffb000;color:#ffb000}
 .bt-grid .bt-wide{grid-column:span 2}.bt-grid select{width:100%;font:inherit;font-size:11px;background:#000;color:var(--c);border:1px solid var(--dim);padding:2px}
+.bv-win.spec{border-color:#00e5ff;box-shadow:0 0 34px #00e5ff55}.bv-win.spec .bv-hd{color:#00e5ff}.bv-win.spec .bv-z{cursor:default}
 .bv-dist{font-size:12px;color:#d4ffdf;border:1px dashed #39ff6a66;padding:6px}
 .bt-hp{margin:8px 0;padding:6px;border:1px solid var(--dim)}.bt-hp>b{display:block;margin-bottom:4px}.bt-hp .bt-pvbar{display:block;min-height:16px;margin:4px 0}.bt-mycrit{display:block;color:#ffb0b8}
 .bt-allies{margin:10px 0;padding-top:6px;border-top:1px solid var(--dim)}.bt-allies>small{display:block;opacity:.75}
@@ -1731,7 +1732,7 @@ RUN.battle=(root,app)=>{
   addEventListener("hashchange",()=>setTimeout(()=>{if(!root.isConnected)vEl.remove()},60));let vats=null,pendV=false;
   vEl.addEventListener("focusout",()=>setTimeout(()=>{if(pendV&&!vEl.contains(document.activeElement)){pendV=false;renderVats()}},0));
   function openVats(att,tid,act){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-    const cfA=isP(att)?{}:cfgOf(att);vats={att,tid,act,z:null,step:"zone",skill:lsG(SK(att,act))||String((cfA.comp||{})[act]??""),nd:act==="tir"&&armeD(tgt(att))?String(armeD(tgt(att)).des):(lsG(SK(att,act)+":d")||String((cfA.des||{})[act]||(CB.des||{})[act]||1))};renderVats()}
+    const cfA=isP(att)?{}:cfgOf(att);vats={uid:Date.now()+"-"+Math.random().toString(36).slice(2,6),att,tid,act,z:null,step:"zone",skill:lsG(SK(att,act))||String((cfA.comp||{})[act]??""),nd:act==="tir"&&armeD(tgt(att))?String(armeD(tgt(att)).des):(lsG(SK(att,act)+":d")||String((cfA.des||{})[act]||(CB.des||{})[act]||1))};renderVats()}
   /* disposition des 6 zones (viewBox 300 × 470) : silhouette humaine de face, ou chien de profil */
   const LAY={humain:{tete:[92,8,116,112],corps:[100,126,100,136],brasD:[40,130,58,132],brasG:[202,130,58,132],jambeD:[102,266,48,192],jambeG:[150,266,48,192]},
     chien:{tete:[172,92,112,112],corps:[46,168,170,100],brasD:[146,274,38,150],brasG:[188,274,38,150],jambeD:[48,274,38,150],jambeG:[90,274,38,150]}};
@@ -1745,44 +1746,56 @@ RUN.battle=(root,app)=>{
   /* alerte « cible hors de portée » mise à jour même pendant une saisie */
   function updWarn(){const w=$(".bv-warn",vEl);if(!w||!vats)return;const SG=sight(vats.att,vats.tid),ok=vats.act==="tir"?SG.los:SG.adj;
     w.innerHTML=!ok&&/zone|spin/.test(vats.step)?`<div class="bv-crit">⚠ ${vats.act==="tir"?"La cible n'est plus dans la ligne de mire":"La cible n'est plus au contact"} : l'action sera annulée au moment du jet.</div>`:""}
-  function renderVats(){if(!vats){vEl.classList.remove("on");vEl.innerHTML="";return}
-    if(vEl.contains(document.activeElement)&&/^(INPUT|SELECT)$/.test(document.activeElement.tagName)&&vats.step!=="spin"){pendV=true;updWarn();return}
-    const e=tgt(vats.tid);if(!e){vats=null;return renderVats()}
-    const act=vats.act,DF=distF(vats.att,vats.tid,vats.act),dog=e.kind==="chien",cf=cfgOf(e.id),L=LAY[dog?"chien":"humain"],im=cf.img||e.img||"",ko=neut(e),pv=pvMax(e)!=null?Math.max(0,pvOf(e)/pvMax(e)):null,lock=vats.step!=="zone";
+  function renderVats(){pubVats();const V=vats||spec,ro=!vats;if(!V){vEl.classList.remove("on");vEl.innerHTML="";return}
+    if(!ro&&vEl.contains(document.activeElement)&&/^(INPUT|SELECT)$/.test(document.activeElement.tagName)&&V.step!=="spin"){pendV=true;updWarn();return}
+    const e=tgt(V.tid);if(!e){if(ro)spec=null;else vats=null;return renderVats()}
+    const act=V.act,DF=distF(V.att,V.tid,V.act),dog=e.kind==="chien",cf=cfgOf(e.id),L=LAY[dog?"chien":"humain"],im=cf.img||e.img||"",ko=neut(e),pv=pvMax(e)!=null?Math.max(0,pvOf(e)/pvMax(e)):null,lock=V.step!=="zone";
     const fig=`<svg viewBox="0 0 300 470" class="bv-svg">${cf.cible?`<image href="${esc(cf.cible)}" width="300" height="470" preserveAspectRatio="xMidYMid meet"/>`:silh(dog,e,im)}
       ${ZN.map(([z])=>{const [x,y,w,h]=(cf.zones&&cf.zones[z])||L[z],p=clampP(chance(e,act,z)*DF),cr=crits(e).some(k=>k.z===z);
-        return `<g class="bv-z${vats.z===z?" on":""}${lock&&vats.z!==z?" off":""}" data-z="${z}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${x+w/2}" y="${y+14}" class="bv-l">${dog&&ZSHORT[z]?ZSHORT[z]:ZL[z]}${cr?" ⚠":""}</text><text x="${x+w/2}" y="${y+h-10}" class="bv-p">${p}%</text></g>`}).join("")}</svg>`;
+        return `<g class="bv-z${V.z===z?" on":""}${lock&&V.z!==z?" off":""}" data-z="${z}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${x+w/2}" y="${y+14}" class="bv-l">${dog&&ZSHORT[z]?ZSHORT[z]:ZL[z]}${cr?" ⚠":""}</text><text x="${x+w/2}" y="${y+h-10}" class="bv-p">${p}%</text></g>`}).join("")}</svg>`;
     const tags=`${ko?`<span class="bt-tag ko">☠ NEUTRALISÉ</span>`:""}${!ko&&blesse(e)?`<span class="bt-tag">BLESSÉ</span>`:""}${fx(e).map(([i,t,d])=>`<span class="bt-tag crit" title="${esc(d)}">${i} ${t}</span>`).join("")}`;
-    const W=act==="tir"?armeD(tgt(vats.att)):null,DM=distM(vats.att,vats.tid),SG=sight(vats.att,vats.tid),inR=act==="tir"?SG.los:SG.adj;
+    const W=act==="tir"?armeD(tgt(V.att)):null,DM=distM(V.att,V.tid),SG=sight(V.att,V.tid),inR=act==="tir"?SG.los:SG.adj;
     let pan=(W?`<div class="bv-dist">📏 ${DM} m · ${esc(W.nom)} (idéale ${W.ideal} m) → facteur de distance <b>×${DF.toFixed(2)}</b></div>`:"")
       +`<div class="bv-warn"></div>`
       +`<div class="bv-st">${pv!=null?`<div class="bv-pv"><i style="width:${pv*100}%;background:${pv>=.5?"#39ff6a":"#ffb000"}"></i></div>`:""}<div>${tags}</div></div>`;
-    const z=vats.z;
-    if(!z)pan+=`<p class="bv-hint">▶ Choisissez la zone visée en touchant un cadre vert. Le pourcentage est la chance de toucher avant votre jet.</p>
+    const z=V.z;
+    if(!z&&ro)pan+=`<p class="bv-hint">⏳ ${esc(attName(V.att))} choisit la zone visée…</p>`;
+    else if(!z)pan+=`<p class="bv-hint">▶ Choisissez la zone visée en touchant un cadre vert. Le pourcentage est la chance de toucher avant votre jet.</p>
       <small>Corps : zone la plus facile · tête : la plus difficile. Chaque point d'armure (PA) de la zone retire ${CB.armure} % ; un ennemi blessé ou victime d'une blessure critique est plus facile à toucher.</small>${fxRef()}`;
-    else{pan+=`<p>ZONE VISÉE : <b>${esc(zName(e,z))}</b> — chance de base <b>${vats.base??clampP(chance(e,act,z)*DF)} %</b>${DF<1&&vats.base==null?` <small>(distance comprise)</small>`:""}</p>`;
-      if(vats.step==="zone")pan+=`<label class="bv-in">COMPÉTENCE ${act==="tir"?"(ex. RÉF + arme)":"(ex. DEX + bagarre)"} <input type="number" class="bv-sk" value="${esc(vats.skill)}" placeholder="0"></label>
+    else{pan+=`<p>ZONE VISÉE : <b>${esc(zName(e,z))}</b> — chance de base <b>${V.base??clampP(chance(e,act,z)*DF)} %</b>${DF<1&&V.base==null?` <small>(distance comprise)</small>`:""}</p>`;
+      if(V.step==="zone"&&ro)pan+=`<p class="bv-hint">⏳ ${esc(attName(V.att))} prépare son jet (1D10 + compétence)…</p>`;
+      else if(V.step==="zone")pan+=`<label class="bv-in">COMPÉTENCE ${act==="tir"?"(ex. RÉF + arme)":"(ex. DEX + bagarre)"} <input type="number" class="bv-sk" value="${esc(V.skill)}" placeholder="0"></label>
         <button class="bv-go" data-v="att">🎲 LANCER 1D10 + COMPÉTENCE</button><small>Chance finale = (zone + ${multOf(e)} × (compétence + 1d10))${act==="tir"?" × facteur de distance":""} %, puis tirage sur 100 : touché si le tirage est inférieur ou égal. Cette attaque utilise votre action du tour.</small>`;
-      if(vats.step==="spin")pan+=`<div class="bv-roll">1D10 : <b class="bv-spin">…</b></div>`;
-      if(vats.step==="cancel")pan+=`<div class="bv-crit">✘ ACTION ANNULÉE — ${act==="tir"?"la cible est sortie de votre ligne de mire":"la cible n'est plus au contact"} avant votre jet.<small>L'action de ce tour est perdue.</small></div>`;
-      if(vats.d10){const md=vats.md;pan+=`<div class="bv-res">${vats.sk} + 1D10 <b>${vats.d10}</b> = <b>${vats.total}</b> × ${vats.mult} → ${md>=0?"+":""}${md} % → ${vats.f<1?`(${vats.zb} + ${md}) × ${vats.f.toFixed(2)}`:`${vats.zb} + ${md}`} = chance <b>${vats.fin} %</b><br>TIRAGE 1D100 : <b>${vats.d100}</b> → ${vats.hit?`<b class="ok">✔ TOUCHÉ</b>`:`<b class="ko">✘ RATÉ</b>`}</div>`}
-      if(vats.step==="hit")pan+=`<label class="bv-in">DÉS DE DÉGÂTS (D6) <input type="number" min="1" max="12" class="bv-nd" value="${esc(vats.nd)}"></label><button class="bv-go" data-v="dmg">🎲 LANCER LES DÉGÂTS</button>
+      if(V.step==="spin")pan+=`<div class="bv-roll">1D10 : <b class="bv-spin">…</b></div>`;
+      if(V.step==="cancel")pan+=`<div class="bv-crit">✘ ACTION ANNULÉE — ${act==="tir"?"la cible est sortie de votre ligne de mire":"la cible n'est plus au contact"} avant votre jet.<small>L'action de ce tour est perdue.</small></div>`;
+      if(V.d10){const md=V.md;pan+=`<div class="bv-res">${V.sk} + 1D10 <b>${V.d10}</b> = <b>${V.total}</b> × ${V.mult} → ${md>=0?"+":""}${md} % → ${V.f<1?`(${V.zb} + ${md}) × ${V.f.toFixed(2)}`:`${V.zb} + ${md}`} = chance <b>${V.fin} %</b><br>TIRAGE 1D100 : <b>${V.d100}</b> → ${V.hit?`<b class="ok">✔ TOUCHÉ</b>`:`<b class="ko">✘ RATÉ</b>`}</div>`}
+      if(V.step==="hit"&&ro)pan+=`<p class="bv-hint">⏳ Lancer des dégâts en cours…</p>`;
+      else if(V.step==="hit")pan+=`<label class="bv-in">DÉS DE DÉGÂTS (D6) <input type="number" min="1" max="12" class="bv-nd" value="${esc(V.nd)}"></label><button class="bv-go" data-v="dmg">🎲 LANCER LES DÉGÂTS</button>
         <small>Selon l'arme ou le coup. Un double 6 provoque une blessure critique${z==="tete"?" : à la tête, les dégâts sont doublés":""}.</small>`;
-      if(vats.step==="spin2")pan+=`<div class="bv-roll">DÉGÂTS : <b class="bv-spin">…</b></div>`;
-      if(vats.step==="done"){const d=vats;pan+=`<div class="bv-res"><div class="bv-dice">${d.dice.map(v=>`<i class="${v===6?"six":""}">${v}</i>`).join("")}</div>
-        TOTAL <b>${d.sum}</b>${d.mult>1?` × ${d.mult} (blessures critiques) = <b>${d.brut}</b>`:""}${CB.paDegats?` − armure ${d.pa}`:""} → <b class="ok">${d.net} DÉGÂT(S) INFLIGÉ(S)</b>
+      if(V.step==="spin2")pan+=`<div class="bv-roll">DÉGÂTS : <b class="bv-spin">…</b></div>`;
+      if(V.step==="done"){const d=V;pan+=`<div class="bv-res"><div class="bv-dice">${d.dice.map(v=>`<i class="${v===6?"six":""}">${v}</i>`).join("")}</div>
+        TOTAL <b>${d.sum}</b>${d.dm>1?` × ${d.dm} (blessures critiques) = <b>${d.brut}</b>`:""}${CB.paDegats?` − armure ${d.pa}`:""} → <b class="ok">${d.net} DÉGÂT(S) INFLIGÉ(S)</b>
         ${d.abl?`<br><small>L'armure de la zone perd ${d.abl} PA.</small>`:""}</div>
         ${d.crit?`<div class="bv-crit">⚠ BLESSURE CRITIQUE — ${esc(zName(e,z))} : ${/^jambe/.test(z)?"la cible est immobilisée":/^bras/.test(z)?"la cible lâche son arme":z==="tete"?`dégâts ×${EF().tete.degats} pour tout le combat`:`mouvement ×${EF().corps.mouv} et dégâts ×${EF().corps.degats}`}<small>Effet permanent. Le MJ précise la nature de la blessure.</small></div>`:""}
         ${ko?`<div class="bv-crit ko">☠ CIBLE NEUTRALISÉE</div>`:""}`}
-      if(/miss|done|cancel/.test(vats.step))pan+=`<div class="row"><button data-v="x">FERMER</button></div>`;
-      else if(vats.step==="zone")pan+=`<div class="row"><button data-v="unz">◀ CHANGER DE ZONE</button></div>`}
-    vEl.innerHTML=`<div class="bv-win"><div class="bv-hd"><b>${act==="tir"?"🔫 TIR":"👊 BAGARRE"} — ${esc(attName(vats.att))} → ${esc(e.nom)}</b><button data-v="x">✕</button></div>
-      <div class="bv-body"><div class="bv-fig">${fig}</div><div class="bv-pan">${pan}</div></div></div>`;vEl.classList.add("on");updWarn();
+      if(ro){}
+      else if(/miss|done|cancel/.test(V.step))pan+=`<div class="row"><button data-v="x">FERMER</button></div>`;
+      else if(V.step==="zone")pan+=`<div class="row"><button data-v="unz">◀ CHANGER DE ZONE</button></div>`}
+    vEl.innerHTML=`<div class="bv-win${ro?" spec":""}"><div class="bv-hd"><b>${ro?"👁 EN DIRECT — ":""}${act==="tir"?"🔫 TIR":"👊 BAGARRE"} — ${esc(attName(V.att))} → ${esc(e.nom)}</b><button data-v="x">✕</button></div>
+      <div class="bv-body"><div class="bv-fig">${fig}</div><div class="bv-pan">${pan}</div></div></div>`;vEl.classList.add("on");
+    if(ro){const quit=()=>{dismissed=V.uid;spec=null;renderVats()};vEl.onclick=ev=>{if(ev.target===vEl)quit()};vEl.querySelectorAll('[data-v="x"]').forEach(b=>b.onclick=quit);return}
+    updWarn();
     vEl.onclick=ev=>{if(ev.target===vEl&&!/spin/.test(vats.step)){vats=null;renderVats()}};
     vEl.querySelectorAll(".bv-z").forEach(g=>g.onclick=()=>{if(lock||ko)return;vats.z=g.dataset.z;renderVats()});
     const sk=$(".bv-sk",vEl);sk&&(sk.oninput=()=>vats.skill=sk.value);const nd=$(".bv-nd",vEl);nd&&(nd.oninput=()=>vats.nd=nd.value);
     vEl.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v;
       if(v==="x"){vats=null;renderVats()}else if(v==="unz"){vats.z=null;renderVats()}else if(v==="again")openVats(vats.att,vats.tid,vats.act);else if(v==="att")doAttack();else if(v==="dmg")doDmg()})}
+  /* ---------- spectateurs : en mode « joueur par joueur », la fenêtre de l'attaquant est diffusée aux autres (lecture seule) ---------- */
+  let spec=null,dismissed=null,lastSig="",pubOpen=false;const CID=Math.random().toString(36).slice(2);
+  function pubVats(){if(!CB)return;const live=!!vats&&modeOf()==="init";
+    if(!live){if(pubOpen){pubOpen=false;lastSig="";SYNC.put("traque",ID+"-vats",{open:false,by:CID,ts:Date.now()}).catch(()=>{})}return}
+    const {skill,nd,...v}=vats,sig=JSON.stringify(v);if(sig===lastSig)return;lastSig=sig;pubOpen=true;
+    SYNC.put("traque",ID+"-vats",{open:true,by:CID,id:vats.uid,ts:Date.now(),v:JSON.parse(sig)}).catch(()=>{})}
   function spin(n,faces,done){let k=0;const iv=setInterval(()=>{const el=$(".bv-spin",vEl);if(el)el.textContent=Array.from({length:n},()=>1+Math.floor(Math.random()*faces)).join(" ");
     GX.buzz(500+Math.random()*400,.02,"square");if(++k>=12){clearInterval(iv);done()}},55)}
   async function mutT(id,fn,entry){if(!isP(id))return mutE(id,fn,entry);
@@ -1800,7 +1813,7 @@ RUN.battle=(root,app)=>{
   function doDmg(){const V=vats,e=tgt(V.tid);if(!e)return;const n=Math.max(1,Math.min(12,parseInt(V.nd,10)||1));lsS(SK(V.att,V.act)+":d",String(n));
     const dice=Array.from({length:n},()=>1+Math.floor(Math.random()*6)),crit=dice.filter(d=>d===6).length>=2,sum=dice.reduce((a,b)=>a+b,0),
       mult=dmgMult(e,crit?V.z:null),brut=Math.floor(sum*mult),pa=paOf(e,V.z),net=CB.paDegats?Math.max(0,brut-pa):brut,abl=V.act==="tir"&&CB.ablation?Math.min(pa,CB.ablation):0,z=V.z;
-    V.step="spin2";renderVats();spin(n,6,()=>{Object.assign(V,{dice,crit,sum,mult,brut,pa,net,abl,step:"done"});
+    V.step="spin2";renderVats();spin(n,6,()=>{Object.assign(V,{dice,crit,sum,dm:mult,brut,pa,net,abl,step:"done"});
       if(crit)GX.buzz(160,.35,"sawtooth");else GX.ok();
       mutT(V.tid,q=>{const mx=pvMax(q);if(mx!=null){q.pvmax=mx;q.pv=Math.max(0,pvOf(q)-net)}q.pa=paAll(q);q.pa[z]=Math.max(0,pa-abl);
         if(crit)q.crits=[...crits(q),{id:Date.now(),z,txt:"",par:attName(V.att)}]},
@@ -1826,11 +1839,14 @@ RUN.battle=(root,app)=>{
     qEl.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q==="brawl")startBrawl();else if(q==="ini")startInit();else nextTurn()})}
   /* ---------- abonnements ---------- */
   SYNC.ready.then(()=>{if(!alive())return;
-    unsubs.push(SYNC.watch("traque",ID+"-main",d=>{if(!alive())return;main=d&&d.v===LV?d:null;syncObst();
+    unsubs.push(SYNC.watch("traque",ID+"-main",d=>{if(!alive())return;main=d&&d.v===LV?d:null;syncObst();if(spec&&modeOf()!=="init"){spec=null;if(!vats)renderVats()}
       const lg=(main&&main.log)||[],last=lg[lg.length-1];if(CB&&last&&lastLog!==null&&last.id!==lastLog){const me=roleOf(role);
         if(role==="mj"&&last.crit){msg=`⚠ BLESSURE CRITIQUE : ${last.par} → ${last.cible} (${ZL[last.z]}) — à renseigner dans STATS DE COMBAT`;const tg=(main.enn.find(e=>e.nom===last.cible)||ROLES.find(r=>r.nom===last.cible)||{}).id;if(tg)openSt.add(tg);GX.buzz(160,.3,"sawtooth")}
         if(me&&last.cible===me.nom&&!last.annule){msg=`💥 ${last.par} ${last.act==="tir"?"vous tire dessus":"vous attaque"} (${ZL[last.z]}) : ${last.hit?`touché, ${last.dmg} dégât(s)${last.crit?" — ⚠ BLESSURE CRITIQUE":""}`:"raté"}`;GX.buzz(last.hit?140:600,.25,"square")}}
       lastLog=last?last.id:0;draw();render();if(vats&&!/spin/.test(vats.step))renderVats()}));
+    if(CB)unsubs.push(SYNC.watch("traque",ID+"-vats",d=>{if(!alive())return;
+      if(d&&d.open&&d.by!==CID&&d.v&&modeOf()==="init"&&d.id!==dismissed&&Date.now()-(d.ts||0)<15*60000){spec={...d.v,uid:d.id}}else spec=null;
+      if(!vats)renderVats()}));
     ROLES.forEach(ro=>unsubs.push(SYNC.watch("traque",ID+"-"+ro.id,d=>{if(!alive())return;toks[ro.id]=d;draw();render();if(vats&&!/spin/.test(vats.step))renderVats()})));render()});
   /* ---------- panneau ---------- */
   function render(){if(!side.isConnected)return;
