@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Loup-Garou</title>
-<meta name="claude:search" content="Application pour préparer et distribuer les rôles d'une partie de Loup-Garou. On règle le nombre de joueurs, on choisit les cartes de rôle (jeu de base et extensions) avec un compteur sous chaque carte, puis on révèle les cartes une par une, face cachée, en se passant le téléphone. Thème nocturne bleu nuit avec des cartes illustrées façon art populaire sur fond parchemin, encadrées de la couleur de leur camp : village, loups, solitaires et ambigus.">
+<meta name="claude:search" content="Application pour préparer et distribuer les rôles d'une partie de Loup-Garou. On règle le nombre de joueurs, on choisit les cartes de rôle (jeu de base et extensions) avec un compteur sous chaque carte, puis on révèle les cartes une par une, face cachée, en se passant le téléphone. Un onglet Conseil désigne le joueur éliminé : sa carte se retourne puis se désagrège en poussière. Thème nocturne bleu nuit avec des cartes illustrées façon art populaire sur fond parchemin, encadrées de la couleur de leur camp : village, loups, solitaires et ambigus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -116,6 +116,32 @@ dialog p{margin:0 0 16px;color:var(--mut)}
 .dc .mini .cn{font-size:11px}.dc .mini::after{display:none}
 
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mini .cn{font-size:14px}}
+/* Partie : onglets et Conseil */
+.tabs{display:flex;gap:4px;width:min(900px,100%);border-bottom:2px solid var(--line);margin-top:6px}
+.tabs button{background:none;border-radius:12px 12px 0 0;color:var(--mut);font-size:18px;padding:10px 20px}
+.tabs button[aria-selected=true]{background:var(--pan);color:var(--moon);box-shadow:inset 0 -3px var(--acc)}
+.tp{width:min(900px,100%);display:flex;flex-direction:column;align-items:center;gap:16px}
+.tp h3{font-size:24px;color:var(--moon)}
+.alive{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 12px;width:100%}
+.pc{background:none;padding:4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;min-height:auto}
+.pc .bk{display:block;width:100%;aspect-ratio:5/7;border-radius:10px;overflow:hidden;box-shadow:0 6px 14px #0008;transition:transform .15s,box-shadow .15s}
+.pc .bk svg{display:block;width:100%;height:100%}
+.pc .pn{overflow-wrap:anywhere;line-height:1.2}
+.pc[aria-pressed=true] .bk{transform:translateY(-5px);box-shadow:0 0 0 3px var(--acc),0 10px 22px #000a}
+.pc[aria-pressed=true] .pn{color:#ff8a94}
+.recap li.dead>span:first-child{text-decoration:line-through;color:var(--mut)}
+.ov{position:fixed;inset:0;z-index:20;background:#05081ae6;display:grid;place-items:center;padding:16px;overflow:auto;animation:fi .3s}
+@keyframes fi{from{opacity:0}}
+.ovin{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.ovt{margin:0;color:var(--mut)}
+#ovn{font-size:clamp(28px,6vw,44px);color:var(--moon);overflow-wrap:anywhere}
+.ovs{width:min(280px,72vw,calc((100vh - 270px)*.714));min-width:150px}
+.face2{transform:rotateY(180deg)}
+.face2 canvas{display:block;width:100%;height:100%}
+.ovr{margin:0;min-height:2.8em;font-size:20px;opacity:0;transition:opacity .5s;max-width:30ch}
+.ovr.on{opacity:1}.ovr b{color:var(--moon)}.ovr small{display:block;color:var(--mut);font-size:16px}
+#dust{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:21}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -184,16 +210,45 @@ dialog p{margin:0 0 16px;color:var(--mut)}
 <section id="end" hidden>
 <div class="wrap done">
 <h2>Tous les rôles sont distribués</h2>
-<p class="hint">Le meneur peut lancer la première nuit. Le récapitulatif reste caché tant qu'on ne le demande pas.</p>
+<p class="hint">Le meneur peut lancer la première nuit. Après chaque vote, l'onglet Conseil révèle la carte du joueur éliminé.</p>
+<div class="tabs" role="tablist" aria-label="Partie en cours">
+<button role="tab" id="tb-conseil" data-tab="conseil">Conseil</button>
+<button role="tab" id="tb-recap" data-tab="recap">Récapitulatif (meneur)</button>
+</div>
+<div class="tp" id="p-conseil" role="tabpanel" aria-labelledby="tb-conseil">
+<div><h3>Conseil du village</h3><p class="hint" id="cstat"></p></div>
+<p class="hint">Touchez le joueur désigné par le village, puis confirmez : sa carte est révélée à tous avant de partir en poussière.</p>
+<div class="alive" id="alive"></div>
+<button id="elim" class="pri big" disabled>Éliminer</button>
+<div class="recap" id="graves" hidden></div>
+<button id="undo" class="ghost" hidden>Annuler la dernière élimination</button>
+</div>
+<div class="tp" id="p-recap" role="tabpanel" aria-labelledby="tb-recap" hidden>
+<p class="hint">Réservé au meneur : les rôles restent cachés tant qu'on ne les affiche pas.</p>
+<button id="sr" class="pri">Afficher le récapitulatif</button>
+<div class="recap" id="recap" hidden></div>
+</div>
 <div class="btns">
-<button id="sr" class="pri">Afficher le récapitulatif (meneur)</button>
 <button id="rd">Redistribuer les mêmes rôles</button>
 <button id="ng" class="ghost">Nouvelle partie</button>
 </div>
-<div class="recap" id="recap" hidden></div>
 </div>
 </section>
 </main>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovn">
+<div class="ovin">
+<p class="ovt">Le village a décidé d'éliminer</p>
+<h2 id="ovn"></h2>
+<div class="scene ovs" id="ovs"><div class="flip" id="ovf">
+<div class="side back" id="ovb"></div>
+<div class="side face2"><canvas id="ovc"></canvas></div>
+</div></div>
+<p class="ovr" id="ovr" aria-live="polite"></p>
+<button id="ovx" class="pri big" hidden>Fermer</button>
+</div>
+</div>
+<canvas id="dust" aria-hidden="true"></canvas>
 
 <dialog id="dlg"><div id="dlgc"></div><div class="btns" id="dlgb" style="justify-content:flex-end"></div></dialog>
 
@@ -373,9 +428,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const col=r=>CAMPS[r.c][1];
 
 let S;
-const fresh=()=>({players:8,named:false,names:[],counts:{lg:2,voy:1,sor:1,cha:1,vill:3},filter:'all',phase:'setup',deck:[],extras:[],idx:0,up:false});
+const fresh=()=>({players:8,named:false,names:[],counts:{lg:2,voy:1,sor:1,cha:1,vill:3},filter:'all',phase:'setup',deck:[],extras:[],idx:0,up:false,dead:[],sel:null,tab:'conseil'});
 
-function save(){try{localStorage.setItem('lg-config',JSON.stringify({players:S.players,named:S.named,names:S.names,counts:S.counts}))}catch(e){}}
+function save(){try{localStorage.setItem('lg-config',JSON.stringify({players:S.players,named:S.named,names:S.names,counts:S.counts,phase:S.phase,deck:S.deck,extras:S.extras,idx:S.idx,dead:S.dead,tab:S.tab}))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('lg-config')||'null')}catch(e){return null}}
 
 const total=()=>Object.values(S.counts).reduce((a,b)=>a+b,0);
@@ -453,8 +508,8 @@ function deal(){
   const d=[];
   for(const [k,n] of Object.entries(S.counts))for(let i=0;i<n;i++)d.push(k);
   shuffle(d);
-  S.deck=d.slice(0,S.players);S.extras=d.slice(S.players);S.idx=0;S.up=false;S.phase='reveal';
-  show();
+  S.deck=d.slice(0,S.players);S.extras=d.slice(S.players);S.idx=0;S.up=false;S.phase='reveal';S.dead=[];S.sel=null;S.tab='conseil';
+  save();show();
 }
 function faceHTML(id){
   const r=BY[id];
@@ -480,17 +535,100 @@ function next(){
   const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(()=>{
     $('#rv').disabled=false;
-    if(S.idx>=S.players-1){S.phase='end';show();return}
-    S.idx++;renderReveal();
+    if(S.idx>=S.players-1){S.phase='end';save();show();return}
+    S.idx++;save();renderReveal();
   },fast?0:560);
 }
+const tag=id=>{const x=BY[id];return `<span class="tag" style="--c:${col(x)}">${svg(id)}${esc(x.n)}</span>`};
 function renderEnd(){
-  const r=$('#recap');r.hidden=true;$('#sr').textContent='Afficher le récapitulatif (meneur)';
-  const tag=id=>{const x=BY[id];return `<span class="tag" style="--c:${col(x)}">${svg(id)}${esc(x.n)}</span>`};
-  r.innerHTML=`<h3>Rôles des joueurs</h3><ul>${S.deck.map((id,i)=>`<li><span>${esc(pname(i))}</span>${tag(id)}</li>`).join('')}</ul>`+
+  for(const t of ['conseil','recap']){$('#tb-'+t).setAttribute('aria-selected',S.tab===t);$('#p-'+t).hidden=S.tab!==t}
+  const r=$('#recap');r.hidden=true;$('#sr').textContent='Afficher le récapitulatif';
+  r.innerHTML=`<h3>Rôles des joueurs</h3><ul>${S.deck.map((id,i)=>`<li class="${S.dead.includes(i)?'dead':''}"><span>${esc(pname(i))}${S.dead.includes(i)?' (éliminé)':''}</span>${tag(id)}</li>`).join('')}</ul>`+
    (S.extras.length?`<h3>Cartes non distribuées (pour le Voleur)</h3><ul>${S.extras.map(id=>`<li><span>Carte du centre</span>${tag(id)}</li>`).join('')}</ul>`:'');
+  renderCouncil();
+}
+function renderCouncil(){
+  const alive=S.deck.map((_,i)=>i).filter(i=>!S.dead.includes(i)),nd=S.dead.length;
+  if(!alive.includes(S.sel))S.sel=null;
+  $('#cstat').textContent=`${alive.length} joueur${alive.length>1?'s':''} en vie · ${nd} éliminé${nd>1?'s':''}`;
+  $('#alive').innerHTML=alive.map(i=>`<button class="pc" data-p="${i}" aria-pressed="${S.sel===i}"><span class="bk">${BACK}</span><span class="pn">${esc(pname(i))}</span></button>`).join('')||'<p class="hint">Plus aucun joueur en vie.</p>';
+  $('#elim').disabled=S.sel==null;$('#elim').textContent=S.sel==null?'Éliminer':`Éliminer ${pname(S.sel)}`;
+  $('#graves').hidden=$('#undo').hidden=!nd;
+  $('#graves').innerHTML=nd?`<h3>Éliminés</h3><ul>${S.dead.map((i,n)=>`<li class="dead"><span>${n+1}. ${esc(pname(i))}</span>${tag(S.deck[i])}</li>`).join('')}</ul>`:'';
 }
 
+/* Révélation du joueur éliminé puis désagrégation de sa carte */
+const HEX={vil:'#2f7d7a',lou:'#b8323a',sol:'#a8701a',amb:'#6f4f97'};
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function lines(c,t,max){const out=[];let l='';for(const w of t.split(' ')){const n=l?l+' '+w:w;if(l&&c.measureText(n).width>max){out.push(l);l=w}else l=n}out.push(l);return out}
+async function drawCard(cv,id,who){
+  const r=BY[id],hex=HEX[r.c],box=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.round(box.width*dpr);cv.height=Math.round(box.height*dpr);
+  const c=cv.getContext('2d'),k=cv.width/300;
+  try{await Promise.all([document.fonts.load('800 26px Cinzel'),document.fonts.load('700 17px "Alegreya Sans"')])}catch(e){}
+  const img=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(id).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" '))});
+  c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,300,420);
+  rr(c,0,0,300,420,20);c.save();c.clip();
+  const g=c.createRadialGradient(150,160,10,150,160,300);g.addColorStop(0,'#f8ecd5');g.addColorStop(1,'#ead4ad');c.fillStyle=g;c.fillRect(0,0,300,420);
+  c.lineWidth=3;c.strokeStyle=hex;rr(c,8.5,8.5,283,403,14);c.stroke();
+  c.lineWidth=1;c.strokeStyle='rgba(42,26,20,.35)';rr(c,14.5,14.5,271,391,10);c.stroke();
+  if(img)c.drawImage(img,50,24,200,200);
+  c.textAlign='center';c.fillStyle='#2a1a14';
+  let fs=27;c.font=`800 ${fs}px Cinzel, Georgia, serif`;let L=lines(c,r.n,250);
+  if(L.length>1){fs=22;c.font=`800 ${fs}px Cinzel, Georgia, serif`;L=lines(c,r.n,250)}
+  let y=254;for(const l of L){c.fillText(l,150,y);y+=fs*1.1}
+  c.fillStyle=hex;c.font='700 17px "Alegreya Sans", sans-serif';c.fillText(CAMPS[r.c][0],150,y+2);
+  c.fillStyle='rgba(42,26,20,.08)';rr(c,26,334,248,60,10);c.fill();
+  c.fillStyle='#2a1a14';c.font='500 15px "Alegreya Sans", sans-serif';c.fillText('Carte de',150,356);
+  c.font='800 20px Cinzel, Georgia, serif';c.fillText(who,150,382,236);
+  c.restore();
+}
+function dissolve(cv,done){
+  const sc=$('#ovs');let data=null;
+  try{data=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data}catch(e){}
+  if(calm()||!data){sc.style.transition='opacity 1.2s';sc.style.opacity=0;setTimeout(done,calm()?300:1200);return}
+  const r=cv.getBoundingClientRect(),dust=$('#dust'),dpr=Math.min(devicePixelRatio||1,2);
+  dust.width=innerWidth*dpr;dust.height=innerHeight*dpr;
+  const c=dust.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+  const st=Math.max(2,Math.round(cv.width/80)),k=r.width/cv.width,sz=st*k+.6,P=[];
+  for(let y=0;y<cv.height;y+=st)for(let x=0;x<cv.width;x+=st){
+    const i=(y*cv.width+x)*4;if(data[i+3]<40)continue;
+    const nx=x/cv.width,ny=y/cv.height;
+    P.push({x:r.left+x*k,y:r.top+y*k,c:`rgb(${data[i]},${data[i+1]},${data[i+2]})`,d:(nx*.6+ny*.4)*1.4+Math.random()*.45,
+      vx:35+Math.random()*120,vy:-(20+Math.random()*95),l:1+Math.random(),p:Math.random()*6.3});
+  }
+  sc.style.visibility='hidden';
+  const t0=performance.now();
+  const frame=now=>{
+    const t=(now-t0)/1000;let live=0;c.clearRect(0,0,innerWidth,innerHeight);
+    for(const q of P){
+      const u=t-q.d;if(u>q.l)continue;live++;c.fillStyle=q.c;
+      if(u<=0){c.globalAlpha=1;c.fillRect(q.x,q.y,sz,sz);continue}
+      const a=1-u/q.l,s2=sz*(.5+a*.5);c.globalAlpha=a*a;
+      c.fillRect(q.x+q.vx*u+Math.sin(u*4+q.p)*10*u,q.y+q.vy*u-40*u*u,s2,s2);
+    }
+    c.globalAlpha=1;
+    if(live)requestAnimationFrame(frame);else{c.clearRect(0,0,innerWidth,innerHeight);done()}
+  };
+  requestAnimationFrame(frame);
+}
+let busy=false;
+async function eliminate(i){
+  if(busy)return;busy=true;
+  S.dead.push(i);S.sel=null;save();renderEnd();
+  const id=S.deck[i],x=BY[id],o=$('#ov'),sc=$('#ovs'),res=$('#ovr'),wait=ms=>new Promise(f=>setTimeout(f,calm()?Math.min(ms,500):ms));
+  $('#ovn').textContent=pname(i);res.classList.remove('on');res.textContent='';$('#ovx').hidden=true;
+  sc.style.cssText='';$('#ovf').classList.remove('up');o.hidden=false;
+  await drawCard($('#ovc'),id,pname(i));
+  await wait(900);$('#ovf').classList.add('up');
+  await wait(650);
+  res.innerHTML=`${esc(pname(i))} était <b>${esc(x.n)}</b><small>${CAMPS[x.c][0]}</small>`;res.classList.add('on');
+  await wait(2200);
+  await new Promise(f=>dissolve($('#ovc'),f));
+  $('#ovx').hidden=false;$('#ovx').focus();busy=false;
+}
 function show(){
   $('#setup').hidden=S.phase!=='setup';$('#reveal').hidden=S.phase!=='reveal';$('#end').hidden=S.phase!=='end';
   if(S.phase==='setup')renderSetup();
@@ -527,15 +665,22 @@ $('#grid').onclick=e=>{
 $('#go').onclick=deal;
 $('#rv').onclick=()=>{S.up=true;renderReveal()};
 $('#nx').onclick=next;
-$('#ab').onclick=()=>ask('<h3>Revenir à la préparation ?</h3><p>La distribution en cours sera abandonnée.</p>',[{t:'Annuler'},{t:'Revenir',cls:'pri',fn:()=>{S.phase='setup';show()}}]);
-$('#sr').onclick=()=>{const r=$('#recap');r.hidden=!r.hidden;$('#sr').textContent=r.hidden?'Afficher le récapitulatif (meneur)':'Masquer le récapitulatif'};
+$('#ab').onclick=()=>ask('<h3>Revenir à la préparation ?</h3><p>La distribution en cours sera abandonnée.</p>',[{t:'Annuler'},{t:'Revenir',cls:'pri',fn:()=>{S.phase='setup';save();show()}}]);
+$('#sr').onclick=()=>{const r=$('#recap');r.hidden=!r.hidden;$('#sr').textContent=r.hidden?'Afficher le récapitulatif':'Masquer le récapitulatif'};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){S.tab=b.dataset.tab;save();renderEnd()}};
+$('#alive').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p;S.sel=S.sel===i?null:i;renderCouncil()};
+$('#elim').onclick=()=>{if(S.sel!=null)eliminate(S.sel)};
+$('#undo').onclick=()=>{const i=S.dead[S.dead.length-1];ask(`<h3>Annuler l'élimination ?</h3><p>${esc(pname(i))} reviendra parmi les joueurs en vie.</p>`,[{t:'Non'},{t:'Annuler l\'élimination',cls:'pri',fn:()=>{S.dead.pop();save();renderEnd()}}])};
+$('#ovx').onclick=()=>{$('#ov').hidden=true;$('#elim').focus()};
 $('#rd').onclick=()=>ask('<h3>Redistribuer ?</h3><p>Les mêmes rôles seront mélangés à nouveau et chaque joueur devra revoir sa carte.</p>',[{t:'Annuler'},{t:'Redistribuer',cls:'pri',fn:deal}]);
-$('#ng').onclick=()=>{S.phase='setup';show()};
-$('#back').innerHTML=BACK;
+$('#ng').onclick=()=>ask('<h3>Nouvelle partie ?</h3><p>La partie en cours et ses éliminations seront abandonnées.</p>',[{t:'Annuler'},{t:'Nouvelle partie',cls:'pri',fn:()=>{S.phase='setup';S.dead=[];save();show()}}]);
+$('#back').innerHTML=BACK;$('#ovb').innerHTML=BACK;
 
 function start(data){
   const saved=load();
   S=Object.assign(fresh(),saved||{},data&&data.phase?data:{});
+  S.up=false;S.sel=null;if(!Array.isArray(S.dead))S.dead=[];
+  if(S.phase!=='setup'&&S.deck.length!==S.players)S.phase='setup';
   show();
 }
 window.claude?.hot?.snapshot?.(()=>S);
